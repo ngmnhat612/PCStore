@@ -12,6 +12,14 @@ const mongoose_1 = require("@nestjs/mongoose");
 const common_1 = require("@nestjs/common");
 const app_controller_1 = require("./app.controller");
 const app_service_1 = require("./app.service");
+const auth_module_1 = require("./auth/auth.module");
+const users_module_1 = require("./users/users.module");
+const products_module_1 = require("./products/products.module");
+const categories_module_1 = require("./categories/categories.module");
+const discounts_module_1 = require("./discounts/discounts.module");
+const orders_module_1 = require("./orders/orders.module");
+const admin_module_1 = require("./admin/admin.module");
+const mail_module_1 = require("./mail/mail.module");
 let AppModule = class AppModule {
 };
 exports.AppModule = AppModule;
@@ -25,6 +33,14 @@ exports.AppModule = AppModule = __decorate([
                     uri: config.get('MONGODB_URI'),
                 }),
             }),
+            auth_module_1.AuthModule,
+            users_module_1.UsersModule,
+            products_module_1.ProductsModule,
+            categories_module_1.CategoriesModule,
+            discounts_module_1.DiscountsModule,
+            orders_module_1.OrdersModule,
+            admin_module_1.AdminModule,
+            mail_module_1.MailModule,
         ],
         controllers: [app_controller_1.AppController],
         providers: [app_service_1.AppService],

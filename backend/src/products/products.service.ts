@@ -1,9 +1,13 @@
-import { BadRequestException, Injectable, NotFoundException } from '@nestjs/common';
+import { BadRequestException, ConflictException, Injectable, NotFoundException } from '@nestjs/common';
 import { InjectModel } from '@nestjs/mongoose';
 import { isMongoId } from 'class-validator';
 import { Model, PipelineStage, Types } from 'mongoose';
 import { Product, ProductDocument } from './schemas/product.schema';
+import { Category, CategoryDocument } from '../categories/schemas/category.schema';
+import { Brand, BrandDocument } from '../brands/schemas/brand.schema';
 import { ProductSort, QueryProductsDto } from './dto/query-products.dto';
+import { CreateProductDto } from './dto/create-product.dto';
+import { toSlug } from './utils/slug.util';
 
 const SORT_MAP: Record<ProductSort, Record<string, 1 | -1>> = {
     [ProductSort.NAME_ASC]: { name: 1, _id: 1 },
@@ -32,7 +36,11 @@ const MIN_PRICE_STAGE: PipelineStage = {
 
 @Injectable()
 export class ProductsService {
-    constructor(@InjectModel(Product.name) private readonly productModel: Model<ProductDocument>) { }
+    constructor(
+        @InjectModel(Product.name) private readonly productModel: Model<ProductDocument>,
+        @InjectModel(Category.name) private readonly categoryModel: Model<CategoryDocument>,
+        @InjectModel(Brand.name) private readonly brandModel: Model<BrandDocument>,
+    ) { }
 
     async findAll(query: QueryProductsDto) {
         const {
@@ -112,5 +120,77 @@ export class ProductsService {
         if (!product) throw new NotFoundException('Không tìm thấy sản phẩm');
 
         return product;
+    }
+
+    async create(dto: CreateProductDto) {
+        // 1. Danh mục và hãng phải tồn tại (lấy tên để lưu denormalized)
+        const [category, brand] = await Promise.all([
+            this.categoryModel.findById(dto.category_id).lean(),
+            this.brandModel.findById(dto.brand_id).lean(),
+        ]);
+        if (!category) throw new BadRequestException('Danh mục không tồn tại');
+        if (!brand) throw new BadRequestException('Hãng không tồn tại');
+
+        // 2. Mô tả tối thiểu 5 dòng (rubrik #11)
+        const lines = dto.short_description.split('\n').filter((l) => l.trim() !== '');
+        if (lines.length < 5) {
+            throw new BadRequestException('Mô tả cần tối thiểu 5 dòng (ngăn cách bằng ký tự xuống dòng)');
+        }
+
+        // 3. Kiểm tra variants: SKU không trùng, giá giảm phải nhỏ hơn giá bán
+        const skus = dto.variants.map((v) => v.sku.trim());
+        if (new Set(skus).size !== skus.length) {
+            throw new BadRequestException('SKU của các variant bị trùng nhau');
+        }
+        for (const v of dto.variants) {
+            if (v.discount_price != null && v.discount_price >= v.selling_price) {
+                throw new BadRequestException(`Variant ${v.sku}: giá giảm phải nhỏ hơn giá bán`);
+            }
+        }
+        if (await this.productModel.exists({ 'variants.sku': { $in: skus } })) {
+            throw new ConflictException('Có SKU đã tồn tại ở sản phẩm khác');
+        }
+
+        // 4. Slug tự sinh từ tên, phải duy nhất
+        const slug = toSlug(dto.name);
+        if (await this.productModel.exists({ slug })) {
+            throw new ConflictException('Tên sản phẩm đã tồn tại (slug trùng)');
+        }
+
+        try {
+            const created = await this.productModel.create({
+                category_id: category._id,
+                category_name: category.name,
+                brand_id: brand._id,
+                brand_name: brand.name,
+                name: dto.name.trim(),
+                slug,
+                short_description: dto.short_description,
+                tags: dto.tags ?? [],
+                is_new: dto.is_new ?? false,
+                is_best_seller: dto.is_best_seller ?? false,
+                status: true,
+                variants: dto.variants.map((v) => ({
+                    sku: v.sku.trim(),
+                    variant_name: v.variant_name,
+                    color: v.color ?? '',
+                    size: v.size ?? '',
+                    selling_price: v.selling_price,
+                    discount_price: v.discount_price ?? null,
+                    stock_quantity: v.stock_quantity,
+                    status: true,
+                })),
+                images: dto.images.map((img, i) => ({
+                    variant_id: null,
+                    image_path: img.image_path,
+                    sort_order: img.sort_order ?? i,
+                })),
+            });
+            return created.toObject();
+        } catch (err: any) {
+            // 11000 = vi phạm unique (2 request cùng lúc cùng slug)
+            if (err?.code === 11000) throw new ConflictException('Tên sản phẩm đã tồn tại (slug trùng)');
+            throw err;
+        }
     }
 }

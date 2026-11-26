@@ -3,9 +3,9 @@ import { HydratedDocument } from 'mongoose';
 
 export type CategoryDocument = HydratedDocument<Category>;
 
-@Schema({ timestamps: true })
+@Schema()
 export class Category {
-    @Prop({ required: true, trim: true })
+    @Prop({ required: true, trim: true, unique: true })
     name: string;
 
     @Prop({ required: true, unique: true })

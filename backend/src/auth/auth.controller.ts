@@ -4,6 +4,8 @@ import { AuthService } from './auth.service';
 import { RegisterDto } from './dto/register.dto';
 import { LoginDto } from './dto/login.dto';
 import { RefreshTokenDto } from './dto/refresh-token.dto';
+import { ForgotPasswordDto } from './dto/forgot-password.dto';
+import { ResetPasswordDto } from './dto/reset-password.dto';
 
 @ApiTags('auth')
 @Controller('auth')
@@ -35,5 +37,19 @@ export class AuthController {
     @ApiOperation({ summary: 'Đăng xuất (stateless: FE xóa token)' })
     logout() {
         return this.authService.logout();
+    }
+
+    @Post('forgot-password')
+    @HttpCode(200)
+    @ApiOperation({ summary: 'Quên mật khẩu: gửi link đặt lại qua email (luôn trả thông báo chung)' })
+    forgotPassword(@Body() dto: ForgotPasswordDto) {
+        return this.authService.forgotPassword(dto.email);
+    }
+
+    @Post('reset-password')
+    @HttpCode(200)
+    @ApiOperation({ summary: 'Đặt lại mật khẩu bằng token trong link email' })
+    resetPassword(@Body() dto: ResetPasswordDto) {
+        return this.authService.resetPassword(dto.token, dto.new_password);
     }
 }

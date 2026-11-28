@@ -27,6 +27,11 @@ export class UsersService {
         return this.userModel.findById(id).exec();
     }
 
+    // Chỉ dùng khi đặt lại mật khẩu (cần hash hiện tại)
+    findByIdWithPassword(id: string) {
+        return this.userModel.findById(id).select('+password').exec();
+    }
+
     create(data: Partial<User>) {
         return this.userModel.create(data);
     }

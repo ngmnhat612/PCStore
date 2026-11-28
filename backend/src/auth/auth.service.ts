@@ -1,7 +1,9 @@
-import { ConflictException, ForbiddenException, Injectable, UnauthorizedException } from '@nestjs/common';
+import { BadRequestException, ConflictException, ForbiddenException, Injectable, Logger, UnauthorizedException } from '@nestjs/common';
 import { ConfigService } from '@nestjs/config';
 import { JwtService } from '@nestjs/jwt';
 import * as bcrypt from 'bcrypt';
+import { isMongoId } from 'class-validator';
+import { MailService } from '../mail/mail.service';
 import { UsersService } from '../users/users.service';
 import { RegisterDto } from './dto/register.dto';
 import { LoginDto } from './dto/login.dto';
@@ -15,7 +17,10 @@ export class AuthService {
         private readonly usersService: UsersService,
         private readonly jwtService: JwtService,
         private readonly config: ConfigService,
+        private readonly mailService: MailService,
     ) { }
+
+    private readonly logger = new Logger(AuthService.name);
 
     async register(dto: RegisterDto) {
         if (await this.usersService.findByEmail(dto.email)) {
@@ -78,6 +83,63 @@ export class AuthService {
         return { message: 'Đăng xuất thành công' };
     }
 
+    // Secret của link đặt lại mật khẩu có kèm hash mật khẩu hiện tại: đổi mật khẩu xong thì link cũ hết hiệu lực
+    private resetSecret(passwordHash: string) {
+        return `${this.config.get<string>('JWT_SECRET')}:reset:${passwordHash}`;
+    }
+
+    async forgotPassword(email: string) {
+        const generic = { message: 'Nếu email tồn tại, chúng tôi đã gửi link đặt lại mật khẩu' };
+
+        const user = await this.usersService.findByEmail(email, true);
+        // Không báo lỗi cho email không tồn tại / tài khoản Google / bị ban (tránh lộ tài khoản)
+        if (!user || !user.password || user.is_banned) return generic;
+
+        const token = await this.jwtService.signAsync(
+            { sub: String(user._id), type: 'reset' },
+            { secret: this.resetSecret(user.password), expiresIn: '15m' },
+        );
+        const frontend = this.config.get<string>('FRONTEND_URL') ?? 'http://localhost:3000';
+        const link = `${frontend}/reset-password?token=${token}`;
+
+        try {
+            await this.mailService.sendPasswordReset(user.email, user.full_name, link);
+        } catch (err: any) {
+            // Vẫn trả thông báo chung; lỗi SMTP chỉ ghi log
+            this.logger.error(`Gửi mail đặt lại mật khẩu thất bại: ${err?.message}`);
+        }
+        return generic;
+    }
+
+    async resetPassword(token: string, newPassword: string) {
+        const invalid = new BadRequestException('Link đặt lại mật khẩu không hợp lệ hoặc đã hết hạn');
+
+        // Đọc sub (chưa tin cậy) để tìm user và lấy hash dựng secret; chữ ký được verify ngay sau đó
+        let decoded: { sub?: string; type?: string } | null = null;
+        try {
+            decoded = this.jwtService.decode(token) as { sub?: string; type?: string } | null;
+        } catch {
+            throw invalid; // payload hỏng, không phải JSON hợp lệ
+        }
+        if (!decoded?.sub || decoded.type !== 'reset' || !isMongoId(decoded.sub)) throw invalid;
+
+        const user = await this.usersService.findByIdWithPassword(decoded.sub);
+        if (!user || !user.password || user.is_banned) throw invalid;
+
+        try {
+            await this.jwtService.verifyAsync(token, {
+                secret: this.resetSecret(user.password),
+                algorithms: ['HS256'],
+            });
+        } catch {
+            throw invalid;
+        }
+
+        user.password = await bcrypt.hash(newPassword, BCRYPT_ROUNDS);
+        await user.save();
+        return { message: 'Đặt lại mật khẩu thành công' };
+    }
+    
     private async buildAuthResponse(user: {
         _id: unknown; email: string; full_name: string; phone: string | null; loyalty_points: number;
     }) {

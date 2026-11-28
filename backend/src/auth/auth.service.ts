@@ -1,9 +1,11 @@
 import { ConflictException, ForbiddenException, Injectable, UnauthorizedException } from '@nestjs/common';
+import { ConfigService } from '@nestjs/config';
 import { JwtService } from '@nestjs/jwt';
 import * as bcrypt from 'bcrypt';
 import { UsersService } from '../users/users.service';
 import { RegisterDto } from './dto/register.dto';
 import { LoginDto } from './dto/login.dto';
+import { JwtPayload } from './jwt-payload.interface';
 
 const BCRYPT_ROUNDS = 10; // khớp seed.ts của C
 
@@ -12,6 +14,7 @@ export class AuthService {
     constructor(
         private readonly usersService: UsersService,
         private readonly jwtService: JwtService,
+        private readonly config: ConfigService,
     ) { }
 
     async register(dto: RegisterDto) {
@@ -48,12 +51,50 @@ export class AuthService {
         return this.buildAuthResponse(user);
     }
 
+    async refresh(refreshToken: string) {
+        let payload: JwtPayload & { type?: string };
+        try {
+            payload = await this.jwtService.verifyAsync(refreshToken, {
+                secret: this.config.get<string>('JWT_REFRESH_SECRET'),
+                algorithms: ['HS256'],
+            });
+        } catch (err: any) {
+            throw new UnauthorizedException('Refresh token không hợp lệ hoặc đã hết hạn');
+        }
+        if (payload.type !== 'refresh' || payload.role !== 'CUSTOMER') {
+            throw new UnauthorizedException('Refresh token không hợp lệ');
+        }
+
+        // Tải lại user: bị xóa hoặc bị ban thì không cấp token mới
+        const user = await this.usersService.findById(payload.sub);
+        if (!user) throw new UnauthorizedException('Tài khoản không tồn tại');
+        if (user.is_banned) throw new ForbiddenException('Tài khoản đã bị khóa');
+
+        return this.buildAuthResponse(user);
+    }
+
+    // Stateless: server không lưu refresh token, FE tự xóa token. Xem mục Hạn chế trong báo cáo.
+    logout() {
+        return { message: 'Đăng xuất thành công' };
+    }
+
     private async buildAuthResponse(user: {
         _id: unknown; email: string; full_name: string; phone: string | null; loyalty_points: number;
     }) {
-        const payload = { sub: String(user._id), email: user.email, role: 'CUSTOMER' };
+        const base = { sub: String(user._id), email: user.email, role: 'CUSTOMER' };
+        const [access_token, refresh_token] = await Promise.all([
+            this.jwtService.signAsync(base),
+            this.jwtService.signAsync(
+                { ...base, type: 'refresh' },
+                {
+                    secret: this.config.get<string>('JWT_REFRESH_SECRET'),
+                    expiresIn: (this.config.get<string>('JWT_REFRESH_EXPIRES_IN') ?? '7d') as any,
+                },
+            ),
+        ]);
         return {
-            access_token: await this.jwtService.signAsync(payload),
+            access_token,
+            refresh_token,
             user: {
                 _id: user._id,
                 email: user.email,

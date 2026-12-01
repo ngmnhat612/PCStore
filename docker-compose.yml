@@ -20,7 +20,9 @@ services:
     restart: unless-stopped
     env_file: .env
     environment:
-      MONGODB_URI: mongodb://mongodb:27017/${MONGO_INITDB_DATABASE:-pcstore}
+      PORT: 3001
+      MONGODB_URI: mongodb://mongodb:27017/pcstore
+      FRONTEND_URL: http://nextjs:3000
     depends_on:
       - mongodb
     networks:

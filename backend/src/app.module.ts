@@ -12,6 +12,7 @@ import { DiscountsModule } from './discounts/discounts.module';
 import { OrdersModule } from './orders/orders.module';
 import { AdminModule } from './admin/admin.module';
 import { MailModule } from './mail/mail.module';
+import { CartModule } from './cart/cart.module';
 
 @Module({
   imports: [
@@ -31,6 +32,7 @@ import { MailModule } from './mail/mail.module';
     AdminModule,
     MailModule,
     BrandsModule,
+    CartModule,
   ],
   controllers: [AppController],
   providers: [AppService],

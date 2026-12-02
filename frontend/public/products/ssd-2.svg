@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 180" role="img" aria-label="Storage Drive">
+<defs><linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#dbeafe"/><stop offset="1" stop-color="#ffffff"/></linearGradient><linearGradient id="screen" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#2563eb"/><stop offset="1" stop-color="#0f172a"/></linearGradient></defs>
+<rect width="400" height="180" rx="18" fill="url(#bg)"/>
+<circle cx="330" cy="28" r="50" fill="#2563eb" opacity=".08"/><circle cx="58" cy="154" r="44" fill="#2563eb" opacity=".06"/>
+<rect x="87" y="63" width="226" height="65" rx="10" fill="#1e293b"/><rect x="104" y="76" width="90" height="39" rx="5" fill="#2563eb"/><rect x="205" y="76" width="89" height="39" rx="5" fill="#475569"/><path d="M120 95h58m42 0h58" stroke="#bfdbfe" stroke-width="4"/>
+<text x="200" y="171" text-anchor="middle" font-family="Arial,sans-serif" font-size="10" font-weight="700" letter-spacing="2" fill="#2563eb" opacity=".75">STORAGE DRIVE</text>
+</svg>

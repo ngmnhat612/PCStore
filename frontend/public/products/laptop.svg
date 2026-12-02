@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 180" role="img" aria-label="Laptop gaming">
+<defs><linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#dbeafe"/><stop offset="1" stop-color="#ffffff"/></linearGradient><linearGradient id="screen" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#2563eb"/><stop offset="1" stop-color="#0f172a"/></linearGradient></defs>
+<rect width="400" height="180" rx="18" fill="url(#bg)"/>
+<circle cx="330" cy="28" r="50" fill="#2563eb" opacity=".08"/><circle cx="58" cy="154" r="44" fill="#2563eb" opacity=".06"/>
+<path d="M90 92h220l27 18H62z" fill="#334155"/><rect x="116" y="28" width="168" height="70" rx="7" fill="#0f172a"/><rect x="123" y="35" width="154" height="56" rx="3" fill="url(#screen)"/><path d="M135 78l33-30 25 22 27-19 43 40H135z" fill="#60a5fa" opacity=".8"/><circle cx="200" cy="101" r="2" fill="#94a3b8"/>
+<text x="200" y="171" text-anchor="middle" font-family="Arial,sans-serif" font-size="10" font-weight="700" letter-spacing="2" fill="#2563eb" opacity=".75">LAPTOP GAMING</text>
+</svg>

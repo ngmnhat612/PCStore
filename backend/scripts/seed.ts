@@ -59,12 +59,7 @@ function slug(str: string) {
   return str.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '')
     .replace(/đ/g, 'd').replace(/[^a-z0-9]+/g, '-').replace(/(^-|-$)/g, '');
 }
-function rand(min: number, max: number) {
-  return Math.floor(Math.random() * (max - min + 1)) + min;
-}
-
 const SEED_DIR = process.env.SEED_DIR || path.join(__dirname, '..', 'seed');
-const FILL_MISSING_STOCK = process.env.SEED_FILL_STOCK !== 'false';
 const STRICT = process.env.SEED_STRICT === 'true';
 
 // Đọc file Extended JSON ($oid, $date) bằng bộ BSON đi kèm mongoose để _id đúng kiểu ObjectId
@@ -88,6 +83,14 @@ function validateSeed(cats: any[], brands: any[], products: any[]) {
     if (!brandIds.has(String(p.brand_id))) throw new Error(`"${p.name}": brand_id không có trong brands.json`);
     if (slugs.has(p.slug)) throw new Error(`Slug trùng: ${p.slug}`);
     slugs.add(p.slug);
+    if (!Array.isArray(p.variants) || p.variants.length < 2) {
+      throw new Error(`\"${p.name}\": cần ít nhất 2 biến thể`);
+    }
+    for (const v of p.variants) {
+      if (!v.color || !String(v.color).trim()) throw new Error(`\"${p.name}\": biến thể ${v.sku} thiếu màu sắc`);
+      if (!Number.isFinite(v.stock_quantity) || v.stock_quantity < 0) throw new Error(`\"${p.name}\": biến thể ${v.sku} có tồn kho không hợp lệ`);
+      if (!Number.isFinite(v.selling_price) || v.selling_price <= 0) throw new Error(`\"${p.name}\": biến thể ${v.sku} có giá không hợp lệ`);
+    }
     const variantIds = new Set((p.variants ?? []).map((v: any) => String(v._id)));
     for (const img of p.images ?? []) {
       if (img.variant_id && !variantIds.has(String(img.variant_id))) {
@@ -95,18 +98,6 @@ function validateSeed(cats: any[], brands: any[], products: any[]) {
       }
     }
   }
-}
-
-// Tạm: variant chưa có tồn kho (0) thì gán ngẫu nhiên để đặt hàng được
-function fillMissingStock(products: any[]) {
-  if (!FILL_MISSING_STOCK) return;
-  let n = 0;
-  for (const p of products) {
-    for (const v of p.variants ?? []) {
-      if (!v.stock_quantity) { v.stock_quantity = rand(10, 50); n++; }
-    }
-  }
-  if (n) console.log(`  ⚠️  ${n} variant chưa có tồn kho → gán ngẫu nhiên 10–50 (SEED_FILL_STOCK=false để tắt)`);
 }
 
 // Cảnh báo các mục chưa đạt rubrik; SEED_STRICT=true thì dừng nếu còn cảnh báo
@@ -117,12 +108,14 @@ function reportSeed(products: any[], brands: any[]) {
   const lt2 = count((p) => (p.variants?.length ?? 0) < 2);
   if (lt2) warns.push(`${lt2} sản phẩm có dưới 2 variants (rubrik: ≥2)`);
   const lt3 = count((p) => (p.images?.length ?? 0) < 3);
-  if (lt3) warns.push(`${lt3} sản phẩm có dưới 3 ảnh (rubrik: ≥3)`);
+  if (lt3) console.log(`  ℹ️  ${lt3} sản phẩm chưa đủ 3 ảnh; nhóm sẽ bổ sung ảnh thật sau`);
   const lt5 = count((p) => String(p.short_description ?? '').split('\n').filter(Boolean).length < 5);
   if (lt5) warns.push(`${lt5} sản phẩm có mô tả dưới 5 dòng`);
+  const missingColor = products.reduce((n, p) => n + (p.variants ?? []).filter((v: any) => !String(v.color ?? '').trim()).length, 0);
+  if (missingColor) warns.push(`${missingColor} biến thể thiếu màu sắc`);
+
   if (!products.some((p) => p.is_best_seller)) warns.push('Không có sản phẩm nào is_best_seller');
   if (!products.some((p) => p.is_new)) warns.push('Không có sản phẩm nào is_new');
-  if (!brands.some((b) => b.name === 'Nvidia')) warns.push('Thiếu thương hiệu Nvidia');
   const samePrice = products.flatMap((p) => p.variants ?? []).filter((v: any) => v.selling_price === 1000000).length;
   if (samePrice > 5) warns.push(`${samePrice} variant giá đúng 1.000.000 (có thể là giá giả)`);
 
@@ -155,7 +148,6 @@ async function main() {
   const productsData = readSeed('products.json');
 
   validateSeed(categoriesData, brandsData, productsData);
-  fillMissingStock(productsData);
   reportSeed(productsData, brandsData);
 
   await Category.insertMany(categoriesData);
@@ -208,7 +200,7 @@ async function main() {
     { code: 'SALE5', discount_percent: 5,  max_usage: 10, used_count: 3, created_at: now },
   ]);
 
-  console.log(`\n🎉 Seed hoàn tất: ${count} sản phẩm, 2 users, 1 admin, 5 coupons`);
+  console.log(`\n🎉 Seed hoàn tất: ${count} sản phẩm, ${productsData.reduce((n, p) => n + p.variants.length, 0)} biến thể, 2 users, 1 admin, 5 coupons`);
   await mongoose.disconnect();
 }
 

@@ -23,7 +23,8 @@ export class AdminStatsService {
         const monthly = range === StatsRange.M12;
         const { start, keys } = this.buildBuckets(range);
 
-        const [rows, pendingOrders, totalUsers, totalProducts] = await Promise.all([
+        const [rows, pendingOrders, totalUsers, totalProducts, allOrdersCount, topProductsRaw] = await Promise.all([
+            // Doanh thu từ đơn Delivered theo bucket
             this.orderModel.aggregate<{ _id: string; revenue: number; orders: number }>([
                 { $match: { current_status: 4, created_at: { $gte: start } } },
                 {
@@ -40,13 +41,38 @@ export class AdminStatsService {
                     },
                 },
             ]),
+            // Đơn Pending
             this.orderModel.countDocuments({ current_status: 1 }),
+            // Tổng user
             this.userModel.countDocuments(),
+            // Sản phẩm đang hoạt động
             this.productModel.countDocuments({ status: true }),
+            // Tổng đơn mọi trạng thái trong khoảng range
+            this.orderModel.countDocuments({ created_at: { $gte: start } }),
+            // Top 5 sản phẩm bán chạy (chỉ đơn Delivered)
+            this.orderModel.aggregate<{ _id: string; quantity_sold: number; revenue: number }>([
+                { $match: { current_status: 4, created_at: { $gte: start } } },
+                { $unwind: '$items' },
+                {
+                    $group: {
+                        _id: '$items.product_name',
+                        quantity_sold: { $sum: '$items.quantity' },
+                        revenue: { $sum: '$items.total_price' },
+                    },
+                },
+                { $sort: { quantity_sold: -1, revenue: -1 } },
+                { $limit: 5 },
+            ]),
         ]);
 
         const byKey = new Map(rows.map((r) => [r._id, r]));
         const revenueByDay = keys.map((date) => ({ date, revenue: byKey.get(date)?.revenue ?? 0 }));
+
+        const topProducts = topProductsRaw.map((p) => ({
+            product_name: p._id,
+            quantity_sold: p.quantity_sold,
+            revenue: p.revenue,
+        }));
 
         return {
             range,
@@ -56,6 +82,10 @@ export class AdminStatsService {
             total_products: totalProducts,
             pending_orders: pendingOrders,
             revenue_by_day: revenueByDay,
+            // Trường mới: tổng đơn mọi trạng thái
+            all_orders: allOrdersCount,
+            // Trường mới: top 5 sản phẩm bán chạy
+            top_products: topProducts,
         };
     }
 

@@ -1,5 +1,5 @@
 import { ApiProperty, ApiPropertyOptional } from '@nestjs/swagger';
-import { Type } from 'class-transformer';
+import { Transform, Type } from 'class-transformer';
 import {
     ArrayMinSize, IsArray, IsBoolean, IsInt, IsMongoId, IsNotEmpty,
     IsNumber, IsOptional, IsString, Min, ValidateNested,
@@ -34,7 +34,7 @@ export class CreateVariantDto {
 
     @ApiPropertyOptional({ example: 42990000, nullable: true, description: 'null hoặc bỏ trống = không giảm giá' })
     @IsOptional()
-    @Type(() => Number)
+    @Transform(({ value }) => value === null || value === undefined ? value : Number(value))
     @IsNumber()
     @Min(0)
     discount_price?: number | null;
@@ -44,6 +44,11 @@ export class CreateVariantDto {
     @IsInt()
     @Min(0)
     stock_quantity: number;
+
+    @ApiPropertyOptional({ default: true, description: 'false = tạo variant ở trạng thái ẩn' })
+    @IsOptional()
+    @IsBoolean()
+    status?: boolean;
 }
 
 export class CreateImageDto {
@@ -95,7 +100,12 @@ export class CreateProductDto {
     @IsBoolean()
     is_best_seller?: boolean;
 
-    @ApiProperty({ type: [CreateVariantDto], description: 'Tối thiểu 2 variants' })
+    @ApiPropertyOptional({ default: true, description: 'false = tạo sản phẩm ở trạng thái ẩn' })
+    @IsOptional()
+    @IsBoolean()
+    status?: boolean;
+
+    @ApiProperty({ type: [CreateVariantDto], description: 'Tối thiểu 2 variants đang bán' })
     @IsArray()
     @ArrayMinSize(2)
     @ValidateNested({ each: true })

@@ -1,5 +1,5 @@
 import { ApiPropertyOptional } from '@nestjs/swagger';
-import { Type } from 'class-transformer';
+import { Transform, Type } from 'class-transformer';
 import {
     ArrayMinSize, IsArray, IsBoolean, IsInt, IsMongoId, IsNotEmpty,
     IsNumber, IsOptional, IsString, Min, ValidateNested,
@@ -43,7 +43,7 @@ export class UpdateVariantDto {
 
     @ApiPropertyOptional({ nullable: true, description: 'null = bỏ giảm giá' })
     @IsOptional()
-    @Type(() => Number)
+    @Transform(({ value }) => value === null || value === undefined ? value : Number(value))
     @IsNumber()
     @Min(0)
     discount_price?: number | null;

@@ -3,6 +3,7 @@ import { MongooseModule } from '@nestjs/mongoose';
 import { Module } from '@nestjs/common';
 import { AppController } from './app.controller';
 import { AppService } from './app.service';
+import { HealthController } from './common/health.controller';
 import { AuthModule } from './auth/auth.module';
 import { UsersModule } from './users/users.module';
 import { ProductsModule } from './products/products.module';
@@ -11,6 +12,7 @@ import { BrandsModule } from './brands/brands.module';
 import { DiscountsModule } from './discounts/discounts.module';
 import { OrdersModule } from './orders/orders.module';
 import { AdminModule } from './admin/admin.module';
+import { AdminCategoriesModule } from './admin-categories/admin-categories.module';
 import { MailModule } from './mail/mail.module';
 import { CartModule } from './cart/cart.module';
 import { ReviewsModule } from './reviews/reviews.module';
@@ -31,12 +33,13 @@ import { ReviewsModule } from './reviews/reviews.module';
     DiscountsModule,
     OrdersModule,
     AdminModule,
+    AdminCategoriesModule,
     MailModule,
     BrandsModule,
     CartModule,
     ReviewsModule,
   ],
-  controllers: [AppController],
+  controllers: [AppController, HealthController],
   providers: [AppService],
 })
 export class AppModule { }

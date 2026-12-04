@@ -4,7 +4,8 @@ import { useState } from "react";
 import { useRouter } from "next/navigation";
 import { saveAdminToken } from "@/lib/admin-auth";
 
-const API = process.env.NEXT_PUBLIC_API_URL ?? "http://localhost:3001";
+// Fallback phải bao gồm /api vì NEXT_PUBLIC_API_URL luôn kết thúc bằng /api
+const API = process.env.NEXT_PUBLIC_API_URL ?? "http://localhost:3001/api";
 
 export default function AdminLoginPage() {
   const router = useRouter();
@@ -29,7 +30,7 @@ export default function AdminLoginPage() {
         throw new Error(data?.message ?? "Sai email hoặc mật khẩu");
       }
       const { access_token, admin } = await res.json();
-      saveAdminToken(access_token, admin);
+      saveAdminToken(access_token, { sub: admin._id, email: admin.email, role: "ADMIN" });
       router.push("/admin/dashboard");
     } catch (err: any) {
       setError(err.message);
@@ -39,10 +40,8 @@ export default function AdminLoginPage() {
   }
 
   return (
-    // bg-background + căn giữa — đồng bộ với AuthShell của customer
     <div className="min-h-screen flex items-center justify-center bg-background px-4">
       <div className="surface-card w-full max-w-sm p-8">
-        {/* Logo — cùng style với site-header */}
         <div className="mb-6 text-center">
           <span className="text-2xl font-extrabold tracking-tight text-secondary">
             PC<span className="text-primary">STORE</span>
@@ -94,7 +93,6 @@ export default function AdminLoginPage() {
             </div>
           </div>
 
-          {/* Error — đồng bộ màu danger của design system */}
           {error && (
             <p className="rounded-control bg-danger/5 border border-danger/20
                           px-3 py-2 text-sm text-danger" role="alert">

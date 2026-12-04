@@ -5,6 +5,7 @@ import { usePathname, useRouter } from "next/navigation";
 import {
   LayoutDashboard,
   Package,
+  FolderOpen,
   Users,
   ShoppingCart,
   Tag,
@@ -15,8 +16,9 @@ import { cn } from "@/lib/utils";
 
 const NAV = [
   { href: "/admin/dashboard", label: "Dashboard",     icon: LayoutDashboard },
-  { href: "/admin/products",  label: "Sản phẩm",      icon: Package },
-  { href: "/admin/users",     label: "Người dùng",    icon: Users },
+  { href: "/admin/products",    label: "Sản phẩm",    icon: Package },
+  { href: "/admin/categories", label: "Danh mục",     icon: FolderOpen },
+  { href: "/admin/users",      label: "Người dùng",   icon: Users },
   { href: "/admin/orders",    label: "Đơn hàng",      icon: ShoppingCart },
   { href: "/admin/coupons",   label: "Mã giảm giá",   icon: Tag },
 ];

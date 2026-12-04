@@ -107,7 +107,7 @@ export class AuthController {
                 access_token: auth.access_token,
                 refresh_token: auth.refresh_token,
             }).toString();
-            return res.redirect(`${frontend}/auth/google/callback#${hash}`);
+            return res.redirect(`${frontend}/auth/callback#${hash}`);
         } catch (err: any) {
             this.logger.warn(`Đăng nhập Google thất bại: ${err?.message}`);
             return res.redirect(`${frontend}/login?error=${this.googleErrorCode(err)}`);

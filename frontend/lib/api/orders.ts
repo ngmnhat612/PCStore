@@ -1,112 +1,140 @@
-/**
- * Order API helpers — mirrors backend Order schema exactly.
- * All fields come from GET /orders and GET /orders/:id responses.
- */
-
 import { apiClient } from "@/lib/api-client";
+import type { Paginated } from "@/lib/api/types";
 
 // ---------------------------------------------------------------------------
-// Types
+// Backend response types
 // ---------------------------------------------------------------------------
 
-export type OrderItem = {
+export type ApiOrderItem = {
+  product_id: string;
   variant_id: string;
   product_name: string;
-  variant_name: string;
-  color?: string;
-  size?: string;
-  image_path: string | null;
+  variant_name?: string;
+  brand_name?: string;
+  image_path?: string;
   quantity: number;
-  unit_price: number;
-  total_price: number;
+  price: number;
 };
 
-export type OrderShipping = {
-  recipient_name: string;
+export type ApiOrderAddress = {
+  full_name: string;
   phone: string;
   address_line: string;
   city?: string;
+  note?: string;
 };
 
-export type StatusHistoryEntry = {
-  status: number;
-  changed_at: string; // ISO string after JSON serialisation
+export type ApiStatusHistory = {
+  status: string;
+  updated_at: string;
+  note?: string;
 };
 
-/** Full order — returned by GET /orders/:id */
-export type OrderDetail = {
+export type ApiOrder = {
   _id: string;
-  guest_email: string;
-  coupon_code: string | null;
-  loyalty_points_used: number;
-  loyalty_points_earned: number;
-  items: OrderItem[];
-  shipping: OrderShipping;
+  order_code: string;
+  status: string;
+  items: ApiOrderItem[];
+  shipping_address: ApiOrderAddress;
   subtotal: number;
-  shipping_charge: number;
-  vat: number;
-  discount_amount: number;
-  total: number;
-  current_status: number;
-  status_history: StatusHistoryEntry[];
+  discount_amount?: number;
+  final_total: number;
+  payment_method?: string;
+  status_history?: ApiStatusHistory[];
   created_at: string;
-};
-
-/** Summary row — returned by GET /orders list */
-export type OrderSummary = {
-  _id: string;
-  total: number;
-  current_status: number;
-  item_count: number;
-  first_item: { product_name: string; image_path: string | null } | null;
-  created_at: string;
-};
-
-export type OrderListResponse = {
-  items: OrderSummary[];
-  total: number;
-  page: number;
-  limit: number;
-  totalPages: number;
+  updated_at: string;
 };
 
 // ---------------------------------------------------------------------------
-// Status mapping (backend: 1=Pending 2=Confirmed 3=Shipping 4=Delivered)
+// Mapped (UI) types
 // ---------------------------------------------------------------------------
 
-export const ORDER_STATUSES: Record<number, { label: string; step: number }> = {
-  1: { label: "Chờ xác nhận", step: 0 },
-  2: { label: "Đã xác nhận", step: 1 },
-  3: { label: "Đang giao hàng", step: 2 },
-  4: { label: "Đã giao", step: 3 },
+export type OrderLine = {
+  productId: string;
+  variantId: string;
+  name: string;
+  variantLabel?: string;
+  quantity: number;
+  price: number;
+  image?: string;
 };
 
-export const STATUS_STEPS = [
-  { status: 1, label: "Chờ xác nhận" },
-  { status: 2, label: "Đã xác nhận" },
-  { status: 3, label: "Đang giao hàng" },
-  { status: 4, label: "Đã giao" },
-];
+export type OrderStatusHistoryItem = {
+  status: string;
+  time: string;
+  note?: string;
+};
 
-export function statusLabel(status: number): string {
-  return ORDER_STATUSES[status]?.label ?? `Trạng thái ${status}`;
+export type Order = {
+  id: string;
+  orderCode: string;
+  status: string;
+  lines: OrderLine[];
+  shippingAddress: ApiOrderAddress;
+  subtotal: number;
+  discountAmount: number;
+  total: number;
+  paymentMethod?: string;
+  statusHistory: OrderStatusHistoryItem[];
+  createdAt: string;
+};
+
+export const ORDER_STATUSES = ["Chờ xác nhận", "Đã xác nhận", "Đang giao", "Đã giao"];
+
+// ---------------------------------------------------------------------------
+// Mapper
+// ---------------------------------------------------------------------------
+
+export function mapOrder(api: ApiOrder): Order {
+  return {
+    id: api._id,
+    orderCode: api.order_code,
+    status: api.status,
+    lines: (api.items || []).map((item) => ({
+      productId: String(item.product_id),
+      variantId: String(item.variant_id),
+      name: item.product_name,
+      variantLabel: item.variant_name,
+      quantity: item.quantity,
+      price: item.price,
+      image: item.image_path,
+    })),
+    shippingAddress: api.shipping_address,
+    subtotal: api.subtotal,
+    discountAmount: api.discount_amount ?? 0,
+    total: api.final_total,
+    paymentMethod: api.payment_method,
+    statusHistory: (api.status_history || []).map((h) => ({
+      status: h.status,
+      time: h.updated_at,
+      note: h.note,
+    })),
+    createdAt: api.created_at,
+  };
 }
 
 // ---------------------------------------------------------------------------
-// API calls
+// API functions
 // ---------------------------------------------------------------------------
 
-export async function fetchMyOrders(
-  page = 1,
-  limit = 10
-): Promise<OrderListResponse> {
-  const res = await apiClient.get<OrderListResponse>(
-    `/orders?page=${page}&limit=${limit}`
-  );
-  return res.data;
+export type MyOrdersQuery = { page?: number; limit?: number; status?: string };
+
+/** GET /orders — danh sách đơn của khách đang đăng nhập */
+export async function fetchMyOrders(query: MyOrdersQuery = {}): Promise<Paginated<Order>> {
+  const params: Record<string, string | number> = {};
+  if (query.page) params.page = query.page;
+  if (query.limit) params.limit = query.limit;
+  if (query.status) params.status = query.status;
+  const res = await apiClient.get<Paginated<ApiOrder>>("/orders", { params });
+  return { ...res.data, items: res.data.items.map(mapOrder) };
 }
 
-export async function fetchMyOrderById(id: string): Promise<OrderDetail> {
-  const res = await apiClient.get<OrderDetail>(`/orders/${id}`);
-  return res.data;
+/** GET /orders/:id — chi tiết đơn */
+export async function fetchMyOrder(id: string): Promise<Order | null> {
+  try {
+    const res = await apiClient.get<ApiOrder>(`/orders/${id}`);
+    return mapOrder(res.data);
+  } catch {
+    return null;
+  }
 }

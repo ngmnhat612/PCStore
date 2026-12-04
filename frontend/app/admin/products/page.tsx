@@ -1,168 +1,218 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useCallback, useEffect, useMemo, useState } from "react";
 import Link from "next/link";
 import { adminFetch } from "@/lib/admin-auth";
-import { Plus, Pencil, Trash2, Search } from "lucide-react";
+import { Plus, Pencil, Trash2, Search, RefreshCw } from "lucide-react";
 
-const API = process.env.NEXT_PUBLIC_API_URL ?? "http://localhost/api";
+const API = process.env.NEXT_PUBLIC_API_URL ?? "http://localhost:3001/api";
 
-interface Product {
+type ProductVariant = {
+  selling_price: number;
+  discount_price: number | null;
+  stock_quantity: number;
+  status: boolean;
+};
+
+type Product = {
   _id: string;
   name: string;
-  brand_name: string;
-  category_name: string;
+  brand_name?: string;
+  category_name?: string;
   status: boolean;
-  avg_rating: number;
-  review_count: number;
-  variants: { selling_price: number; discount_price: number | null }[];
-}
+  variants: ProductVariant[];
+};
 
-function minPrice(p: Product) {
-  const prices = p.variants.map((v) => v.discount_price ?? v.selling_price);
-  return Math.min(...prices);
-}
-
-function fmt(n: number) {
+function formatCurrency(value: number) {
   return new Intl.NumberFormat("vi-VN", {
-    style: "currency", currency: "VND", maximumFractionDigits: 0,
-  }).format(n);
+    style: "currency",
+    currency: "VND",
+    maximumFractionDigits: 0,
+  }).format(value);
+}
+
+function readMessage(data: unknown, fallback: string): string {
+  if (data && typeof data === "object" && "message" in data) {
+    const message = (data as { message?: string | string[] }).message;
+    if (Array.isArray(message)) return message.join("; ");
+    if (typeof message === "string" && message.trim()) return message;
+  }
+  return fallback;
 }
 
 export default function ProductsPage() {
   const [products, setProducts] = useState<Product[]>([]);
-  const [loading, setLoading]   = useState(true);
-  const [search, setSearch]     = useState("");
+  const [loading, setLoading] = useState(true);
+  const [loadError, setLoadError] = useState("");
+  const [search, setSearch] = useState("");
   const [deleting, setDeleting] = useState<string | null>(null);
+  const [actionError, setActionError] = useState("");
 
-  async function load() {
+  const loadProducts = useCallback(async () => {
     setLoading(true);
-    const r = await adminFetch(`${API}/admin/products?limit=100`);
-    const d = await r.json();
-    setProducts(Array.isArray(d) ? d : (d.data ?? []));
-    setLoading(false);
+    setLoadError("");
+    try {
+      const response = await adminFetch(`${API}/admin/products?limit=100`);
+      const data: unknown = await response.json().catch(() => null);
+      if (!response.ok) throw new Error(readMessage(data, "Không thể tải danh sách sản phẩm."));
+
+      const body = data as { items?: Product[]; data?: Product[] | { items?: Product[] } } | Product[] | null;
+      const items = Array.isArray(body)
+        ? body
+        : Array.isArray(body?.items)
+          ? body.items
+          : Array.isArray(body?.data)
+            ? body.data
+            : body?.data && !Array.isArray(body.data)
+              ? body.data.items ?? []
+              : [];
+      setProducts(items);
+    } catch (error) {
+      setLoadError(error instanceof Error ? error.message : "Không thể tải danh sách sản phẩm.");
+    } finally {
+      setLoading(false);
+    }
+  }, []);
+
+  useEffect(() => {
+    void loadProducts();
+  }, [loadProducts]);
+
+  const filtered = useMemo(() => {
+    const keyword = search.trim().toLocaleLowerCase("vi-VN");
+    if (!keyword) return products;
+    return products.filter((product) =>
+      `${product.name} ${product.brand_name ?? ""}`.toLocaleLowerCase("vi-VN").includes(keyword),
+    );
+  }, [products, search]);
+
+  async function handleDelete(product: Product) {
+    const accepted = window.confirm(
+      `Ẩn sản phẩm "${product.name}" khỏi cửa hàng? Dữ liệu vẫn được giữ để bảo toàn lịch sử đơn hàng.`,
+    );
+    if (!accepted) return;
+
+    setDeleting(product._id);
+    setActionError("");
+    try {
+      const response = await adminFetch(`${API}/admin/products/${product._id}`, { method: "DELETE" });
+      const data: unknown = await response.json().catch(() => null);
+      if (!response.ok) throw new Error(readMessage(data, "Không thể ẩn sản phẩm."));
+      await loadProducts();
+    } catch (error) {
+      setActionError(error instanceof Error ? error.message : "Không thể ẩn sản phẩm.");
+    } finally {
+      setDeleting(null);
+    }
   }
-
-  useEffect(() => { load(); }, []);
-
-  async function handleDelete(id: string, name: string) {
-    if (!confirm(`Xoá sản phẩm "${name}"?`)) return;
-    setDeleting(id);
-    await adminFetch(`${API}/admin/products/${id}`, { method: "DELETE" });
-    setDeleting(null);
-    load();
-  }
-
-  const filtered = products.filter((p) =>
-    p.name.toLowerCase().includes(search.toLowerCase()) ||
-    p.brand_name.toLowerCase().includes(search.toLowerCase()),
-  );
 
   return (
-    <div className="space-y-4">
-      <div className="flex items-center justify-between">
-        <h1 className="text-2xl font-bold text-secondary">Sản phẩm</h1>
+    <div className="space-y-5">
+      <div className="flex flex-wrap items-center justify-between gap-3">
+        <div>
+          <h1 className="text-2xl font-bold text-secondary">Sản phẩm</h1>
+          <p className="mt-1 text-sm text-text-muted">Quản lý sản phẩm, biến thể, tồn kho và hình ảnh.</p>
+        </div>
         <Link
           href="/admin/products/new"
-          className="flex items-center gap-2 bg-primary hover:bg-primary-hover
-                     text-white text-sm font-semibold px-4 py-2 rounded-control
-                     transition-colors"
+          className="flex items-center gap-2 rounded-control bg-primary px-4 py-2 text-sm font-semibold text-white transition-colors hover:bg-primary-hover"
         >
           <Plus size={16} aria-hidden="true" /> Thêm sản phẩm
         </Link>
       </div>
 
-      {/* Search — dùng select-control cho nhất quán với toàn site */}
       <div className="relative">
-        <Search
-          size={16}
-          className="absolute left-3 top-1/2 -translate-y-1/2 text-text-muted pointer-events-none"
-          aria-hidden="true"
-        />
+        <Search size={16} className="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 text-text-muted" aria-hidden="true" />
         <input
           value={search}
-          onChange={(e) => setSearch(e.target.value)}
-          placeholder="Tìm theo tên, thương hiệu…"
+          onChange={(event) => setSearch(event.target.value)}
+          placeholder="Tìm theo tên sản phẩm hoặc thương hiệu…"
           aria-label="Tìm kiếm sản phẩm"
           className="select-control pl-9"
         />
       </div>
 
-      {/* Table */}
-      <div className="surface-card overflow-hidden">
-        <table className="w-full text-sm">
-          <thead className="bg-surface-muted text-text-secondary text-left border-b border-border">
+      {actionError && (
+        <div className="rounded-lg border border-danger/20 bg-danger/5 px-4 py-3 text-sm text-danger" role="alert">
+          {actionError}
+        </div>
+      )}
+
+      <div className="surface-card overflow-x-auto">
+        <table className="w-full min-w-[980px] text-left text-sm">
+          <thead className="border-b border-border bg-surface-muted text-text-secondary">
             <tr>
               <th className="px-4 py-3 font-semibold">Tên sản phẩm</th>
               <th className="px-4 py-3 font-semibold">Thương hiệu</th>
               <th className="px-4 py-3 font-semibold">Danh mục</th>
               <th className="px-4 py-3 font-semibold">Giá từ</th>
+              <th className="px-4 py-3 font-semibold">Variants</th>
+              <th className="px-4 py-3 font-semibold">Tồn kho</th>
               <th className="px-4 py-3 font-semibold">Trạng thái</th>
-              <th className="px-4 py-3 font-semibold text-right">Thao tác</th>
+              <th className="px-4 py-3 text-right font-semibold">Thao tác</th>
             </tr>
           </thead>
           <tbody className="divide-y divide-border">
             {loading ? (
+              <tr><td colSpan={8} className="py-12 text-center text-text-muted">Đang tải danh sách sản phẩm…</td></tr>
+            ) : loadError ? (
               <tr>
-                <td colSpan={6} className="text-center py-10 text-text-muted">
-                  Đang tải…
+                <td colSpan={8} className="py-10 text-center">
+                  <p className="mb-3 text-sm text-danger" role="alert">{loadError}</p>
+                  <button onClick={() => void loadProducts()} className="inline-flex items-center gap-2 rounded-lg border border-border px-3 py-2 text-sm font-medium text-secondary hover:bg-surface-muted">
+                    <RefreshCw size={14} /> Thử tải lại
+                  </button>
                 </td>
               </tr>
             ) : filtered.length === 0 ? (
-              <tr>
-                <td colSpan={6} className="text-center py-10 text-text-muted">
-                  Không tìm thấy sản phẩm
-                </td>
-              </tr>
-            ) : (
-              filtered.map((p) => (
-                <tr key={p._id} className="hover:bg-surface-muted transition-colors">
-                  <td className="px-4 py-3 font-medium text-secondary max-w-xs truncate">
-                    {p.name}
-                  </td>
-                  <td className="px-4 py-3 text-text-secondary">{p.brand_name}</td>
-                  <td className="px-4 py-3 text-text-secondary">{p.category_name}</td>
-                  <td className="px-4 py-3 text-primary font-semibold price">
-                    {fmt(minPrice(p))}
-                  </td>
+              <tr><td colSpan={8} className="py-12 text-center text-text-muted">
+                {products.length === 0 ? "Chưa có sản phẩm nào." : "Không tìm thấy sản phẩm phù hợp."}
+              </td></tr>
+            ) : filtered.map((product) => {
+              const variants = product.variants ?? [];
+              const activeVariants = variants.filter((variant) => variant.status !== false);
+              const prices = (activeVariants.length ? activeVariants : variants)
+                .map((variant) => variant.discount_price ?? variant.selling_price)
+                .filter((price) => Number.isFinite(price));
+              const minPrice = prices.length ? Math.min(...prices) : null;
+              const stock = activeVariants.reduce((sum, variant) => sum + (Number(variant.stock_quantity) || 0), 0);
+
+              return (
+                <tr key={product._id} className="transition-colors hover:bg-surface-muted">
+                  <td className="max-w-xs truncate px-4 py-3 font-medium text-secondary">{product.name}</td>
+                  <td className="px-4 py-3 text-text-secondary">{product.brand_name || "—"}</td>
+                  <td className="px-4 py-3 text-text-secondary">{product.category_name || "—"}</td>
+                  <td className="px-4 py-3 font-semibold text-primary">{minPrice === null ? "—" : formatCurrency(minPrice)}</td>
+                  <td className="px-4 py-3 text-text-secondary">{activeVariants.length} đang bán / {variants.length} tổng</td>
+                  <td className="px-4 py-3 text-text-secondary">{stock.toLocaleString("vi-VN")}</td>
                   <td className="px-4 py-3">
-                    {/* Badge — đồng bộ màu success/danger của design system */}
-                    <span
-                      className={`inline-block px-2 py-0.5 rounded-full text-xs font-semibold
-                        ${p.status
-                          ? "bg-success/10 text-success"
-                          : "bg-danger/10 text-danger"}`}
-                    >
-                      {p.status ? "Đang bán" : "Ẩn"}
+                    <span className={`inline-block rounded-full px-2 py-0.5 text-xs font-semibold ${product.status ? "bg-success/10 text-success" : "bg-danger/10 text-danger"}`}>
+                      {product.status ? "Đang bán" : "Đã ẩn"}
                     </span>
                   </td>
                   <td className="px-4 py-3 text-right">
                     <div className="flex items-center justify-end gap-1">
-                      <Link
-                        href={`/admin/products/${p._id}`}
-                        className="p-1.5 rounded-lg hover:bg-primary-soft text-text-muted
-                                   hover:text-primary transition-colors"
-                        aria-label={`Sửa ${p.name}`}
-                      >
+                      <Link href={`/admin/products/${product._id}`} className="rounded-lg p-1.5 text-text-muted transition-colors hover:bg-primary-soft hover:text-primary" aria-label={`Sửa ${product.name}`}>
                         <Pencil size={15} />
                       </Link>
                       <button
-                        onClick={() => handleDelete(p._id, p.name)}
-                        disabled={deleting === p._id}
-                        className="p-1.5 rounded-lg hover:bg-danger/10 text-text-muted
-                                   hover:text-danger disabled:opacity-40 transition-colors"
-                        aria-label={`Xoá ${p.name}`}
+                        onClick={() => void handleDelete(product)}
+                        disabled={deleting === product._id || !product.status}
+                        className="rounded-lg p-1.5 text-text-muted transition-colors hover:bg-danger/10 hover:text-danger disabled:cursor-not-allowed disabled:opacity-40"
+                        aria-label={`Ẩn ${product.name}`}
+                        title={product.status ? "Ẩn sản phẩm" : "Sản phẩm đã ẩn"}
                       >
                         <Trash2 size={15} />
                       </button>
                     </div>
                   </td>
                 </tr>
-              ))
-            )}
+              );
+            })}
           </tbody>
         </table>
       </div>
+      <p className="text-xs text-text-muted">Đang hiển thị {filtered.length} / {products.length} sản phẩm đã tải. Tổng tồn kho được tính trên các variant đang bán.</p>
     </div>
   );
 }

@@ -1,0 +1,51 @@
+[
+  {
+    "_id": {
+      "$oid": "28634665d7de09604aa81c00"
+    },
+    "name": "Laptop",
+    "slug": "laptop"
+  },
+  {
+    "_id": {
+      "$oid": "94459c073ecaea16ff0e9871"
+    },
+    "name": "Card đồ họa",
+    "slug": "card-do-hoa"
+  },
+  {
+    "_id": {
+      "$oid": "0f4101e7d9d601fbf98b5495"
+    },
+    "name": "Bộ vi xử lý",
+    "slug": "bo-vi-xu-ly"
+  },
+  {
+    "_id": {
+      "$oid": "4f840ea29e92d25f4947524c"
+    },
+    "name": "RAM",
+    "slug": "ram"
+  },
+  {
+    "_id": {
+      "$oid": "0718a9ccf36701783965543f"
+    },
+    "name": "Ổ cứng SSD",
+    "slug": "o-cung-ssd"
+  },
+  {
+    "_id": {
+      "$oid": "753c4f70b23c5951c38354c2"
+    },
+    "name": "Bo mạch chủ",
+    "slug": "bo-mach-chu"
+  },
+  {
+    "_id": {
+      "$oid": "35c828ad672d82b76071ad51"
+    },
+    "name": "Màn hình",
+    "slug": "man-hinh"
+  }
+]

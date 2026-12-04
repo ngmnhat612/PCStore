@@ -1,0 +1,390 @@
+import {
+    BadRequestException,
+    ConflictException,
+    Injectable,
+    NotFoundException,
+} from '@nestjs/common';
+import { InjectModel } from '@nestjs/mongoose';
+import { isMongoId } from 'class-validator';
+import { Model, Types } from 'mongoose';
+import { Brand, BrandDocument } from '../brands/schemas/brand.schema';
+import { Category, CategoryDocument } from '../categories/schemas/category.schema';
+import { CreateProductDto } from './dto/create-product.dto';
+import { UpdateProductDto } from './dto/update-product.dto';
+import { Product, ProductDocument, Variant } from './schemas/product.schema';
+import { toSlug } from './utils/slug.util';
+
+type VariantSubdocument = Variant & { _id: Types.ObjectId };
+type PopulatedReference = {
+    _id: Types.ObjectId | string;
+    name?: string;
+    slug?: string;
+    logo_path?: string;
+};
+
+@Injectable()
+export class AdminProductsService {
+    constructor(
+        @InjectModel(Product.name) private readonly productModel: Model<ProductDocument>,
+        @InjectModel(Category.name) private readonly categoryModel: Model<CategoryDocument>,
+        @InjectModel(Brand.name) private readonly brandModel: Model<BrandDocument>,
+    ) { }
+
+    /** Admin sees both active and hidden products. */
+    async findAll(query: { search?: string; page?: string; limit?: string }) {
+        const page = this.parsePositiveInteger(query.page, 1);
+        const limit = Math.min(this.parsePositiveInteger(query.limit, 20), 100);
+        const search = query.search?.trim();
+        const filter: Record<string, unknown> = {};
+
+        if (search) {
+            const escaped = search.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+            const matcher = new RegExp(escaped, 'i');
+            filter.$or = [
+                { name: matcher },
+                { brand_name: matcher },
+                { category_name: matcher },
+            ];
+        }
+
+        const [rows, total] = await Promise.all([
+            this.productModel
+                .find(filter)
+                .sort({ created_at: -1, _id: 1 })
+                .skip((page - 1) * limit)
+                .limit(limit)
+                .populate('brand_id', 'name logo_path')
+                .populate('category_id', 'name slug')
+                .lean()
+                .exec(),
+            this.productModel.countDocuments(filter).exec(),
+        ]);
+
+        return {
+            items: rows.map((row) => this.withReferenceDetails(row as unknown as Record<string, unknown>)),
+            total,
+            page,
+            limit,
+            totalPages: Math.ceil(total / limit),
+        };
+    }
+
+    async findOne(id: string) {
+        this.assertMongoId(id, 'ID sản phẩm');
+        const product = await this.productModel
+            .findById(id)
+            .populate('brand_id', 'name logo_path')
+            .populate('category_id', 'name slug')
+            .lean()
+            .exec();
+
+        if (!product) throw new NotFoundException('Không tìm thấy sản phẩm');
+        return this.withReferenceDetails(product as unknown as Record<string, unknown>);
+    }
+
+    async create(dto: CreateProductDto) {
+        this.assertMongoId(dto.category_id, 'ID danh mục');
+        this.assertMongoId(dto.brand_id, 'ID thương hiệu');
+        this.assertDescription(dto.short_description);
+        this.assertMinimumImages(dto.images);
+        this.assertMinimumActiveVariants(dto.variants);
+
+        const [category, brand] = await Promise.all([
+            this.categoryModel.findById(dto.category_id).lean().exec(),
+            this.brandModel.findById(dto.brand_id).lean().exec(),
+        ]);
+        if (!category) throw new BadRequestException('Danh mục không tồn tại');
+        if (!brand) throw new BadRequestException('Thương hiệu không tồn tại');
+
+        const variants = dto.variants.map((variant) => ({
+            sku: variant.sku.trim(),
+            variant_name: variant.variant_name.trim(),
+            color: variant.color?.trim() ?? '',
+            size: variant.size?.trim() ?? '',
+            selling_price: variant.selling_price,
+            discount_price: variant.discount_price ?? null,
+            stock_quantity: variant.stock_quantity,
+            status: variant.status ?? true,
+        }));
+        this.assertVariantValues(variants);
+        this.assertUniqueSkusInPayload(variants.map((variant) => variant.sku));
+
+        const skus = variants.map((variant) => variant.sku);
+        if (await this.productModel.exists({ 'variants.sku': { $in: skus } })) {
+            throw new ConflictException('Có SKU đã tồn tại ở sản phẩm khác');
+        }
+
+        const name = dto.name.trim();
+        const slug = toSlug(name) || 'product';
+        if (await this.productModel.exists({ slug })) {
+            throw new ConflictException('Tên sản phẩm đã tồn tại (slug trùng)');
+        }
+
+        try {
+            const created = await this.productModel.create({
+                category_id: category._id,
+                category_name: category.name,
+                brand_id: brand._id,
+                brand_name: brand.name,
+                name,
+                slug,
+                short_description: dto.short_description.trim(),
+                tags: dto.tags ?? [],
+                is_new: dto.is_new ?? false,
+                is_best_seller: dto.is_best_seller ?? false,
+                status: dto.status ?? true,
+                variants,
+                // CreateImageDto chưa hỗ trợ gắn variant; ảnh tạo mới được lưu là ảnh chung.
+                images: dto.images.map((image, index) => ({
+                    variant_id: null,
+                    image_path: image.image_path.trim(),
+                    sort_order: image.sort_order ?? index,
+                })),
+            });
+            return created.toObject();
+        } catch (error: unknown) {
+            if (this.isDuplicateKeyError(error)) {
+                throw new ConflictException('Tên sản phẩm đã tồn tại (slug trùng)');
+            }
+            throw error;
+        }
+    }
+
+    async update(id: string, dto: UpdateProductDto) {
+        this.assertMongoId(id, 'ID sản phẩm');
+        if (Object.values(dto).every((value) => value === undefined)) {
+            throw new BadRequestException('Không có dữ liệu để cập nhật');
+        }
+
+        // Không lọc status: Admin phải sửa được cả sản phẩm đã ẩn.
+        const product = await this.productModel.findById(id).exec();
+        if (!product) throw new NotFoundException('Không tìm thấy sản phẩm');
+
+        if (dto.category_id !== undefined) {
+            this.assertMongoId(dto.category_id, 'ID danh mục');
+            const category = await this.categoryModel.findById(dto.category_id).lean().exec();
+            if (!category) throw new BadRequestException('Danh mục không tồn tại');
+            product.category_id = category._id;
+            product.category_name = category.name;
+        }
+
+        if (dto.brand_id !== undefined) {
+            this.assertMongoId(dto.brand_id, 'ID thương hiệu');
+            const brand = await this.brandModel.findById(dto.brand_id).lean().exec();
+            if (!brand) throw new BadRequestException('Thương hiệu không tồn tại');
+            product.brand_id = brand._id;
+            product.brand_name = brand.name;
+        }
+
+        if (dto.name !== undefined) {
+            const name = dto.name.trim();
+            if (name !== product.name) {
+                const slug = toSlug(name) || 'product';
+                const slugExists = await this.productModel.exists({
+                    slug,
+                    _id: { $ne: product._id },
+                });
+                if (slugExists) throw new ConflictException('Tên sản phẩm đã tồn tại (slug trùng)');
+                product.name = name;
+                product.slug = slug;
+            }
+        }
+
+        if (dto.short_description !== undefined) {
+            this.assertDescription(dto.short_description);
+            product.short_description = dto.short_description.trim();
+        }
+        if (dto.tags !== undefined) product.tags = dto.tags;
+        if (dto.is_new !== undefined) product.is_new = dto.is_new;
+        if (dto.is_best_seller !== undefined) product.is_best_seller = dto.is_best_seller;
+        if (dto.status !== undefined) product.status = dto.status;
+
+        // Merge variants by _id. Omitted old variants are intentionally retained.
+        const variants = product.variants as unknown as VariantSubdocument[];
+        if (dto.variants !== undefined) {
+            for (const incoming of dto.variants) {
+                if (incoming._id) {
+                    this.assertMongoId(incoming._id, 'ID variant');
+                    const current = variants.find((variant) => variant._id.toString() === incoming._id);
+                    if (!current) {
+                        throw new BadRequestException(`Variant ${incoming._id} không thuộc sản phẩm này`);
+                    }
+                    if (incoming.sku !== undefined) current.sku = incoming.sku.trim();
+                    if (incoming.variant_name !== undefined) current.variant_name = incoming.variant_name.trim();
+                    if (incoming.color !== undefined) current.color = incoming.color.trim();
+                    if (incoming.size !== undefined) current.size = incoming.size.trim();
+                    if (incoming.selling_price !== undefined) current.selling_price = incoming.selling_price;
+                    if (incoming.discount_price !== undefined) current.discount_price = incoming.discount_price;
+                    if (incoming.stock_quantity !== undefined) current.stock_quantity = incoming.stock_quantity;
+                    if (incoming.status !== undefined) current.status = incoming.status;
+                } else {
+                    if (
+                        !incoming.sku?.trim() ||
+                        !incoming.variant_name?.trim() ||
+                        incoming.selling_price === undefined ||
+                        incoming.stock_quantity === undefined
+                    ) {
+                        throw new BadRequestException(
+                            'Variant mới cần đủ: sku, variant_name, selling_price, stock_quantity',
+                        );
+                    }
+                    product.variants.push({
+                        sku: incoming.sku.trim(),
+                        variant_name: incoming.variant_name.trim(),
+                        color: incoming.color?.trim() ?? '',
+                        size: incoming.size?.trim() ?? '',
+                        selling_price: incoming.selling_price,
+                        discount_price: incoming.discount_price ?? null,
+                        stock_quantity: incoming.stock_quantity,
+                        status: incoming.status ?? true,
+                    });
+                }
+            }
+        }
+
+        const mergedVariants = product.variants as unknown as VariantSubdocument[];
+        this.assertMinimumActiveVariants(mergedVariants);
+        this.assertVariantValues(mergedVariants);
+        const skus = mergedVariants.map((variant) => variant.sku.trim());
+        this.assertUniqueSkusInPayload(skus);
+
+        if (await this.productModel.exists({
+            _id: { $ne: product._id },
+            'variants.sku': { $in: skus },
+        })) {
+            throw new ConflictException('Có SKU đã tồn tại ở sản phẩm khác');
+        }
+
+        // Không gửi images => giữ nguyên ảnh hiện tại. Có gửi => thay toàn bộ danh sách.
+        if (dto.images !== undefined) {
+            this.assertMinimumImages(dto.images);
+            const variantIds = new Set(mergedVariants.map((variant) => variant._id.toString()));
+            for (const image of dto.images) {
+                if (image.variant_id && !variantIds.has(image.variant_id)) {
+                    throw new BadRequestException(
+                        `Ảnh gắn variant ${image.variant_id} không thuộc sản phẩm này`,
+                    );
+                }
+            }
+            product.images = dto.images.map((image, index) => ({
+                variant_id: image.variant_id ? new Types.ObjectId(image.variant_id) : null,
+                image_path: image.image_path.trim(),
+                sort_order: image.sort_order ?? index,
+            }));
+        }
+
+        try {
+            await product.save();
+            return product.toObject();
+        } catch (error: unknown) {
+            if (this.isDuplicateKeyError(error)) {
+                throw new ConflictException('Tên sản phẩm đã tồn tại (slug trùng)');
+            }
+            throw error;
+        }
+    }
+
+    /** Soft-delete only: order history can continue referencing this product. */
+    async remove(id: string) {
+        this.assertMongoId(id, 'ID sản phẩm');
+        const product = await this.productModel
+            .findByIdAndUpdate(id, { $set: { status: false } }, { new: true })
+            .select('_id name status')
+            .lean()
+            .exec();
+        if (!product) throw new NotFoundException('Không tìm thấy sản phẩm');
+        return { _id: product._id, name: product.name, status: product.status };
+    }
+
+    private withReferenceDetails(product: Record<string, unknown>) {
+        const brandRef = product.brand_id as PopulatedReference | Types.ObjectId | null;
+        const categoryRef = product.category_id as PopulatedReference | Types.ObjectId | null;
+        const brand = this.isPopulatedReference(brandRef) ? brandRef : null;
+        const category = this.isPopulatedReference(categoryRef) ? categoryRef : null;
+
+        return {
+            ...product,
+            brand_id: brand?._id?.toString() ?? brandRef?.toString() ?? null,
+            category_id: category?._id?.toString() ?? categoryRef?.toString() ?? null,
+            brand: brand ? { ...brand, _id: brand._id.toString() } : null,
+            category: category ? { ...category, _id: category._id.toString() } : null,
+        };
+    }
+
+    private isPopulatedReference(
+        value: PopulatedReference | Types.ObjectId | null,
+    ): value is PopulatedReference {
+        return !!value && typeof value === 'object' && '_id' in value &&
+            'name' in value && typeof (value as PopulatedReference).name === 'string';
+    }
+
+    private parsePositiveInteger(value: string | undefined, fallback: number) {
+        if (value === undefined || value.trim() === '') return fallback;
+        const parsed = Number.parseInt(value, 10);
+        return Number.isFinite(parsed) && parsed > 0 ? parsed : fallback;
+    }
+
+    private assertMongoId(value: string, label: string) {
+        if (!isMongoId(value)) throw new BadRequestException(`${label} không hợp lệ`);
+    }
+
+    private assertDescription(value: string) {
+        const lines = value.split(/\r?\n/).filter((line) => line.trim().length > 0);
+        if (lines.length < 5) {
+            throw new BadRequestException(
+                'Mô tả cần tối thiểu 5 dòng (ngăn cách bằng ký tự xuống dòng)',
+            );
+        }
+    }
+
+    private assertMinimumImages(images: { image_path: string }[] | undefined) {
+        if (!images || images.length < 3) {
+            throw new BadRequestException('Sản phẩm phải có tối thiểu 3 hình ảnh');
+        }
+        if (images.some((image) => !image.image_path?.trim() || image.image_path.trim().startsWith('data:'))) {
+            throw new BadRequestException('Đường dẫn ảnh không hợp lệ; không lưu ảnh Base64');
+        }
+    }
+
+    private assertMinimumActiveVariants(variants: Array<{ status?: boolean }>) {
+        if (!variants || variants.filter((variant) => variant.status !== false).length < 2) {
+            throw new BadRequestException('Sản phẩm phải có tối thiểu 2 variant đang bán');
+        }
+    }
+
+    private assertVariantValues(variants: Array<{
+        sku: string;
+        selling_price: number;
+        discount_price?: number | null;
+        stock_quantity: number;
+    }>) {
+        for (const variant of variants) {
+            if (!variant.sku?.trim()) throw new BadRequestException('SKU không được để trống');
+            if (!Number.isFinite(variant.selling_price) || variant.selling_price < 0) {
+                throw new BadRequestException(`Variant ${variant.sku}: giá bán không hợp lệ`);
+            }
+            if (!Number.isInteger(variant.stock_quantity) || variant.stock_quantity < 0) {
+                throw new BadRequestException(`Variant ${variant.sku}: tồn kho phải là số nguyên không âm`);
+            }
+            if (variant.discount_price != null) {
+                if (!Number.isFinite(variant.discount_price) || variant.discount_price < 0) {
+                    throw new BadRequestException(`Variant ${variant.sku}: giá giảm không hợp lệ`);
+                }
+                if (variant.discount_price >= variant.selling_price) {
+                    throw new BadRequestException(`Variant ${variant.sku}: giá giảm phải nhỏ hơn giá bán`);
+                }
+            }
+        }
+    }
+
+    private assertUniqueSkusInPayload(skus: string[]) {
+        if (new Set(skus).size !== skus.length) {
+            throw new ConflictException('SKU của các variant bị trùng nhau');
+        }
+    }
+
+    private isDuplicateKeyError(error: unknown): boolean {
+        return typeof error === 'object' && error !== null && 'code' in error &&
+            (error as { code?: number }).code === 11000;
+    }
+}

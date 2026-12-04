@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 180" role="img" aria-label="Motherboard Pro">
+<defs><linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#d1fae5"/><stop offset="1" stop-color="#ffffff"/></linearGradient><linearGradient id="screen" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#047857"/><stop offset="1" stop-color="#0f172a"/></linearGradient></defs>
+<rect width="400" height="180" rx="18" fill="url(#bg)"/>
+<circle cx="330" cy="28" r="50" fill="#047857" opacity=".08"/><circle cx="58" cy="154" r="44" fill="#047857" opacity=".06"/>
+<rect x="105" y="18" width="190" height="142" rx="8" fill="#064e3b"/><rect x="135" y="44" width="86" height="68" rx="5" fill="#0f172a" stroke="#6ee7b7" stroke-width="3"/><rect x="235" y="35" width="42" height="89" rx="4" fill="#475569"/><path d="M121 28h56m-50 105h40m90 12h20" stroke="#a7f3d0" stroke-width="4"/>
+<text x="200" y="171" text-anchor="middle" font-family="Arial,sans-serif" font-size="10" font-weight="700" letter-spacing="2" fill="#047857" opacity=".75">MOTHERBOARD PRO</text>
+</svg>

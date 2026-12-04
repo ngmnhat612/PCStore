@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 180" role="img" aria-label="Monitor Ultra">
+<defs><linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#cffafe"/><stop offset="1" stop-color="#ffffff"/></linearGradient><linearGradient id="screen" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#0891b2"/><stop offset="1" stop-color="#0f172a"/></linearGradient></defs>
+<rect width="400" height="180" rx="18" fill="url(#bg)"/>
+<circle cx="330" cy="28" r="50" fill="#0891b2" opacity=".08"/><circle cx="58" cy="154" r="44" fill="#0891b2" opacity=".06"/>
+<rect x="77" y="22" width="246" height="116" rx="9" fill="#1e293b"/><rect x="86" y="31" width="228" height="98" rx="5" fill="url(#screen)"/><path d="M90 112c48-70 90 33 135-31s68-10 86-40v88H90z" fill="#22d3ee" opacity=".7"/><path d="M191 138v18m-42 2h84" stroke="#64748b" stroke-width="8" stroke-linecap="round"/>
+<text x="200" y="171" text-anchor="middle" font-family="Arial,sans-serif" font-size="10" font-weight="700" letter-spacing="2" fill="#0891b2" opacity=".75">MONITOR ULTRA</text>
+</svg>

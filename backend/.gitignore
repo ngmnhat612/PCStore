@@ -1,0 +1,23 @@
+# Bí mật: KHÔNG commit (giữ lại .env.example)
+.env
+.env.*
+!.env.example
+
+# Docker chạy local
+docker-compose.override.yml
+
+# Node / build
+node_modules/
+dist/
+.next/
+out/
+coverage/
+*.tsbuildinfo
+*.log
+npm-debug.log*
+
+# IDE / hệ điều hành
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db

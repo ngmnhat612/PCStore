@@ -1,8 +1,7 @@
 import type { Metadata } from "next";
 import "@/app/globals.css";
 import { AppProviders } from "@/components/providers";
-import { SiteHeader } from "@/components/layout/site-header";
-import { SiteFooter } from "@/components/layout/site-footer";
+import { ConditionalShell } from "@/components/conditional-shell";
 
 export const metadata: Metadata = {
   title: { default: "PCStore | Máy tính & linh kiện chính hãng", template: "%s | PCStore" },
@@ -20,9 +19,7 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
       </head>
       <body>
         <AppProviders>
-          <SiteHeader />
-          <main className="min-h-[60vh]">{children}</main>
-          <SiteFooter />
+          <ConditionalShell>{children}</ConditionalShell>
         </AppProviders>
       </body>
     </html>

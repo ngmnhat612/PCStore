@@ -1,0 +1,100 @@
+[
+  {
+    "_id": {
+      "$oid": "737b5f707f6be6adcb03213f"
+    },
+    "name": "Acer",
+    "logo_path": ""
+  },
+  {
+    "_id": {
+      "$oid": "b1f2df9a130b97afc387dec4"
+    },
+    "name": "HP",
+    "logo_path": ""
+  },
+  {
+    "_id": {
+      "$oid": "997068826abbadb2557f21c6"
+    },
+    "name": "ASUS",
+    "logo_path": ""
+  },
+  {
+    "_id": {
+      "$oid": "8215583e6c49144771986e7f"
+    },
+    "name": "Dell",
+    "logo_path": ""
+  },
+  {
+    "_id": {
+      "$oid": "1a6208db9304e4096ff7e541"
+    },
+    "name": "Chưa xác định",
+    "logo_path": ""
+  },
+  {
+    "_id": {
+      "$oid": "303ffe3fbee3411332edc205"
+    },
+    "name": "Lenovo",
+    "logo_path": ""
+  },
+  {
+    "_id": {
+      "$oid": "ebecbfff94642c9e769fef45"
+    },
+    "name": "AMD",
+    "logo_path": ""
+  },
+  {
+    "_id": {
+      "$oid": "a170e6101d1118b5ec9c3a28"
+    },
+    "name": "Intel",
+    "logo_path": ""
+  },
+  {
+    "_id": {
+      "$oid": "34d69624db77b46eb88fefb5"
+    },
+    "name": "Kingsman",
+    "logo_path": ""
+  },
+  {
+    "_id": {
+      "$oid": "0fb6dd08799dcb75d5faa22f"
+    },
+    "name": "Kingston",
+    "logo_path": ""
+  },
+  {
+    "_id": {
+      "$oid": "674d621b562d82b6596ec531"
+    },
+    "name": "MSI",
+    "logo_path": ""
+  },
+  {
+    "_id": {
+      "$oid": "8e05895fcdd30989d2235f95"
+    },
+    "name": "LG",
+    "logo_path": ""
+  },
+  {
+    "_id": {
+      "$oid": "21d46d788400136dd502b680"
+    },
+    "name": "Samsung",
+    "logo_path": ""
+  },
+  {
+    "_id": {
+      "$oid": "84c5b4106ec8086550e2c4e1"
+    },
+    "name": "Apple",
+    "logo_path": ""
+  }
+]

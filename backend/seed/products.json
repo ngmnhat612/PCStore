@@ -1,0 +1,4131 @@
+[
+  {
+    "_id": {
+      "$oid": "2e31b23882cd59946b476ede"
+    },
+    "category_id": {
+      "$oid": "28634665d7de09604aa81c00"
+    },
+    "category_name": "Laptop",
+    "brand_id": {
+      "$oid": "737b5f707f6be6adcb03213f"
+    },
+    "brand_name": "Acer",
+    "name": "Laptop Acer Aspire Go 15 AI AG15-52P-52WT Ultra5 FHD/Win11",
+    "slug": "laptop-acer-aspire-go-15-ai-ag15-52p-52wt-ultra5-fhd-win11",
+    "short_description": "Laptop Acer Aspire Go 15 AI AG15-52P-52WT Ultra5 FHD/Win11 là sản phẩm thuộc danh mục Laptop, mang thương hiệu Acer.\nThiết kế và cấu hình hướng đến nhu cầu sử dụng phổ biến trong học tập, làm việc hoặc giải trí.\nThông tin phiên bản, màu sắc và mức giá được trình bày riêng để người mua dễ so sánh.\nSản phẩm có nhiều lựa chọn biến thể; mỗi biến thể được quản lý mã SKU và tồn kho độc lập.\nDữ liệu giá và thông tin mô tả trong bộ seed là dữ liệu giả lập phục vụ kiểm thử giao diện, không phải báo giá thương mại.",
+    "tags": [
+      "laptop",
+      "acer"
+    ],
+    "is_new": false,
+    "is_best_seller": false,
+    "status": true,
+    "avg_rating": 0,
+    "review_count": 0,
+    "variants": [
+      {
+        "_id": {
+          "$oid": "f400a6438534af10d23e16e8"
+        },
+        "sku": "00928037",
+        "variant_name": "115U/16GB/512GB/15.6\"",
+        "color": "Đen",
+        "size": "",
+        "selling_price": 12990000,
+        "discount_price": null,
+        "stock_quantity": 7,
+        "status": true
+      },
+      {
+        "_id": {
+          "$oid": "47b34e0a8f672d12e5474030"
+        },
+        "sku": "00928037-B",
+        "variant_name": "115U/32GB/1024GB/15.6\"",
+        "color": "Trắng",
+        "size": "",
+        "selling_price": 14020000,
+        "discount_price": null,
+        "stock_quantity": 5,
+        "status": true
+      }
+    ],
+    "images": [
+      {
+        "variant_id": {
+          "$oid": "f400a6438534af10d23e16e8"
+        },
+        "image_path": "images/products/laptop-acer-aspire-go-15-ai-ag15-52p-52wt-ultra5-fhd-win11-115u-16gb-512gb-15-6/01-acer_aspire_go_15_ai_ag15_52p_52wt_5_78484803ed.jpg",
+        "sort_order": 1
+      },
+      {
+        "variant_id": {
+          "$oid": "f400a6438534af10d23e16e8"
+        },
+        "image_path": "images/products/laptop-acer-aspire-go-15-ai-ag15-52p-52wt-ultra5-fhd-win11-115u-16gb-512gb-15-6/02-acer_aspire_go_15_ai_ag15_52p_52wt_1_d67ab4a8c7.jpg",
+        "sort_order": 2
+      }
+    ],
+    "created_at": {
+      "$date": "2026-12-03T07:52:23Z"
+    },
+    "updated_at": {
+      "$date": "2026-12-03T07:52:23Z"
+    }
+  },
+  {
+    "_id": {
+      "$oid": "9905c6cc8d48fed243628c65"
+    },
+    "category_id": {
+      "$oid": "28634665d7de09604aa81c00"
+    },
+    "category_name": "Laptop",
+    "brand_id": {
+      "$oid": "b1f2df9a130b97afc387dec4"
+    },
+    "brand_name": "HP",
+    "name": "Laptop HP 250R G10 Core FHD/Win11 (C3SH7AT)",
+    "slug": "laptop-hp-250r-g10-core-fhd-win11-c3sh7at",
+    "short_description": "Laptop HP 250R G10 Core FHD/Win11 (C3SH7AT) là sản phẩm thuộc danh mục Laptop, mang thương hiệu HP.\nThiết kế và cấu hình hướng đến nhu cầu sử dụng phổ biến trong học tập, làm việc hoặc giải trí.\nThông tin phiên bản, màu sắc và mức giá được trình bày riêng để người mua dễ so sánh.\nSản phẩm có nhiều lựa chọn biến thể; mỗi biến thể được quản lý mã SKU và tồn kho độc lập.\nDữ liệu giá và thông tin mô tả trong bộ seed là dữ liệu giả lập phục vụ kiểm thử giao diện, không phải báo giá thương mại.",
+    "tags": [
+      "laptop",
+      "hp"
+    ],
+    "is_new": false,
+    "is_best_seller": false,
+    "status": true,
+    "avg_rating": 0,
+    "review_count": 0,
+    "variants": [
+      {
+        "_id": {
+          "$oid": "b694bd89e62a15056540a871"
+        },
+        "sku": "00922642",
+        "variant_name": "5-120U/16GB/512GB/15.6\"",
+        "color": "Bạc",
+        "size": "",
+        "selling_price": 12990000,
+        "discount_price": null,
+        "stock_quantity": 14,
+        "status": true
+      },
+      {
+        "_id": {
+          "$oid": "49863795d92d485d61d121f6"
+        },
+        "sku": "00922642-B",
+        "variant_name": "5-120U/32GB/1024GB/15.6\"",
+        "color": "Xám",
+        "size": "",
+        "selling_price": 14020000,
+        "discount_price": null,
+        "stock_quantity": 18,
+        "status": true
+      }
+    ],
+    "images": [
+      {
+        "variant_id": {
+          "$oid": "b694bd89e62a15056540a871"
+        },
+        "image_path": "images/products/laptop-hp-250r-g10-core-fhd-win11-c3sh7at-5-120u-16gb-512gb-15-6/01-hp_250r_g10_silver_no_figer_01_4189a6deca.png",
+        "sort_order": 1
+      }
+    ],
+    "created_at": {
+      "$date": "2026-12-03T07:52:23Z"
+    },
+    "updated_at": {
+      "$date": "2026-12-03T07:52:23Z"
+    }
+  },
+  {
+    "_id": {
+      "$oid": "5e4baae3e873fbea9b972050"
+    },
+    "category_id": {
+      "$oid": "28634665d7de09604aa81c00"
+    },
+    "category_name": "Laptop",
+    "brand_id": {
+      "$oid": "997068826abbadb2557f21c6"
+    },
+    "brand_name": "ASUS",
+    "name": "Laptop Asus Vivobook X1404VA-EB355W Core 7 FHD/Win11",
+    "slug": "laptop-asus-vivobook-x1404va-eb355w-core-7-fhd-win11",
+    "short_description": "Laptop Asus Vivobook X1404VA-EB355W Core 7 FHD/Win11 là sản phẩm thuộc danh mục Laptop, mang thương hiệu ASUS.\nThiết kế và cấu hình hướng đến nhu cầu sử dụng phổ biến trong học tập, làm việc hoặc giải trí.\nThông tin phiên bản, màu sắc và mức giá được trình bày riêng để người mua dễ so sánh.\nSản phẩm có nhiều lựa chọn biến thể; mỗi biến thể được quản lý mã SKU và tồn kho độc lập.\nDữ liệu giá và thông tin mô tả trong bộ seed là dữ liệu giả lập phục vụ kiểm thử giao diện, không phải báo giá thương mại.",
+    "tags": [
+      "laptop",
+      "asus"
+    ],
+    "is_new": false,
+    "is_best_seller": false,
+    "status": true,
+    "avg_rating": 0,
+    "review_count": 0,
+    "variants": [
+      {
+        "_id": {
+          "$oid": "02cb6e1743a9388b9d999994"
+        },
+        "sku": "00924298",
+        "variant_name": "150U/16GB/512GB/14\"",
+        "color": "Trắng",
+        "size": "",
+        "selling_price": 12990000,
+        "discount_price": null,
+        "stock_quantity": 21,
+        "status": true
+      },
+      {
+        "_id": {
+          "$oid": "47f34d97d15dc377ff01d812"
+        },
+        "sku": "00924298-B",
+        "variant_name": "150U/32GB/1024GB/14\"",
+        "color": "Xanh đậm",
+        "size": "",
+        "selling_price": 14020000,
+        "discount_price": null,
+        "stock_quantity": 31,
+        "status": true
+      }
+    ],
+    "images": [
+      {
+        "variant_id": {
+          "$oid": "02cb6e1743a9388b9d999994"
+        },
+        "image_path": "images/products/laptop-asus-vivobook-x1404va-eb355w-core-7-fhd-win11-150u-16gb-512gb-14/01-asus_vivobook_14_x1404_1_172d6c07b6.png",
+        "sort_order": 1
+      },
+      {
+        "variant_id": {
+          "$oid": "02cb6e1743a9388b9d999994"
+        },
+        "image_path": "images/products/laptop-asus-vivobook-x1404va-eb355w-core-7-fhd-win11-150u-16gb-512gb-14/02-507x85_3_e2ac152b3e.png",
+        "sort_order": 2
+      }
+    ],
+    "created_at": {
+      "$date": "2026-12-03T07:52:23Z"
+    },
+    "updated_at": {
+      "$date": "2026-12-03T07:52:23Z"
+    }
+  },
+  {
+    "_id": {
+      "$oid": "8805c38e699f8285b8cb38fd"
+    },
+    "category_id": {
+      "$oid": "28634665d7de09604aa81c00"
+    },
+    "category_name": "Laptop",
+    "brand_id": {
+      "$oid": "8215583e6c49144771986e7f"
+    },
+    "brand_name": "Dell",
+    "name": "Laptop Dell 14 DC14250 Core 5 FHD+/Win11/Office Home 2024/Microsoft 365",
+    "slug": "laptop-dell-14-dc14250-core-5-fhd-win11-office-home-2024-microsoft-365",
+    "short_description": "Laptop Dell 14 DC14250 Core 5 FHD+/Win11/Office Home 2024/Microsoft 365 là sản phẩm thuộc danh mục Laptop, mang thương hiệu Dell.\nThiết kế và cấu hình hướng đến nhu cầu sử dụng phổ biến trong học tập, làm việc hoặc giải trí.\nThông tin phiên bản, màu sắc và mức giá được trình bày riêng để người mua dễ so sánh.\nSản phẩm có nhiều lựa chọn biến thể; mỗi biến thể được quản lý mã SKU và tồn kho độc lập.\nDữ liệu giá và thông tin mô tả trong bộ seed là dữ liệu giả lập phục vụ kiểm thử giao diện, không phải báo giá thương mại.",
+    "tags": [
+      "laptop",
+      "dell"
+    ],
+    "is_new": false,
+    "is_best_seller": false,
+    "status": true,
+    "avg_rating": 0,
+    "review_count": 0,
+    "variants": [
+      {
+        "_id": {
+          "$oid": "b65e9bedbae435d1ee8dc25c"
+        },
+        "sku": "00924497",
+        "variant_name": "120U/16GB/512GB/14\"",
+        "color": "Xám",
+        "size": "",
+        "selling_price": 12990000,
+        "discount_price": null,
+        "stock_quantity": 28,
+        "status": true
+      },
+      {
+        "_id": {
+          "$oid": "e4f5dccbf71608b8134134fe"
+        },
+        "sku": "00924497-B",
+        "variant_name": "120U/32GB/1024GB/14\"",
+        "color": "Đỏ",
+        "size": "",
+        "selling_price": 14020000,
+        "discount_price": null,
+        "stock_quantity": 17,
+        "status": true
+      }
+    ],
+    "images": [
+      {
+        "variant_id": {
+          "$oid": "b65e9bedbae435d1ee8dc25c"
+        },
+        "image_path": "images/products/laptop-dell-14-dc14250-core-5-fhd-win11-office-home-2024-microsoft-365-120u-16gb-512gb-14/01-dell_14_dc14250_bac_01_187ecc6453.png",
+        "sort_order": 1
+      },
+      {
+        "variant_id": {
+          "$oid": "b65e9bedbae435d1ee8dc25c"
+        },
+        "image_path": "images/products/laptop-dell-14-dc14250-core-5-fhd-win11-office-home-2024-microsoft-365-120u-16gb-512gb-14/02-Dell_14_DC_14250_8_1cbdb6acfd.jpg",
+        "sort_order": 2
+      }
+    ],
+    "created_at": {
+      "$date": "2026-12-03T07:52:23Z"
+    },
+    "updated_at": {
+      "$date": "2026-12-03T07:52:23Z"
+    }
+  },
+  {
+    "_id": {
+      "$oid": "2c0cbe3fdd64129e24db60e1"
+    },
+    "category_id": {
+      "$oid": "28634665d7de09604aa81c00"
+    },
+    "category_name": "Laptop",
+    "brand_id": {
+      "$oid": "303ffe3fbee3411332edc205"
+    },
+    "brand_name": "Lenovo",
+    "name": "Laptop Lenovo IdeaPad Slim 3 16IWC11 Core 5 WUXGA/Win11HSL (83RS002KVN)",
+    "slug": "laptop-lenovo-ideapad-slim-3-16iwc11-core-5-wuxga-win11hsl-83rs002kvn",
+    "short_description": "Laptop Lenovo IdeaPad Slim 3 16IWC11 Core 5 WUXGA/Win11HSL (83RS002KVN) là sản phẩm thuộc danh mục Laptop, mang thương hiệu Lenovo.\nThiết kế và cấu hình hướng đến nhu cầu sử dụng phổ biến trong học tập, làm việc hoặc giải trí.\nThông tin phiên bản, màu sắc và mức giá được trình bày riêng để người mua dễ so sánh.\nSản phẩm có nhiều lựa chọn biến thể; mỗi biến thể được quản lý mã SKU và tồn kho độc lập.\nDữ liệu giá và thông tin mô tả trong bộ seed là dữ liệu giả lập phục vụ kiểm thử giao diện, không phải báo giá thương mại.",
+    "tags": [
+      "laptop",
+      "lenovo"
+    ],
+    "is_new": false,
+    "is_best_seller": false,
+    "status": true,
+    "avg_rating": 0,
+    "review_count": 0,
+    "variants": [
+      {
+        "_id": {
+          "$oid": "ef1597a45272bc1bcd760181"
+        },
+        "sku": "00930377",
+        "variant_name": "320/AI/8GB/512GB/16\"",
+        "color": "Xanh đậm",
+        "size": "",
+        "selling_price": 12990000,
+        "discount_price": null,
+        "stock_quantity": 35,
+        "status": true
+      },
+      {
+        "_id": {
+          "$oid": "412991446ce7418966508cbc"
+        },
+        "sku": "00930377-B",
+        "variant_name": "320/AI/16GB/1024GB/16\"",
+        "color": "Đen",
+        "size": "",
+        "selling_price": 14020000,
+        "discount_price": null,
+        "stock_quantity": 30,
+        "status": true
+      }
+    ],
+    "images": [
+      {
+        "variant_id": {
+          "$oid": "ef1597a45272bc1bcd760181"
+        },
+        "image_path": "images/products/laptop-lenovo-ideapad-slim-3-16iwc11-core-5-wuxga-win11hsl-83rs002kvn-320-ai-8gb-512gb-16/01-00930377_lenovo_ideapad_slim_3_16iwc11_01_dae181.png",
+        "sort_order": 1
+      },
+      {
+        "variant_id": {
+          "$oid": "ef1597a45272bc1bcd760181"
+        },
+        "image_path": "images/products/laptop-lenovo-ideapad-slim-3-16iwc11-core-5-wuxga-win11hsl-83rs002kvn-320-ai-8gb-512gb-16/02-Lenovo_Idea_Pad_Slim_3_16_IWC_11_1_35b48b02d8.jpg",
+        "sort_order": 2
+      }
+    ],
+    "created_at": {
+      "$date": "2026-12-03T07:52:23Z"
+    },
+    "updated_at": {
+      "$date": "2026-12-03T07:52:23Z"
+    }
+  },
+  {
+    "_id": {
+      "$oid": "f21e461a8996077891d137cf"
+    },
+    "category_id": {
+      "$oid": "28634665d7de09604aa81c00"
+    },
+    "category_name": "Laptop",
+    "brand_id": {
+      "$oid": "737b5f707f6be6adcb03213f"
+    },
+    "brand_name": "Acer",
+    "name": "Laptop Acer Gaming Aspire 7 A715-59G-59RD Core 5 FHD/RTX3050 4GB/Win 11",
+    "slug": "laptop-acer-gaming-aspire-7-a715-59g-59rd-core-5-fhd-rtx3050-4gb-win-11",
+    "short_description": "Laptop Acer Gaming Aspire 7 A715-59G-59RD Core 5 FHD/RTX3050 4GB/Win 11 là sản phẩm thuộc danh mục Laptop, mang thương hiệu Acer.\nThiết kế và cấu hình hướng đến nhu cầu sử dụng phổ biến trong học tập, làm việc hoặc giải trí.\nThông tin phiên bản, màu sắc và mức giá được trình bày riêng để người mua dễ so sánh.\nSản phẩm có nhiều lựa chọn biến thể; mỗi biến thể được quản lý mã SKU và tồn kho độc lập.\nDữ liệu giá và thông tin mô tả trong bộ seed là dữ liệu giả lập phục vụ kiểm thử giao diện, không phải báo giá thương mại.",
+    "tags": [
+      "laptop",
+      "acer"
+    ],
+    "is_new": false,
+    "is_best_seller": false,
+    "status": true,
+    "avg_rating": 0,
+    "review_count": 0,
+    "variants": [
+      {
+        "_id": {
+          "$oid": "fa60a0582e32eb3232bd66b8"
+        },
+        "sku": "00930069",
+        "variant_name": "210H/16GB/512GB/15.6\"",
+        "color": "Đỏ",
+        "size": "",
+        "selling_price": 12990000,
+        "discount_price": null,
+        "stock_quantity": 42,
+        "status": true
+      },
+      {
+        "_id": {
+          "$oid": "58bbaa9577ed4f4ceddf64a1"
+        },
+        "sku": "00930069-B",
+        "variant_name": "210H/32GB/1024GB/15.6\"",
+        "color": "Bạc",
+        "size": "",
+        "selling_price": 14020000,
+        "discount_price": null,
+        "stock_quantity": 16,
+        "status": true
+      }
+    ],
+    "images": [
+      {
+        "variant_id": {
+          "$oid": "fa60a0582e32eb3232bd66b8"
+        },
+        "image_path": "images/products/laptop-acer-gaming-aspire-7-a715-59g-59rd-core-5-fhd-rtx3050-4gb-win-11-210h-16gb-512gb-15-6/01-00930069_acer_gaming_aspire_7_a715_59g_59rd_01_3.png",
+        "sort_order": 1
+      }
+    ],
+    "created_at": {
+      "$date": "2026-12-03T07:52:23Z"
+    },
+    "updated_at": {
+      "$date": "2026-12-03T07:52:23Z"
+    }
+  },
+  {
+    "_id": {
+      "$oid": "62dbf1421a6699e0d3b39fe0"
+    },
+    "category_id": {
+      "$oid": "94459c073ecaea16ff0e9871"
+    },
+    "category_name": "Card đồ họa",
+    "brand_id": {
+      "$oid": "997068826abbadb2557f21c6"
+    },
+    "brand_name": "ASUS",
+    "name": "Card đồ họa ASUS Dual GeForce RTX 4070 12GB GDDR6X",
+    "slug": "card-o-hoa-asus-dual-geforce-rtx-4070-12gb-gddr6x",
+    "short_description": "Card đồ họa ASUS Dual GeForce RTX 4070 12GB GDDR6X là sản phẩm thuộc danh mục Card đồ họa, mang thương hiệu ASUS.\nThiết kế và cấu hình hướng đến nhu cầu sử dụng phổ biến trong học tập, làm việc hoặc giải trí.\nThông tin phiên bản, màu sắc và mức giá được trình bày riêng để người mua dễ so sánh.\nSản phẩm có nhiều lựa chọn biến thể; mỗi biến thể được quản lý mã SKU và tồn kho độc lập.\nDữ liệu giá và thông tin mô tả trong bộ seed là dữ liệu giả lập phục vụ kiểm thử giao diện, không phải báo giá thương mại.",
+    "tags": [
+      "card đồ họa",
+      "asus"
+    ],
+    "is_new": false,
+    "is_best_seller": false,
+    "status": true,
+    "avg_rating": 0,
+    "review_count": 0,
+    "variants": [
+      {
+        "_id": {
+          "$oid": "88fcfae81c4f7252e0e2b201"
+        },
+        "sku": "00898313",
+        "variant_name": "Phiên bản tiêu chuẩn",
+        "color": "Đen",
+        "size": "",
+        "selling_price": 8990000,
+        "discount_price": 17490000,
+        "stock_quantity": 10,
+        "status": true
+      },
+      {
+        "_id": {
+          "$oid": "4446422144abaa5f79fbb999"
+        },
+        "sku": "00898313-B",
+        "variant_name": "Phiên bản nâng cấp",
+        "color": "Trắng",
+        "size": "",
+        "selling_price": 9700000,
+        "discount_price": null,
+        "stock_quantity": 29,
+        "status": true
+      }
+    ],
+    "images": [
+      {
+        "variant_id": {
+          "$oid": "88fcfae81c4f7252e0e2b201"
+        },
+        "image_path": "images/products/card-o-hoa-asus-dual-geforce-rtx-4070-12gb-gddr6x-phien-ban-tieu-chuan/01-2023_8_30_638290035922264927_vga-asus-dual-gefor.jpg",
+        "sort_order": 1
+      },
+      {
+        "variant_id": {
+          "$oid": "88fcfae81c4f7252e0e2b201"
+        },
+        "image_path": "images/products/card-o-hoa-asus-dual-geforce-rtx-4070-12gb-gddr6x-phien-ban-tieu-chuan/02-08-vga-asus-dual-geforce-rtx-4070-12gb-gddr6x-01.jpg",
+        "sort_order": 2
+      }
+    ],
+    "created_at": {
+      "$date": "2026-12-03T07:52:23Z"
+    },
+    "updated_at": {
+      "$date": "2026-12-03T07:52:23Z"
+    }
+  },
+  {
+    "_id": {
+      "$oid": "16c472453338ce2339016d4c"
+    },
+    "category_id": {
+      "$oid": "94459c073ecaea16ff0e9871"
+    },
+    "category_name": "Card đồ họa",
+    "brand_id": {
+      "$oid": "997068826abbadb2557f21c6"
+    },
+    "brand_name": "ASUS",
+    "name": "Card đồ họa Asus TUF RTX 4080 OC 16GB GAMING GDDR6X",
+    "slug": "card-o-hoa-asus-tuf-rtx-4080-oc-16gb-gaming-gddr6x",
+    "short_description": "Card đồ họa Asus TUF RTX 4080 OC 16GB GAMING GDDR6X là sản phẩm thuộc danh mục Card đồ họa, mang thương hiệu ASUS.\nThiết kế và cấu hình hướng đến nhu cầu sử dụng phổ biến trong học tập, làm việc hoặc giải trí.\nThông tin phiên bản, màu sắc và mức giá được trình bày riêng để người mua dễ so sánh.\nSản phẩm có nhiều lựa chọn biến thể; mỗi biến thể được quản lý mã SKU và tồn kho độc lập.\nDữ liệu giá và thông tin mô tả trong bộ seed là dữ liệu giả lập phục vụ kiểm thử giao diện, không phải báo giá thương mại.",
+    "tags": [
+      "card đồ họa",
+      "asus"
+    ],
+    "is_new": false,
+    "is_best_seller": false,
+    "status": true,
+    "avg_rating": 0,
+    "review_count": 0,
+    "variants": [
+      {
+        "_id": {
+          "$oid": "9bff1b143835074d6569df0e"
+        },
+        "sku": "00888235",
+        "variant_name": "Phiên bản tiêu chuẩn",
+        "color": "Bạc",
+        "size": "",
+        "selling_price": 8990000,
+        "discount_price": 37999000,
+        "stock_quantity": 17,
+        "status": true
+      },
+      {
+        "_id": {
+          "$oid": "abc61886a2f4bc41935b7989"
+        },
+        "sku": "00888235-B",
+        "variant_name": "Phiên bản nâng cấp",
+        "color": "Xám",
+        "size": "",
+        "selling_price": 9700000,
+        "discount_price": null,
+        "stock_quantity": 15,
+        "status": true
+      }
+    ],
+    "images": [
+      {
+        "variant_id": {
+          "$oid": "9bff1b143835074d6569df0e"
+        },
+        "image_path": "images/products/card-o-hoa-asus-tuf-rtx-4080-oc-16gb-gaming-gddr6x-phien-ban-tieu-chuan/01-2023_8_30_638290017093066602_vga-asus-tuf-rtx-40.jpg",
+        "sort_order": 1
+      },
+      {
+        "variant_id": {
+          "$oid": "9bff1b143835074d6569df0e"
+        },
+        "image_path": "images/products/card-o-hoa-asus-tuf-rtx-4080-oc-16gb-gaming-gddr6x-phien-ban-tieu-chuan/02-06-vga-asus-tuf-rtx-4080-oc-16gb-gaming-gddr6x-0.jpg",
+        "sort_order": 2
+      }
+    ],
+    "created_at": {
+      "$date": "2026-12-03T07:52:23Z"
+    },
+    "updated_at": {
+      "$date": "2026-12-03T07:52:23Z"
+    }
+  },
+  {
+    "_id": {
+      "$oid": "12e05bccb5dd71ae4b32853d"
+    },
+    "category_id": {
+      "$oid": "94459c073ecaea16ff0e9871"
+    },
+    "category_name": "Card đồ họa",
+    "brand_id": {
+      "$oid": "997068826abbadb2557f21c6"
+    },
+    "brand_name": "ASUS",
+    "name": "Card đồ họa Asus ROG GeForce RTX 4080 Super 16GB OC ROG-RTX4080S-O16G-GAMING",
+    "slug": "card-o-hoa-asus-rog-geforce-rtx-4080-super-16gb-oc-rog-rtx4080s-o16g-gaming",
+    "short_description": "Card đồ họa Asus ROG GeForce RTX 4080 Super 16GB OC ROG-RTX4080S-O16G-GAMING là sản phẩm thuộc danh mục Card đồ họa, mang thương hiệu ASUS.\nThiết kế và cấu hình hướng đến nhu cầu sử dụng phổ biến trong học tập, làm việc hoặc giải trí.\nThông tin phiên bản, màu sắc và mức giá được trình bày riêng để người mua dễ so sánh.\nSản phẩm có nhiều lựa chọn biến thể; mỗi biến thể được quản lý mã SKU và tồn kho độc lập.\nDữ liệu giá và thông tin mô tả trong bộ seed là dữ liệu giả lập phục vụ kiểm thử giao diện, không phải báo giá thương mại.",
+    "tags": [
+      "card đồ họa",
+      "asus"
+    ],
+    "is_new": false,
+    "is_best_seller": false,
+    "status": true,
+    "avg_rating": 0,
+    "review_count": 0,
+    "variants": [
+      {
+        "_id": {
+          "$oid": "2ac8940c09d49107680f55d2"
+        },
+        "sku": "00911977",
+        "variant_name": "Phiên bản tiêu chuẩn",
+        "color": "Trắng",
+        "size": "",
+        "selling_price": 8990000,
+        "discount_price": 37599000,
+        "stock_quantity": 24,
+        "status": true
+      },
+      {
+        "_id": {
+          "$oid": "4d8e3b6b59df81957ed61ca6"
+        },
+        "sku": "00911977-B",
+        "variant_name": "Phiên bản nâng cấp",
+        "color": "Xanh đậm",
+        "size": "",
+        "selling_price": 9700000,
+        "discount_price": null,
+        "stock_quantity": 28,
+        "status": true
+      }
+    ],
+    "images": [
+      {
+        "variant_id": {
+          "$oid": "2ac8940c09d49107680f55d2"
+        },
+        "image_path": "images/products/card-o-hoa-asus-rog-geforce-rtx-4080-super-16gb-oc-rog-rtx4080s-o16g-gaming-phien-ban-tieu-chuan/01-vga_asus_rog_geforce_rtx_4080_super_16gb_oc_ed00.jpg",
+        "sort_order": 1
+      },
+      {
+        "variant_id": {
+          "$oid": "2ac8940c09d49107680f55d2"
+        },
+        "image_path": "images/products/card-o-hoa-asus-rog-geforce-rtx-4080-super-16gb-oc-rog-rtx4080s-o16g-gaming-phien-ban-tieu-chuan/02-2023_3_24_638152492183130357_card-man-hinh-choi.jpg",
+        "sort_order": 2
+      }
+    ],
+    "created_at": {
+      "$date": "2026-12-03T07:52:23Z"
+    },
+    "updated_at": {
+      "$date": "2026-12-03T07:52:23Z"
+    }
+  },
+  {
+    "_id": {
+      "$oid": "a2cc6fd4f0dd9f5a0bafd252"
+    },
+    "category_id": {
+      "$oid": "0f4101e7d9d601fbf98b5495"
+    },
+    "category_name": "Bộ vi xử lý",
+    "brand_id": {
+      "$oid": "ebecbfff94642c9e769fef45"
+    },
+    "brand_name": "AMD",
+    "name": "CPU Desktop AMD Ryzen 3 3200G",
+    "slug": "cpu-desktop-amd-ryzen-3-3200g",
+    "short_description": "CPU Desktop AMD Ryzen 3 3200G là sản phẩm thuộc danh mục Bộ vi xử lý, mang thương hiệu AMD.\nThiết kế và cấu hình hướng đến nhu cầu sử dụng phổ biến trong học tập, làm việc hoặc giải trí.\nThông tin phiên bản, màu sắc và mức giá được trình bày riêng để người mua dễ so sánh.\nSản phẩm có nhiều lựa chọn biến thể; mỗi biến thể được quản lý mã SKU và tồn kho độc lập.\nDữ liệu giá và thông tin mô tả trong bộ seed là dữ liệu giả lập phục vụ kiểm thử giao diện, không phải báo giá thương mại.",
+    "tags": [
+      "bộ vi xử lý",
+      "amd"
+    ],
+    "is_new": false,
+    "is_best_seller": false,
+    "status": true,
+    "avg_rating": 0,
+    "review_count": 0,
+    "variants": [
+      {
+        "_id": {
+          "$oid": "f37cd831a4410db177539784"
+        },
+        "sku": "00772864",
+        "variant_name": "Phiên bản tiêu chuẩn",
+        "color": "Xám",
+        "size": "",
+        "selling_price": 3290000,
+        "discount_price": 2499000,
+        "stock_quantity": 31,
+        "status": true
+      },
+      {
+        "_id": {
+          "$oid": "0dea731abc94324f1c414bb8"
+        },
+        "sku": "00772864-B",
+        "variant_name": "Phiên bản nâng cấp",
+        "color": "Đỏ",
+        "size": "",
+        "selling_price": 3550000,
+        "discount_price": null,
+        "stock_quantity": 14,
+        "status": true
+      }
+    ],
+    "images": [
+      {
+        "variant_id": {
+          "$oid": "f37cd831a4410db177539784"
+        },
+        "image_path": "images/products/cpu-desktop-amd-ryzen-3-3200g-phien-ban-tieu-chuan/01-2021_9_14_637672375635119188_cpu-amd-ryzen-3-320.jpg",
+        "sort_order": 1
+      },
+      {
+        "variant_id": {
+          "$oid": "f37cd831a4410db177539784"
+        },
+        "image_path": "images/products/cpu-desktop-amd-ryzen-3-3200g-phien-ban-tieu-chuan/02-CPU-Desktop-AMD-Ryzen-3-3200G-1.png",
+        "sort_order": 2
+      }
+    ],
+    "created_at": {
+      "$date": "2026-12-03T07:52:23Z"
+    },
+    "updated_at": {
+      "$date": "2026-12-03T07:52:23Z"
+    }
+  },
+  {
+    "_id": {
+      "$oid": "2aa81e5a3e5e517e6e8f1336"
+    },
+    "category_id": {
+      "$oid": "0f4101e7d9d601fbf98b5495"
+    },
+    "category_name": "Bộ vi xử lý",
+    "brand_id": {
+      "$oid": "a170e6101d1118b5ec9c3a28"
+    },
+    "brand_name": "Intel",
+    "name": "CPU Intel Core Ultra 7 265K",
+    "slug": "cpu-intel-core-ultra-7-265k",
+    "short_description": "CPU Intel Core Ultra 7 265K là sản phẩm thuộc danh mục Bộ vi xử lý, mang thương hiệu Intel.\nThiết kế và cấu hình hướng đến nhu cầu sử dụng phổ biến trong học tập, làm việc hoặc giải trí.\nThông tin phiên bản, màu sắc và mức giá được trình bày riêng để người mua dễ so sánh.\nSản phẩm có nhiều lựa chọn biến thể; mỗi biến thể được quản lý mã SKU và tồn kho độc lập.\nDữ liệu giá và thông tin mô tả trong bộ seed là dữ liệu giả lập phục vụ kiểm thử giao diện, không phải báo giá thương mại.",
+    "tags": [
+      "bộ vi xử lý",
+      "intel"
+    ],
+    "is_new": false,
+    "is_best_seller": false,
+    "status": true,
+    "avg_rating": 0,
+    "review_count": 0,
+    "variants": [
+      {
+        "_id": {
+          "$oid": "5afe55a9a7e61011d65b8abb"
+        },
+        "sku": "00913114",
+        "variant_name": "Phiên bản tiêu chuẩn",
+        "color": "Xanh đậm",
+        "size": "",
+        "selling_price": 3290000,
+        "discount_price": 12990000,
+        "stock_quantity": 38,
+        "status": true
+      },
+      {
+        "_id": {
+          "$oid": "2f3dacb0d2511d3c0b64d118"
+        },
+        "sku": "00913114-B",
+        "variant_name": "Phiên bản nâng cấp",
+        "color": "Đen",
+        "size": "",
+        "selling_price": 3550000,
+        "discount_price": null,
+        "stock_quantity": 27,
+        "status": true
+      }
+    ],
+    "images": [
+      {
+        "variant_id": {
+          "$oid": "5afe55a9a7e61011d65b8abb"
+        },
+        "image_path": "images/products/cpu-intel-core-ultra-7-265k-phien-ban-tieu-chuan/01-cpu_intel_core_ultra_7_265k_655f6f23d3.jpg",
+        "sort_order": 1
+      },
+      {
+        "variant_id": {
+          "$oid": "5afe55a9a7e61011d65b8abb"
+        },
+        "image_path": "images/products/cpu-intel-core-ultra-7-265k-phien-ban-tieu-chuan/02-aitc_km600_1_21b3a8fe28.png",
+        "sort_order": 2
+      }
+    ],
+    "created_at": {
+      "$date": "2026-12-03T07:52:23Z"
+    },
+    "updated_at": {
+      "$date": "2026-12-03T07:52:23Z"
+    }
+  },
+  {
+    "_id": {
+      "$oid": "a51ec9ad9d5393e015f93f66"
+    },
+    "category_id": {
+      "$oid": "0f4101e7d9d601fbf98b5495"
+    },
+    "category_name": "Bộ vi xử lý",
+    "brand_id": {
+      "$oid": "a170e6101d1118b5ec9c3a28"
+    },
+    "brand_name": "Intel",
+    "name": "CPU Intel Core Ultra 7 265KF",
+    "slug": "cpu-intel-core-ultra-7-265kf",
+    "short_description": "CPU Intel Core Ultra 7 265KF là sản phẩm thuộc danh mục Bộ vi xử lý, mang thương hiệu Intel.\nThiết kế và cấu hình hướng đến nhu cầu sử dụng phổ biến trong học tập, làm việc hoặc giải trí.\nThông tin phiên bản, màu sắc và mức giá được trình bày riêng để người mua dễ so sánh.\nSản phẩm có nhiều lựa chọn biến thể; mỗi biến thể được quản lý mã SKU và tồn kho độc lập.\nDữ liệu giá và thông tin mô tả trong bộ seed là dữ liệu giả lập phục vụ kiểm thử giao diện, không phải báo giá thương mại.",
+    "tags": [
+      "bộ vi xử lý",
+      "intel"
+    ],
+    "is_new": false,
+    "is_best_seller": false,
+    "status": true,
+    "avg_rating": 0,
+    "review_count": 0,
+    "variants": [
+      {
+        "_id": {
+          "$oid": "7eecfce19b4838daae7ac759"
+        },
+        "sku": "00913113",
+        "variant_name": "Phiên bản tiêu chuẩn",
+        "color": "Đỏ",
+        "size": "",
+        "selling_price": 3290000,
+        "discount_price": 12490000,
+        "stock_quantity": 45,
+        "status": true
+      },
+      {
+        "_id": {
+          "$oid": "e2adc9c5ebb53af62a91c556"
+        },
+        "sku": "00913113-B",
+        "variant_name": "Phiên bản nâng cấp",
+        "color": "Bạc",
+        "size": "",
+        "selling_price": 3550000,
+        "discount_price": null,
+        "stock_quantity": 13,
+        "status": true
+      }
+    ],
+    "images": [
+      {
+        "variant_id": {
+          "$oid": "7eecfce19b4838daae7ac759"
+        },
+        "image_path": "images/products/cpu-intel-core-ultra-7-265kf-phien-ban-tieu-chuan/01-cpu_intel_core_ultra_7_265k_655f6f23d3.jpg",
+        "sort_order": 1
+      },
+      {
+        "variant_id": {
+          "$oid": "7eecfce19b4838daae7ac759"
+        },
+        "image_path": "images/products/cpu-intel-core-ultra-7-265kf-phien-ban-tieu-chuan/02-aitc_km600_1_21b3a8fe28.png",
+        "sort_order": 2
+      }
+    ],
+    "created_at": {
+      "$date": "2026-12-03T07:52:23Z"
+    },
+    "updated_at": {
+      "$date": "2026-12-03T07:52:23Z"
+    }
+  },
+  {
+    "_id": {
+      "$oid": "e8fa8cce4c1439f4ea15d9fb"
+    },
+    "category_id": {
+      "$oid": "0f4101e7d9d601fbf98b5495"
+    },
+    "category_name": "Bộ vi xử lý",
+    "brand_id": {
+      "$oid": "a170e6101d1118b5ec9c3a28"
+    },
+    "brand_name": "Intel",
+    "name": "CPU Intel Core Ultra 5 245K",
+    "slug": "cpu-intel-core-ultra-5-245k",
+    "short_description": "CPU Intel Core Ultra 5 245K là sản phẩm thuộc danh mục Bộ vi xử lý, mang thương hiệu Intel.\nThiết kế và cấu hình hướng đến nhu cầu sử dụng phổ biến trong học tập, làm việc hoặc giải trí.\nThông tin phiên bản, màu sắc và mức giá được trình bày riêng để người mua dễ so sánh.\nSản phẩm có nhiều lựa chọn biến thể; mỗi biến thể được quản lý mã SKU và tồn kho độc lập.\nDữ liệu giá và thông tin mô tả trong bộ seed là dữ liệu giả lập phục vụ kiểm thử giao diện, không phải báo giá thương mại.",
+    "tags": [
+      "bộ vi xử lý",
+      "intel"
+    ],
+    "is_new": false,
+    "is_best_seller": false,
+    "status": true,
+    "avg_rating": 0,
+    "review_count": 0,
+    "variants": [
+      {
+        "_id": {
+          "$oid": "346af55c488d2561b55b9473"
+        },
+        "sku": "00913112",
+        "variant_name": "Phiên bản tiêu chuẩn",
+        "color": "Đen",
+        "size": "",
+        "selling_price": 3290000,
+        "discount_price": 9990000,
+        "stock_quantity": 13,
+        "status": true
+      },
+      {
+        "_id": {
+          "$oid": "9e9138937b089a5db97a73cc"
+        },
+        "sku": "00913112-B",
+        "variant_name": "Phiên bản nâng cấp",
+        "color": "Trắng",
+        "size": "",
+        "selling_price": 3550000,
+        "discount_price": null,
+        "stock_quantity": 26,
+        "status": true
+      }
+    ],
+    "images": [
+      {
+        "variant_id": {
+          "$oid": "346af55c488d2561b55b9473"
+        },
+        "image_path": "images/products/cpu-intel-core-ultra-5-245k-phien-ban-tieu-chuan/01-cpu_intel_core_ultra_5_245k_2fda9da77f.jpg",
+        "sort_order": 1
+      },
+      {
+        "variant_id": {
+          "$oid": "346af55c488d2561b55b9473"
+        },
+        "image_path": "images/products/cpu-intel-core-ultra-5-245k-phien-ban-tieu-chuan/02-aitc_km600_1_21b3a8fe28.png",
+        "sort_order": 2
+      }
+    ],
+    "created_at": {
+      "$date": "2026-12-03T07:52:23Z"
+    },
+    "updated_at": {
+      "$date": "2026-12-03T07:52:23Z"
+    }
+  },
+  {
+    "_id": {
+      "$oid": "46aca54ac97d6118092b7fba"
+    },
+    "category_id": {
+      "$oid": "0f4101e7d9d601fbf98b5495"
+    },
+    "category_name": "Bộ vi xử lý",
+    "brand_id": {
+      "$oid": "ebecbfff94642c9e769fef45"
+    },
+    "brand_name": "AMD",
+    "name": "CPU AMD Ryzen 5 9600X",
+    "slug": "cpu-amd-ryzen-5-9600x",
+    "short_description": "CPU AMD Ryzen 5 9600X là sản phẩm thuộc danh mục Bộ vi xử lý, mang thương hiệu AMD.\nThiết kế và cấu hình hướng đến nhu cầu sử dụng phổ biến trong học tập, làm việc hoặc giải trí.\nThông tin phiên bản, màu sắc và mức giá được trình bày riêng để người mua dễ so sánh.\nSản phẩm có nhiều lựa chọn biến thể; mỗi biến thể được quản lý mã SKU và tồn kho độc lập.\nDữ liệu giá và thông tin mô tả trong bộ seed là dữ liệu giả lập phục vụ kiểm thử giao diện, không phải báo giá thương mại.",
+    "tags": [
+      "bộ vi xử lý",
+      "amd"
+    ],
+    "is_new": false,
+    "is_best_seller": false,
+    "status": true,
+    "avg_rating": 0,
+    "review_count": 0,
+    "variants": [
+      {
+        "_id": {
+          "$oid": "3eb865dc9353f2db13d42894"
+        },
+        "sku": "00913111",
+        "variant_name": "Phiên bản tiêu chuẩn",
+        "color": "Bạc",
+        "size": "",
+        "selling_price": 3290000,
+        "discount_price": 7990000,
+        "stock_quantity": 20,
+        "status": true
+      },
+      {
+        "_id": {
+          "$oid": "24a270f666862b2be2b1846e"
+        },
+        "sku": "00913111-B",
+        "variant_name": "Phiên bản nâng cấp",
+        "color": "Xám",
+        "size": "",
+        "selling_price": 3550000,
+        "discount_price": null,
+        "stock_quantity": 12,
+        "status": true
+      }
+    ],
+    "images": [
+      {
+        "variant_id": {
+          "$oid": "3eb865dc9353f2db13d42894"
+        },
+        "image_path": "images/products/cpu-amd-ryzen-5-9600x-phien-ban-tieu-chuan/01-amd_ryzen_5_9000_1fa4e16577.png",
+        "sort_order": 1
+      }
+    ],
+    "created_at": {
+      "$date": "2026-12-03T07:52:23Z"
+    },
+    "updated_at": {
+      "$date": "2026-12-03T07:52:23Z"
+    }
+  },
+  {
+    "_id": {
+      "$oid": "e95b9bda47d02c7e733620c7"
+    },
+    "category_id": {
+      "$oid": "0f4101e7d9d601fbf98b5495"
+    },
+    "category_name": "Bộ vi xử lý",
+    "brand_id": {
+      "$oid": "ebecbfff94642c9e769fef45"
+    },
+    "brand_name": "AMD",
+    "name": "CPU AMD Ryzen 9 9900X",
+    "slug": "cpu-amd-ryzen-9-9900x",
+    "short_description": "CPU AMD Ryzen 9 9900X là sản phẩm thuộc danh mục Bộ vi xử lý, mang thương hiệu AMD.\nThiết kế và cấu hình hướng đến nhu cầu sử dụng phổ biến trong học tập, làm việc hoặc giải trí.\nThông tin phiên bản, màu sắc và mức giá được trình bày riêng để người mua dễ so sánh.\nSản phẩm có nhiều lựa chọn biến thể; mỗi biến thể được quản lý mã SKU và tồn kho độc lập.\nDữ liệu giá và thông tin mô tả trong bộ seed là dữ liệu giả lập phục vụ kiểm thử giao diện, không phải báo giá thương mại.",
+    "tags": [
+      "bộ vi xử lý",
+      "amd"
+    ],
+    "is_new": false,
+    "is_best_seller": false,
+    "status": true,
+    "avg_rating": 0,
+    "review_count": 0,
+    "variants": [
+      {
+        "_id": {
+          "$oid": "fc15fe696f53084e9910e092"
+        },
+        "sku": "00913110",
+        "variant_name": "Phiên bản tiêu chuẩn",
+        "color": "Trắng",
+        "size": "",
+        "selling_price": 3290000,
+        "discount_price": 13190000,
+        "stock_quantity": 27,
+        "status": true
+      },
+      {
+        "_id": {
+          "$oid": "5659348d7d8e6dd52c53c869"
+        },
+        "sku": "00913110-B",
+        "variant_name": "Phiên bản nâng cấp",
+        "color": "Xanh đậm",
+        "size": "",
+        "selling_price": 3550000,
+        "discount_price": null,
+        "stock_quantity": 25,
+        "status": true
+      }
+    ],
+    "images": [
+      {
+        "variant_id": {
+          "$oid": "fc15fe696f53084e9910e092"
+        },
+        "image_path": "images/products/cpu-amd-ryzen-9-9900x-phien-ban-tieu-chuan/01-cpu_amd_ryzen_9_9900x_e7816fa54f.jpg",
+        "sort_order": 1
+      }
+    ],
+    "created_at": {
+      "$date": "2026-12-03T07:52:23Z"
+    },
+    "updated_at": {
+      "$date": "2026-12-03T07:52:23Z"
+    }
+  },
+  {
+    "_id": {
+      "$oid": "37f43e8334e5e8d1797d17bc"
+    },
+    "category_id": {
+      "$oid": "0f4101e7d9d601fbf98b5495"
+    },
+    "category_name": "Bộ vi xử lý",
+    "brand_id": {
+      "$oid": "ebecbfff94642c9e769fef45"
+    },
+    "brand_name": "AMD",
+    "name": "CPU AMD Ryzen 7 9700X",
+    "slug": "cpu-amd-ryzen-7-9700x",
+    "short_description": "CPU AMD Ryzen 7 9700X là sản phẩm thuộc danh mục Bộ vi xử lý, mang thương hiệu AMD.\nThiết kế và cấu hình hướng đến nhu cầu sử dụng phổ biến trong học tập, làm việc hoặc giải trí.\nThông tin phiên bản, màu sắc và mức giá được trình bày riêng để người mua dễ so sánh.\nSản phẩm có nhiều lựa chọn biến thể; mỗi biến thể được quản lý mã SKU và tồn kho độc lập.\nDữ liệu giá và thông tin mô tả trong bộ seed là dữ liệu giả lập phục vụ kiểm thử giao diện, không phải báo giá thương mại.",
+    "tags": [
+      "bộ vi xử lý",
+      "amd"
+    ],
+    "is_new": false,
+    "is_best_seller": false,
+    "status": true,
+    "avg_rating": 0,
+    "review_count": 0,
+    "variants": [
+      {
+        "_id": {
+          "$oid": "ad45413bd0f33597239a1622"
+        },
+        "sku": "00913109",
+        "variant_name": "Phiên bản tiêu chuẩn",
+        "color": "Xám",
+        "size": "",
+        "selling_price": 3290000,
+        "discount_price": 10190000,
+        "stock_quantity": 34,
+        "status": true
+      },
+      {
+        "_id": {
+          "$oid": "c4bdcd0d24dbec153d1249a1"
+        },
+        "sku": "00913109-B",
+        "variant_name": "Phiên bản nâng cấp",
+        "color": "Đỏ",
+        "size": "",
+        "selling_price": 3550000,
+        "discount_price": null,
+        "stock_quantity": 11,
+        "status": true
+      }
+    ],
+    "images": [
+      {
+        "variant_id": {
+          "$oid": "ad45413bd0f33597239a1622"
+        },
+        "image_path": "images/products/cpu-amd-ryzen-7-9700x-phien-ban-tieu-chuan/01-cpu_amd_ryzen_7_9700x_9775c61581.jpg",
+        "sort_order": 1
+      }
+    ],
+    "created_at": {
+      "$date": "2026-12-03T07:52:23Z"
+    },
+    "updated_at": {
+      "$date": "2026-12-03T07:52:23Z"
+    }
+  },
+  {
+    "_id": {
+      "$oid": "73b63ba0ae1f8a324fa0b11c"
+    },
+    "category_id": {
+      "$oid": "4f840ea29e92d25f4947524c"
+    },
+    "category_name": "RAM",
+    "brand_id": {
+      "$oid": "34d69624db77b46eb88fefb5"
+    },
+    "brand_name": "Kingsman",
+    "name": "RAM Laptop Kingsman by AITC 8GB DDR4 2666 MHz KSD48G26C19SOD",
+    "slug": "ram-laptop-kingsman-by-aitc-8gb-ddr4-2666-mhz-ksd48g26c19sod",
+    "short_description": "RAM Laptop Kingsman by AITC 8GB DDR4 2666 MHz KSD48G26C19SOD là sản phẩm thuộc danh mục RAM, mang thương hiệu Kingsman.\nThiết kế và cấu hình hướng đến nhu cầu sử dụng phổ biến trong học tập, làm việc hoặc giải trí.\nThông tin phiên bản, màu sắc và mức giá được trình bày riêng để người mua dễ so sánh.\nSản phẩm có nhiều lựa chọn biến thể; mỗi biến thể được quản lý mã SKU và tồn kho độc lập.\nDữ liệu giá và thông tin mô tả trong bộ seed là dữ liệu giả lập phục vụ kiểm thử giao diện, không phải báo giá thương mại.",
+    "tags": [
+      "ram",
+      "kingsman"
+    ],
+    "is_new": false,
+    "is_best_seller": false,
+    "status": true,
+    "avg_rating": 0,
+    "review_count": 0,
+    "variants": [
+      {
+        "_id": {
+          "$oid": "cda2459010829e5a6811157c"
+        },
+        "sku": "00927412",
+        "variant_name": "Phiên bản tiêu chuẩn",
+        "color": "Xanh đậm",
+        "size": "",
+        "selling_price": 890000,
+        "discount_price": 4290000,
+        "stock_quantity": 41,
+        "status": true
+      },
+      {
+        "_id": {
+          "$oid": "37ed3e48a15f0c65361e621b"
+        },
+        "sku": "00927412-B",
+        "variant_name": "Phiên bản nâng cấp",
+        "color": "Đen",
+        "size": "",
+        "selling_price": 960000,
+        "discount_price": null,
+        "stock_quantity": 24,
+        "status": true
+      }
+    ],
+    "images": [
+      {
+        "variant_id": {
+          "$oid": "cda2459010829e5a6811157c"
+        },
+        "image_path": "images/products/ram-laptop-kingsman-by-aitc-8gb-ddr4-2666-mhz-ksd48g26c19sod-phien-ban-tieu-chuan/01-kingsman_by_aitc_ksd48g26c19sod_3c3cb64da0.png",
+        "sort_order": 1
+      },
+      {
+        "variant_id": {
+          "$oid": "cda2459010829e5a6811157c"
+        },
+        "image_path": "images/products/ram-laptop-kingsman-by-aitc-8gb-ddr4-2666-mhz-ksd48g26c19sod-phien-ban-tieu-chuan/02-ram_laptop_kingsman_by_aitc_8gb_ddr4_2666_mhz_ks.jpg",
+        "sort_order": 2
+      }
+    ],
+    "created_at": {
+      "$date": "2026-12-03T07:52:23Z"
+    },
+    "updated_at": {
+      "$date": "2026-12-03T07:52:23Z"
+    }
+  },
+  {
+    "_id": {
+      "$oid": "ab4a90334e2adbfc1b1dd5bc"
+    },
+    "category_id": {
+      "$oid": "4f840ea29e92d25f4947524c"
+    },
+    "category_name": "RAM",
+    "brand_id": {
+      "$oid": "34d69624db77b46eb88fefb5"
+    },
+    "brand_name": "Kingsman",
+    "name": "RAM PC Kingsman by AITC 16GB DDR5 5600MHz KSD516G56C46UBD",
+    "slug": "ram-pc-kingsman-by-aitc-16gb-ddr5-5600mhz-ksd516g56c46ubd",
+    "short_description": "RAM PC Kingsman by AITC 16GB DDR5 5600MHz KSD516G56C46UBD là sản phẩm thuộc danh mục RAM, mang thương hiệu Kingsman.\nThiết kế và cấu hình hướng đến nhu cầu sử dụng phổ biến trong học tập, làm việc hoặc giải trí.\nThông tin phiên bản, màu sắc và mức giá được trình bày riêng để người mua dễ so sánh.\nSản phẩm có nhiều lựa chọn biến thể; mỗi biến thể được quản lý mã SKU và tồn kho độc lập.\nDữ liệu giá và thông tin mô tả trong bộ seed là dữ liệu giả lập phục vụ kiểm thử giao diện, không phải báo giá thương mại.",
+    "tags": [
+      "ram",
+      "kingsman"
+    ],
+    "is_new": false,
+    "is_best_seller": false,
+    "status": true,
+    "avg_rating": 0,
+    "review_count": 0,
+    "variants": [
+      {
+        "_id": {
+          "$oid": "5c23edd06603ba607cd453fd"
+        },
+        "sku": "00927409",
+        "variant_name": "Phiên bản tiêu chuẩn",
+        "color": "Đỏ",
+        "size": "",
+        "selling_price": 890000,
+        "discount_price": 14900000,
+        "stock_quantity": 9,
+        "status": true
+      },
+      {
+        "_id": {
+          "$oid": "155147f481fd2dc3fe6076e9"
+        },
+        "sku": "00927409-B",
+        "variant_name": "Phiên bản nâng cấp",
+        "color": "Bạc",
+        "size": "",
+        "selling_price": 960000,
+        "discount_price": null,
+        "stock_quantity": 10,
+        "status": true
+      }
+    ],
+    "images": [
+      {
+        "variant_id": {
+          "$oid": "5c23edd06603ba607cd453fd"
+        },
+        "image_path": "images/products/ram-pc-kingsman-by-aitc-16gb-ddr5-5600mhz-ksd516g56c46ubd-phien-ban-tieu-chuan/01-kingsman_by_aitc_desktop_ram_valuev_ddr5_53351e1.png",
+        "sort_order": 1
+      },
+      {
+        "variant_id": {
+          "$oid": "5c23edd06603ba607cd453fd"
+        },
+        "image_path": "images/products/ram-pc-kingsman-by-aitc-16gb-ddr5-5600mhz-ksd516g56c46ubd-phien-ban-tieu-chuan/02-ram_pc_kingsman_by_aitc_16gb_ddr5_5600mhz_ksd516.jpg",
+        "sort_order": 2
+      },
+      {
+        "variant_id": {
+          "$oid": "5c23edd06603ba607cd453fd"
+        },
+        "image_path": "images/products/ram-pc-kingsman-by-aitc-16gb-ddr5-5600mhz-ksd516g56c46ubd-phien-ban-tieu-chuan/03-1_5aa93f83b2.jpg",
+        "sort_order": 3
+      }
+    ],
+    "created_at": {
+      "$date": "2026-12-03T07:52:23Z"
+    },
+    "updated_at": {
+      "$date": "2026-12-03T07:52:23Z"
+    }
+  },
+  {
+    "_id": {
+      "$oid": "4991842ac02415b6e724d928"
+    },
+    "category_id": {
+      "$oid": "4f840ea29e92d25f4947524c"
+    },
+    "category_name": "RAM",
+    "brand_id": {
+      "$oid": "34d69624db77b46eb88fefb5"
+    },
+    "brand_name": "Kingsman",
+    "name": "RAM laptop Kingsman by AITC 8GB DDR3L 1600MHz KSD38G16C11SOL",
+    "slug": "ram-laptop-kingsman-by-aitc-8gb-ddr3l-1600mhz-ksd38g16c11sol",
+    "short_description": "RAM laptop Kingsman by AITC 8GB DDR3L 1600MHz KSD38G16C11SOL là sản phẩm thuộc danh mục RAM, mang thương hiệu Kingsman.\nThiết kế và cấu hình hướng đến nhu cầu sử dụng phổ biến trong học tập, làm việc hoặc giải trí.\nThông tin phiên bản, màu sắc và mức giá được trình bày riêng để người mua dễ so sánh.\nSản phẩm có nhiều lựa chọn biến thể; mỗi biến thể được quản lý mã SKU và tồn kho độc lập.\nDữ liệu giá và thông tin mô tả trong bộ seed là dữ liệu giả lập phục vụ kiểm thử giao diện, không phải báo giá thương mại.",
+    "tags": [
+      "ram",
+      "kingsman"
+    ],
+    "is_new": false,
+    "is_best_seller": false,
+    "status": true,
+    "avg_rating": 0,
+    "review_count": 0,
+    "variants": [
+      {
+        "_id": {
+          "$oid": "e04176963cf0fcce20227ede"
+        },
+        "sku": "00927415",
+        "variant_name": "Phiên bản tiêu chuẩn",
+        "color": "Đen",
+        "size": "",
+        "selling_price": 890000,
+        "discount_price": 1990000,
+        "stock_quantity": 16,
+        "status": true
+      },
+      {
+        "_id": {
+          "$oid": "1e8db6d5b767442fc0bc54a6"
+        },
+        "sku": "00927415-B",
+        "variant_name": "Phiên bản nâng cấp",
+        "color": "Trắng",
+        "size": "",
+        "selling_price": 960000,
+        "discount_price": null,
+        "stock_quantity": 23,
+        "status": true
+      }
+    ],
+    "images": [
+      {
+        "variant_id": {
+          "$oid": "e04176963cf0fcce20227ede"
+        },
+        "image_path": "images/products/ram-laptop-kingsman-by-aitc-8gb-ddr3l-1600mhz-ksd38g16c11sol-phien-ban-tieu-chuan/01-kingsman_by_aitc_ksd38g16c11sdl_9a524ae754.png",
+        "sort_order": 1
+      },
+      {
+        "variant_id": {
+          "$oid": "e04176963cf0fcce20227ede"
+        },
+        "image_path": "images/products/ram-laptop-kingsman-by-aitc-8gb-ddr3l-1600mhz-ksd38g16c11sol-phien-ban-tieu-chuan/02-ram_laptop_kingsman_by_aitc_8gb_ddr3l_1600mhz_ks.jpg",
+        "sort_order": 2
+      },
+      {
+        "variant_id": {
+          "$oid": "e04176963cf0fcce20227ede"
+        },
+        "image_path": "images/products/ram-laptop-kingsman-by-aitc-8gb-ddr3l-1600mhz-ksd38g16c11sol-phien-ban-tieu-chuan/03-1_5aa93f83b2.jpg",
+        "sort_order": 3
+      },
+      {
+        "variant_id": {
+          "$oid": "e04176963cf0fcce20227ede"
+        },
+        "image_path": "images/products/ram-laptop-kingsman-by-aitc-8gb-ddr3l-1600mhz-ksd38g16c11sol-phien-ban-tieu-chuan/04-so_sanh_ram_ddr3_va_ddr3l_1_fd51d11192.jpg",
+        "sort_order": 4
+      }
+    ],
+    "created_at": {
+      "$date": "2026-12-03T07:52:23Z"
+    },
+    "updated_at": {
+      "$date": "2026-12-03T07:52:23Z"
+    }
+  },
+  {
+    "_id": {
+      "$oid": "d6dd96b0243428f4dc8b59dc"
+    },
+    "category_id": {
+      "$oid": "4f840ea29e92d25f4947524c"
+    },
+    "category_name": "RAM",
+    "brand_id": {
+      "$oid": "34d69624db77b46eb88fefb5"
+    },
+    "brand_name": "Kingsman",
+    "name": "RAM Laptop Kingsman by AITC 8GB DDR4 3200 MHz KSD48G32C22SOD",
+    "slug": "ram-laptop-kingsman-by-aitc-8gb-ddr4-3200-mhz-ksd48g32c22sod",
+    "short_description": "RAM Laptop Kingsman by AITC 8GB DDR4 3200 MHz KSD48G32C22SOD là sản phẩm thuộc danh mục RAM, mang thương hiệu Kingsman.\nThiết kế và cấu hình hướng đến nhu cầu sử dụng phổ biến trong học tập, làm việc hoặc giải trí.\nThông tin phiên bản, màu sắc và mức giá được trình bày riêng để người mua dễ so sánh.\nSản phẩm có nhiều lựa chọn biến thể; mỗi biến thể được quản lý mã SKU và tồn kho độc lập.\nDữ liệu giá và thông tin mô tả trong bộ seed là dữ liệu giả lập phục vụ kiểm thử giao diện, không phải báo giá thương mại.",
+    "tags": [
+      "ram",
+      "kingsman"
+    ],
+    "is_new": false,
+    "is_best_seller": false,
+    "status": true,
+    "avg_rating": 0,
+    "review_count": 0,
+    "variants": [
+      {
+        "_id": {
+          "$oid": "f4de6b59eb118591a3f36a76"
+        },
+        "sku": "00927411",
+        "variant_name": "Phiên bản tiêu chuẩn",
+        "color": "Bạc",
+        "size": "",
+        "selling_price": 890000,
+        "discount_price": 4290000,
+        "stock_quantity": 23,
+        "status": true
+      },
+      {
+        "_id": {
+          "$oid": "33f2917f4a0e334047650fe4"
+        },
+        "sku": "00927411-B",
+        "variant_name": "Phiên bản nâng cấp",
+        "color": "Xám",
+        "size": "",
+        "selling_price": 960000,
+        "discount_price": null,
+        "stock_quantity": 9,
+        "status": true
+      }
+    ],
+    "images": [
+      {
+        "variant_id": {
+          "$oid": "f4de6b59eb118591a3f36a76"
+        },
+        "image_path": "images/products/ram-laptop-kingsman-by-aitc-8gb-ddr4-3200-mhz-ksd48g32c22sod-phien-ban-tieu-chuan/01-kingsman_by_aitc_ksd48g32c22sod_c211f30618.png",
+        "sort_order": 1
+      },
+      {
+        "variant_id": {
+          "$oid": "f4de6b59eb118591a3f36a76"
+        },
+        "image_path": "images/products/ram-laptop-kingsman-by-aitc-8gb-ddr4-3200-mhz-ksd48g32c22sod-phien-ban-tieu-chuan/02-ram_laptop_kingsman_by_aitc_8gb_ddr4_3200_mhz_ks.jpg",
+        "sort_order": 2
+      }
+    ],
+    "created_at": {
+      "$date": "2026-12-03T07:52:23Z"
+    },
+    "updated_at": {
+      "$date": "2026-12-03T07:52:23Z"
+    }
+  },
+  {
+    "_id": {
+      "$oid": "a0a27ac863b0a155970bb67f"
+    },
+    "category_id": {
+      "$oid": "4f840ea29e92d25f4947524c"
+    },
+    "category_name": "RAM",
+    "brand_id": {
+      "$oid": "34d69624db77b46eb88fefb5"
+    },
+    "brand_name": "Kingsman",
+    "name": "RAM PC Kingsman by AITC 8GB DDR3 1600MHz KSD38G16C11UBD",
+    "slug": "ram-pc-kingsman-by-aitc-8gb-ddr3-1600mhz-ksd38g16c11ubd",
+    "short_description": "RAM PC Kingsman by AITC 8GB DDR3 1600MHz KSD38G16C11UBD là sản phẩm thuộc danh mục RAM, mang thương hiệu Kingsman.\nThiết kế và cấu hình hướng đến nhu cầu sử dụng phổ biến trong học tập, làm việc hoặc giải trí.\nThông tin phiên bản, màu sắc và mức giá được trình bày riêng để người mua dễ so sánh.\nSản phẩm có nhiều lựa chọn biến thể; mỗi biến thể được quản lý mã SKU và tồn kho độc lập.\nDữ liệu giá và thông tin mô tả trong bộ seed là dữ liệu giả lập phục vụ kiểm thử giao diện, không phải báo giá thương mại.",
+    "tags": [
+      "ram",
+      "kingsman"
+    ],
+    "is_new": false,
+    "is_best_seller": false,
+    "status": true,
+    "avg_rating": 0,
+    "review_count": 0,
+    "variants": [
+      {
+        "_id": {
+          "$oid": "979103d1e93a619938ec79b0"
+        },
+        "sku": "00927410",
+        "variant_name": "Phiên bản tiêu chuẩn",
+        "color": "Trắng",
+        "size": "",
+        "selling_price": 890000,
+        "discount_price": 1990000,
+        "stock_quantity": 30,
+        "status": true
+      },
+      {
+        "_id": {
+          "$oid": "8d8422e0db01bcf1153b0b1d"
+        },
+        "sku": "00927410-B",
+        "variant_name": "Phiên bản nâng cấp",
+        "color": "Xanh đậm",
+        "size": "",
+        "selling_price": 960000,
+        "discount_price": null,
+        "stock_quantity": 22,
+        "status": true
+      }
+    ],
+    "images": [
+      {
+        "variant_id": {
+          "$oid": "979103d1e93a619938ec79b0"
+        },
+        "image_path": "images/products/ram-pc-kingsman-by-aitc-8gb-ddr3-1600mhz-ksd38g16c11ubd-phien-ban-tieu-chuan/01-kingsman_by_aitc_ksd38g16c11ubd_98e59af604.png",
+        "sort_order": 1
+      },
+      {
+        "variant_id": {
+          "$oid": "979103d1e93a619938ec79b0"
+        },
+        "image_path": "images/products/ram-pc-kingsman-by-aitc-8gb-ddr3-1600mhz-ksd38g16c11ubd-phien-ban-tieu-chuan/02-ram_pc_kingsman_by_aitc_8gb_ddr3_1600mhz_ksd38g1.jpg",
+        "sort_order": 2
+      },
+      {
+        "variant_id": {
+          "$oid": "979103d1e93a619938ec79b0"
+        },
+        "image_path": "images/products/ram-pc-kingsman-by-aitc-8gb-ddr3-1600mhz-ksd38g16c11ubd-phien-ban-tieu-chuan/03-so_sanh_ram_ddr3_va_ddr3l_1_fd51d11192.jpg",
+        "sort_order": 3
+      }
+    ],
+    "created_at": {
+      "$date": "2026-12-03T07:52:23Z"
+    },
+    "updated_at": {
+      "$date": "2026-12-03T07:52:23Z"
+    }
+  },
+  {
+    "_id": {
+      "$oid": "885bad1c721f3898f490d399"
+    },
+    "category_id": {
+      "$oid": "4f840ea29e92d25f4947524c"
+    },
+    "category_name": "RAM",
+    "brand_id": {
+      "$oid": "34d69624db77b46eb88fefb5"
+    },
+    "brand_name": "Kingsman",
+    "name": "RAM Laptop Kingsman by AITC 16GB DDR4 2666MHz KSD416G26C19SOD",
+    "slug": "ram-laptop-kingsman-by-aitc-16gb-ddr4-2666mhz-ksd416g26c19sod",
+    "short_description": "RAM Laptop Kingsman by AITC 16GB DDR4 2666MHz KSD416G26C19SOD là sản phẩm thuộc danh mục RAM, mang thương hiệu Kingsman.\nThiết kế và cấu hình hướng đến nhu cầu sử dụng phổ biến trong học tập, làm việc hoặc giải trí.\nThông tin phiên bản, màu sắc và mức giá được trình bày riêng để người mua dễ so sánh.\nSản phẩm có nhiều lựa chọn biến thể; mỗi biến thể được quản lý mã SKU và tồn kho độc lập.\nDữ liệu giá và thông tin mô tả trong bộ seed là dữ liệu giả lập phục vụ kiểm thử giao diện, không phải báo giá thương mại.",
+    "tags": [
+      "ram",
+      "kingsman"
+    ],
+    "is_new": false,
+    "is_best_seller": false,
+    "status": true,
+    "avg_rating": 0,
+    "review_count": 0,
+    "variants": [
+      {
+        "_id": {
+          "$oid": "5341ce3ae66e17fa5883acb2"
+        },
+        "sku": "00927414",
+        "variant_name": "Phiên bản tiêu chuẩn",
+        "color": "Xám",
+        "size": "",
+        "selling_price": 890000,
+        "discount_price": 6990000,
+        "stock_quantity": 37,
+        "status": true
+      },
+      {
+        "_id": {
+          "$oid": "f36fe92fd20f29de00993545"
+        },
+        "sku": "00927414-B",
+        "variant_name": "Phiên bản nâng cấp",
+        "color": "Đỏ",
+        "size": "",
+        "selling_price": 960000,
+        "discount_price": null,
+        "stock_quantity": 8,
+        "status": true
+      }
+    ],
+    "images": [
+      {
+        "variant_id": {
+          "$oid": "5341ce3ae66e17fa5883acb2"
+        },
+        "image_path": "images/products/ram-laptop-kingsman-by-aitc-16gb-ddr4-2666mhz-ksd416g26c19sod-phien-ban-tieu-chuan/01-kingsman_by_aitc_ksd416g26c19sod_a5a620a713.png",
+        "sort_order": 1
+      },
+      {
+        "variant_id": {
+          "$oid": "5341ce3ae66e17fa5883acb2"
+        },
+        "image_path": "images/products/ram-laptop-kingsman-by-aitc-16gb-ddr4-2666mhz-ksd416g26c19sod-phien-ban-tieu-chuan/02-ram_laptop_kingsman_by_aitc_16gb_ddr5_2666mhz_ks.jpg",
+        "sort_order": 2
+      }
+    ],
+    "created_at": {
+      "$date": "2026-12-03T07:52:23Z"
+    },
+    "updated_at": {
+      "$date": "2026-12-03T07:52:23Z"
+    }
+  },
+  {
+    "_id": {
+      "$oid": "c1d357f108f28c296000ae51"
+    },
+    "category_id": {
+      "$oid": "4f840ea29e92d25f4947524c"
+    },
+    "category_name": "RAM",
+    "brand_id": {
+      "$oid": "34d69624db77b46eb88fefb5"
+    },
+    "brand_name": "Kingsman",
+    "name": "RAM Laptop Kingsman by AITC 16GB DDR4 3200 MHz KSD416G32C22SOD",
+    "slug": "ram-laptop-kingsman-by-aitc-16gb-ddr4-3200-mhz-ksd416g32c22sod",
+    "short_description": "RAM Laptop Kingsman by AITC 16GB DDR4 3200 MHz KSD416G32C22SOD là sản phẩm thuộc danh mục RAM, mang thương hiệu Kingsman.\nThiết kế và cấu hình hướng đến nhu cầu sử dụng phổ biến trong học tập, làm việc hoặc giải trí.\nThông tin phiên bản, màu sắc và mức giá được trình bày riêng để người mua dễ so sánh.\nSản phẩm có nhiều lựa chọn biến thể; mỗi biến thể được quản lý mã SKU và tồn kho độc lập.\nDữ liệu giá và thông tin mô tả trong bộ seed là dữ liệu giả lập phục vụ kiểm thử giao diện, không phải báo giá thương mại.",
+    "tags": [
+      "ram",
+      "kingsman"
+    ],
+    "is_new": false,
+    "is_best_seller": false,
+    "status": true,
+    "avg_rating": 0,
+    "review_count": 0,
+    "variants": [
+      {
+        "_id": {
+          "$oid": "f2d47d8faefd624cbddd181f"
+        },
+        "sku": "00927413",
+        "variant_name": "Phiên bản tiêu chuẩn",
+        "color": "Xanh đậm",
+        "size": "",
+        "selling_price": 890000,
+        "discount_price": 6990000,
+        "stock_quantity": 44,
+        "status": true
+      },
+      {
+        "_id": {
+          "$oid": "bbcf85d1d132a6f0abbec251"
+        },
+        "sku": "00927413-B",
+        "variant_name": "Phiên bản nâng cấp",
+        "color": "Đen",
+        "size": "",
+        "selling_price": 960000,
+        "discount_price": null,
+        "stock_quantity": 21,
+        "status": true
+      }
+    ],
+    "images": [
+      {
+        "variant_id": {
+          "$oid": "f2d47d8faefd624cbddd181f"
+        },
+        "image_path": "images/products/ram-laptop-kingsman-by-aitc-16gb-ddr4-3200-mhz-ksd416g32c22sod-phien-ban-tieu-chuan/01-kingsman_by_aitc_ksd416g32c22sod_723dba6148.png",
+        "sort_order": 1
+      },
+      {
+        "variant_id": {
+          "$oid": "f2d47d8faefd624cbddd181f"
+        },
+        "image_path": "images/products/ram-laptop-kingsman-by-aitc-16gb-ddr4-3200-mhz-ksd416g32c22sod-phien-ban-tieu-chuan/02-ram_laptop_kingsman_by_aitc_16gb_ddr5_3200_mhz_k.jpg",
+        "sort_order": 2
+      }
+    ],
+    "created_at": {
+      "$date": "2026-12-03T07:52:23Z"
+    },
+    "updated_at": {
+      "$date": "2026-12-03T07:52:23Z"
+    }
+  },
+  {
+    "_id": {
+      "$oid": "f6b089ba74547bf9f19b4805"
+    },
+    "category_id": {
+      "$oid": "0718a9ccf36701783965543f"
+    },
+    "category_name": "Ổ cứng SSD",
+    "brand_id": {
+      "$oid": "0fb6dd08799dcb75d5faa22f"
+    },
+    "brand_name": "Kingston",
+    "name": "Ổ Cứng SSD Kingston 250 GB M.2 NVMe Đọc: 3000 MB/s - Ghi: 1300 MB/s (SNV2S/250G)",
+    "slug": "o-cung-ssd-kingston-250-gb-m-2-nvme-oc-3000-mb-s-ghi-1300-mb-s-snv2s-250g",
+    "short_description": "Ổ Cứng SSD Kingston 250 GB M.2 NVMe Đọc: 3000 MB/s - Ghi: 1300 MB/s (SNV2S/250G) là sản phẩm thuộc danh mục Ổ cứng SSD, mang thương hiệu Kingston.\nThiết kế và cấu hình hướng đến nhu cầu sử dụng phổ biến trong học tập, làm việc hoặc giải trí.\nThông tin phiên bản, màu sắc và mức giá được trình bày riêng để người mua dễ so sánh.\nSản phẩm có nhiều lựa chọn biến thể; mỗi biến thể được quản lý mã SKU và tồn kho độc lập.\nDữ liệu giá và thông tin mô tả trong bộ seed là dữ liệu giả lập phục vụ kiểm thử giao diện, không phải báo giá thương mại.",
+    "tags": [
+      "ổ cứng ssd",
+      "kingston"
+    ],
+    "is_new": false,
+    "is_best_seller": false,
+    "status": true,
+    "avg_rating": 0,
+    "review_count": 0,
+    "variants": [
+      {
+        "_id": {
+          "$oid": "fb1e64417acbe745d3218192"
+        },
+        "sku": "00853422",
+        "variant_name": "Phiên bản tiêu chuẩn",
+        "color": "Đỏ",
+        "size": "",
+        "selling_price": 1290000,
+        "discount_price": 2890000,
+        "stock_quantity": 12,
+        "status": true
+      },
+      {
+        "_id": {
+          "$oid": "4eae4b6bb7c1258a7ee9df07"
+        },
+        "sku": "00853422-B",
+        "variant_name": "Phiên bản nâng cấp",
+        "color": "Bạc",
+        "size": "",
+        "selling_price": 1390000,
+        "discount_price": null,
+        "stock_quantity": 7,
+        "status": true
+      }
+    ],
+    "images": [
+      {
+        "variant_id": {
+          "$oid": "fb1e64417acbe745d3218192"
+        },
+        "image_path": "images/products/o-cung-ssd-kingston-250-gb-m-2-nvme-oc-3000-mb-s-ghi-1300-mb-s-snv2s-250g-phien-ban-tieu-chuan/01-2023_1_9_638088636920315627_ssd-kingston-250-gb.jpg",
+        "sort_order": 1
+      },
+      {
+        "variant_id": {
+          "$oid": "fb1e64417acbe745d3218192"
+        },
+        "image_path": "images/products/o-cung-ssd-kingston-250-gb-m-2-nvme-oc-3000-mb-s-ghi-1300-mb-s-snv2s-250g-phien-ban-tieu-chuan/02-03-o-cung-ssd-kingston-01.jpg",
+        "sort_order": 2
+      },
+      {
+        "variant_id": {
+          "$oid": "fb1e64417acbe745d3218192"
+        },
+        "image_path": "images/products/o-cung-ssd-kingston-250-gb-m-2-nvme-oc-3000-mb-s-ghi-1300-mb-s-snv2s-250g-phien-ban-tieu-chuan/03-03-o-cung-ssd-kingston-02.jpg",
+        "sort_order": 3
+      },
+      {
+        "variant_id": {
+          "$oid": "fb1e64417acbe745d3218192"
+        },
+        "image_path": "images/products/o-cung-ssd-kingston-250-gb-m-2-nvme-oc-3000-mb-s-ghi-1300-mb-s-snv2s-250g-phien-ban-tieu-chuan/04-03-o-cung-ssd-kingston-04.jpg",
+        "sort_order": 4
+      },
+      {
+        "variant_id": {
+          "$oid": "fb1e64417acbe745d3218192"
+        },
+        "image_path": "images/products/o-cung-ssd-kingston-250-gb-m-2-nvme-oc-3000-mb-s-ghi-1300-mb-s-snv2s-250g-phien-ban-tieu-chuan/05-03-o-cung-ssd-kingston-05.jpg",
+        "sort_order": 5
+      }
+    ],
+    "created_at": {
+      "$date": "2026-12-03T07:52:23Z"
+    },
+    "updated_at": {
+      "$date": "2026-12-03T07:52:23Z"
+    }
+  },
+  {
+    "_id": {
+      "$oid": "7988bd400c956c3836ff4728"
+    },
+    "category_id": {
+      "$oid": "0718a9ccf36701783965543f"
+    },
+    "category_name": "Ổ cứng SSD",
+    "brand_id": {
+      "$oid": "0fb6dd08799dcb75d5faa22f"
+    },
+    "brand_name": "Kingston",
+    "name": "Ổ Cứng SSD Kingston 500 GB M.2 NVMe Đọc: 3500 MB/s - Ghi: 2100 MB/s (SNV2S/500G)",
+    "slug": "o-cung-ssd-kingston-500-gb-m-2-nvme-oc-3500-mb-s-ghi-2100-mb-s-snv2s-500g",
+    "short_description": "Ổ Cứng SSD Kingston 500 GB M.2 NVMe Đọc: 3500 MB/s - Ghi: 2100 MB/s (SNV2S/500G) là sản phẩm thuộc danh mục Ổ cứng SSD, mang thương hiệu Kingston.\nThiết kế và cấu hình hướng đến nhu cầu sử dụng phổ biến trong học tập, làm việc hoặc giải trí.\nThông tin phiên bản, màu sắc và mức giá được trình bày riêng để người mua dễ so sánh.\nSản phẩm có nhiều lựa chọn biến thể; mỗi biến thể được quản lý mã SKU và tồn kho độc lập.\nDữ liệu giá và thông tin mô tả trong bộ seed là dữ liệu giả lập phục vụ kiểm thử giao diện, không phải báo giá thương mại.",
+    "tags": [
+      "ổ cứng ssd",
+      "kingston"
+    ],
+    "is_new": false,
+    "is_best_seller": false,
+    "status": true,
+    "avg_rating": 0,
+    "review_count": 0,
+    "variants": [
+      {
+        "_id": {
+          "$oid": "ca9bcc0949552a26952b3c5a"
+        },
+        "sku": "00842782",
+        "variant_name": "Phiên bản tiêu chuẩn",
+        "color": "Đen",
+        "size": "",
+        "selling_price": 1290000,
+        "discount_price": 3190000,
+        "stock_quantity": 19,
+        "status": true
+      },
+      {
+        "_id": {
+          "$oid": "2cecd37f564097f26f93c95a"
+        },
+        "sku": "00842782-B",
+        "variant_name": "Phiên bản nâng cấp",
+        "color": "Trắng",
+        "size": "",
+        "selling_price": 1390000,
+        "discount_price": null,
+        "stock_quantity": 20,
+        "status": true
+      }
+    ],
+    "images": [
+      {
+        "variant_id": {
+          "$oid": "ca9bcc0949552a26952b3c5a"
+        },
+        "image_path": "images/products/o-cung-ssd-kingston-500-gb-m-2-nvme-oc-3500-mb-s-ghi-2100-mb-s-snv2s-500g-phien-ban-tieu-chuan/01-2022_10_31_638028305856595181_ssd-kingston-500-g.jpg",
+        "sort_order": 1
+      },
+      {
+        "variant_id": {
+          "$oid": "ca9bcc0949552a26952b3c5a"
+        },
+        "image_path": "images/products/o-cung-ssd-kingston-500-gb-m-2-nvme-oc-3500-mb-s-ghi-2100-mb-s-snv2s-500g-phien-ban-tieu-chuan/02-ssd-kingston-500-gb-m2-snv2s500g-7.jpg",
+        "sort_order": 2
+      },
+      {
+        "variant_id": {
+          "$oid": "ca9bcc0949552a26952b3c5a"
+        },
+        "image_path": "images/products/o-cung-ssd-kingston-500-gb-m-2-nvme-oc-3500-mb-s-ghi-2100-mb-s-snv2s-500g-phien-ban-tieu-chuan/03-ssd-kingston-500-gb-m2-snv2s500g-6.jpg",
+        "sort_order": 3
+      },
+      {
+        "variant_id": {
+          "$oid": "ca9bcc0949552a26952b3c5a"
+        },
+        "image_path": "images/products/o-cung-ssd-kingston-500-gb-m-2-nvme-oc-3500-mb-s-ghi-2100-mb-s-snv2s-500g-phien-ban-tieu-chuan/04-ssd-kingston-500-gb-m2-snv2s500g-5.jpg",
+        "sort_order": 4
+      },
+      {
+        "variant_id": {
+          "$oid": "ca9bcc0949552a26952b3c5a"
+        },
+        "image_path": "images/products/o-cung-ssd-kingston-500-gb-m-2-nvme-oc-3500-mb-s-ghi-2100-mb-s-snv2s-500g-phien-ban-tieu-chuan/05-ssd-kingston-500-gb-m2-snv2s500g-4.jpg",
+        "sort_order": 5
+      }
+    ],
+    "created_at": {
+      "$date": "2026-12-03T07:52:23Z"
+    },
+    "updated_at": {
+      "$date": "2026-12-03T07:52:23Z"
+    }
+  },
+  {
+    "_id": {
+      "$oid": "0ad93b01d46f104969b0bb93"
+    },
+    "category_id": {
+      "$oid": "0718a9ccf36701783965543f"
+    },
+    "category_name": "Ổ cứng SSD",
+    "brand_id": {
+      "$oid": "34d69624db77b46eb88fefb5"
+    },
+    "brand_name": "Kingsman",
+    "name": "Ổ Cứng SSD AITC Kingsman 128GB M.2 NVMe Đọc: 3200 MB/s - Ghi: 2500 MB/s (128KM600ULTRA)",
+    "slug": "o-cung-ssd-aitc-kingsman-128gb-m-2-nvme-oc-3200-mb-s-ghi-2500-mb-s-128km600ultra",
+    "short_description": "Ổ Cứng SSD AITC Kingsman 128GB M.2 NVMe Đọc: 3200 MB/s - Ghi: 2500 MB/s (128KM600ULTRA) là sản phẩm thuộc danh mục Ổ cứng SSD, mang thương hiệu Kingsman.\nThiết kế và cấu hình hướng đến nhu cầu sử dụng phổ biến trong học tập, làm việc hoặc giải trí.\nThông tin phiên bản, màu sắc và mức giá được trình bày riêng để người mua dễ so sánh.\nSản phẩm có nhiều lựa chọn biến thể; mỗi biến thể được quản lý mã SKU và tồn kho độc lập.\nDữ liệu giá và thông tin mô tả trong bộ seed là dữ liệu giả lập phục vụ kiểm thử giao diện, không phải báo giá thương mại.",
+    "tags": [
+      "ổ cứng ssd",
+      "kingsman"
+    ],
+    "is_new": false,
+    "is_best_seller": false,
+    "status": true,
+    "avg_rating": 0,
+    "review_count": 0,
+    "variants": [
+      {
+        "_id": {
+          "$oid": "7f91695f8faba9672eab4067"
+        },
+        "sku": "00928302",
+        "variant_name": "Phiên bản tiêu chuẩn",
+        "color": "Bạc",
+        "size": "",
+        "selling_price": 1290000,
+        "discount_price": 1890000,
+        "stock_quantity": 26,
+        "status": true
+      },
+      {
+        "_id": {
+          "$oid": "377f4b02954e93f4cccf7040"
+        },
+        "sku": "00928302-B",
+        "variant_name": "Phiên bản nâng cấp",
+        "color": "Xám",
+        "size": "",
+        "selling_price": 1390000,
+        "discount_price": null,
+        "stock_quantity": 6,
+        "status": true
+      }
+    ],
+    "images": [
+      {
+        "variant_id": {
+          "$oid": "7f91695f8faba9672eab4067"
+        },
+        "image_path": "images/products/o-cung-ssd-aitc-kingsman-128gb-m-2-nvme-oc-3200-mb-s-ghi-2500-mb-s-128km600ultra-phien-ban-tieu-chuan/01-aitc_km600_1_21b3a8fe28.png",
+        "sort_order": 1
+      },
+      {
+        "variant_id": {
+          "$oid": "7f91695f8faba9672eab4067"
+        },
+        "image_path": "images/products/o-cung-ssd-aitc-kingsman-128gb-m-2-nvme-oc-3200-mb-s-ghi-2500-mb-s-128km600ultra-phien-ban-tieu-chuan/02-o_cung_ssd_aitc_kingsman_128gb_m2_nvme_doc_3200.jpg",
+        "sort_order": 2
+      }
+    ],
+    "created_at": {
+      "$date": "2026-12-03T07:52:23Z"
+    },
+    "updated_at": {
+      "$date": "2026-12-03T07:52:23Z"
+    }
+  },
+  {
+    "_id": {
+      "$oid": "94017223b30d0c13f945664b"
+    },
+    "category_id": {
+      "$oid": "0718a9ccf36701783965543f"
+    },
+    "category_name": "Ổ cứng SSD",
+    "brand_id": {
+      "$oid": "34d69624db77b46eb88fefb5"
+    },
+    "brand_name": "Kingsman",
+    "name": "Ổ Cứng SSD AITC Kingsman 256GB M.2 NVMe Đọc: 3200 MB/s - Ghi: 2500 MB/s (256KM600ULTRA)",
+    "slug": "o-cung-ssd-aitc-kingsman-256gb-m-2-nvme-oc-3200-mb-s-ghi-2500-mb-s-256km600ultra",
+    "short_description": "Ổ Cứng SSD AITC Kingsman 256GB M.2 NVMe Đọc: 3200 MB/s - Ghi: 2500 MB/s (256KM600ULTRA) là sản phẩm thuộc danh mục Ổ cứng SSD, mang thương hiệu Kingsman.\nThiết kế và cấu hình hướng đến nhu cầu sử dụng phổ biến trong học tập, làm việc hoặc giải trí.\nThông tin phiên bản, màu sắc và mức giá được trình bày riêng để người mua dễ so sánh.\nSản phẩm có nhiều lựa chọn biến thể; mỗi biến thể được quản lý mã SKU và tồn kho độc lập.\nDữ liệu giá và thông tin mô tả trong bộ seed là dữ liệu giả lập phục vụ kiểm thử giao diện, không phải báo giá thương mại.",
+    "tags": [
+      "ổ cứng ssd",
+      "kingsman"
+    ],
+    "is_new": false,
+    "is_best_seller": false,
+    "status": true,
+    "avg_rating": 0,
+    "review_count": 0,
+    "variants": [
+      {
+        "_id": {
+          "$oid": "8f983fcc6a373f375f6d8748"
+        },
+        "sku": "00928298",
+        "variant_name": "Phiên bản tiêu chuẩn",
+        "color": "Trắng",
+        "size": "",
+        "selling_price": 1290000,
+        "discount_price": 3390000,
+        "stock_quantity": 33,
+        "status": true
+      },
+      {
+        "_id": {
+          "$oid": "25e6a75164ab6f179697d0f0"
+        },
+        "sku": "00928298-B",
+        "variant_name": "Phiên bản nâng cấp",
+        "color": "Xanh đậm",
+        "size": "",
+        "selling_price": 1390000,
+        "discount_price": null,
+        "stock_quantity": 19,
+        "status": true
+      }
+    ],
+    "images": [
+      {
+        "variant_id": {
+          "$oid": "8f983fcc6a373f375f6d8748"
+        },
+        "image_path": "images/products/o-cung-ssd-aitc-kingsman-256gb-m-2-nvme-oc-3200-mb-s-ghi-2500-mb-s-256km600ultra-phien-ban-tieu-chuan/01-aitc_km600_1_21b3a8fe28.png",
+        "sort_order": 1
+      },
+      {
+        "variant_id": {
+          "$oid": "8f983fcc6a373f375f6d8748"
+        },
+        "image_path": "images/products/o-cung-ssd-aitc-kingsman-256gb-m-2-nvme-oc-3200-mb-s-ghi-2500-mb-s-256km600ultra-phien-ban-tieu-chuan/02-o_cung_ssd_aitc_kingsman_256gb_m2_nvme_doc_3200.jpg",
+        "sort_order": 2
+      }
+    ],
+    "created_at": {
+      "$date": "2026-12-03T07:52:23Z"
+    },
+    "updated_at": {
+      "$date": "2026-12-03T07:52:23Z"
+    }
+  },
+  {
+    "_id": {
+      "$oid": "404f40a2699a9fff5c0161ba"
+    },
+    "category_id": {
+      "$oid": "0718a9ccf36701783965543f"
+    },
+    "category_name": "Ổ cứng SSD",
+    "brand_id": {
+      "$oid": "34d69624db77b46eb88fefb5"
+    },
+    "brand_name": "Kingsman",
+    "name": "Ổ Cứng SSD AITC Kingsman 256GB 2.5\" SATA III Đọc: 520 MB/s - Ghi: 450 MB/s (256SK350)",
+    "slug": "o-cung-ssd-aitc-kingsman-256gb-2-5-sata-iii-oc-520-mb-s-ghi-450-mb-s-256sk350",
+    "short_description": "Ổ Cứng SSD AITC Kingsman 256GB 2.5\" SATA III Đọc: 520 MB/s - Ghi: 450 MB/s (256SK350) là sản phẩm thuộc danh mục Ổ cứng SSD, mang thương hiệu Kingsman.\nThiết kế và cấu hình hướng đến nhu cầu sử dụng phổ biến trong học tập, làm việc hoặc giải trí.\nThông tin phiên bản, màu sắc và mức giá được trình bày riêng để người mua dễ so sánh.\nSản phẩm có nhiều lựa chọn biến thể; mỗi biến thể được quản lý mã SKU và tồn kho độc lập.\nDữ liệu giá và thông tin mô tả trong bộ seed là dữ liệu giả lập phục vụ kiểm thử giao diện, không phải báo giá thương mại.",
+    "tags": [
+      "ổ cứng ssd",
+      "kingsman"
+    ],
+    "is_new": false,
+    "is_best_seller": false,
+    "status": true,
+    "avg_rating": 0,
+    "review_count": 0,
+    "variants": [
+      {
+        "_id": {
+          "$oid": "dafe28bcb5079a5762361785"
+        },
+        "sku": "00928297",
+        "variant_name": "Phiên bản tiêu chuẩn",
+        "color": "Xám",
+        "size": "",
+        "selling_price": 1290000,
+        "discount_price": 3190000,
+        "stock_quantity": 40,
+        "status": true
+      },
+      {
+        "_id": {
+          "$oid": "4f9873266a2a6ae361ba4fc6"
+        },
+        "sku": "00928297-B",
+        "variant_name": "Phiên bản nâng cấp",
+        "color": "Đỏ",
+        "size": "",
+        "selling_price": 1390000,
+        "discount_price": null,
+        "stock_quantity": 5,
+        "status": true
+      }
+    ],
+    "images": [
+      {
+        "variant_id": {
+          "$oid": "dafe28bcb5079a5762361785"
+        },
+        "image_path": "images/products/o-cung-ssd-aitc-kingsman-256gb-2-5-sata-iii-oc-520-mb-s-ghi-450-mb-s-256sk350-phien-ban-tieu-chuan/01-aitc_sk350_256_2f3382a430.png",
+        "sort_order": 1
+      },
+      {
+        "variant_id": {
+          "$oid": "dafe28bcb5079a5762361785"
+        },
+        "image_path": "images/products/o-cung-ssd-aitc-kingsman-256gb-2-5-sata-iii-oc-520-mb-s-ghi-450-mb-s-256sk350-phien-ban-tieu-chuan/02-o_cung_ssd_aitc_kingsman_256gb_25_sata_iii_doc_5.jpg",
+        "sort_order": 2
+      },
+      {
+        "variant_id": {
+          "$oid": "dafe28bcb5079a5762361785"
+        },
+        "image_path": "images/products/o-cung-ssd-aitc-kingsman-256gb-2-5-sata-iii-oc-520-mb-s-ghi-450-mb-s-256sk350-phien-ban-tieu-chuan/03-6_2840ad361a.jpg",
+        "sort_order": 3
+      },
+      {
+        "variant_id": {
+          "$oid": "dafe28bcb5079a5762361785"
+        },
+        "image_path": "images/products/o-cung-ssd-aitc-kingsman-256gb-2-5-sata-iii-oc-520-mb-s-ghi-450-mb-s-256sk350-phien-ban-tieu-chuan/04-mua_o_cung_ssd_cho_laptop_o_dau_uy_tin_71c8e8aee.jpg",
+        "sort_order": 4
+      },
+      {
+        "variant_id": {
+          "$oid": "dafe28bcb5079a5762361785"
+        },
+        "image_path": "images/products/o-cung-ssd-aitc-kingsman-256gb-2-5-sata-iii-oc-520-mb-s-ghi-450-mb-s-256sk350-phien-ban-tieu-chuan/05-Anh_dai_dien_cbacb9f866.jpg",
+        "sort_order": 5
+      }
+    ],
+    "created_at": {
+      "$date": "2026-12-03T07:52:23Z"
+    },
+    "updated_at": {
+      "$date": "2026-12-03T07:52:23Z"
+    }
+  },
+  {
+    "_id": {
+      "$oid": "de006043b366564024e0f9c6"
+    },
+    "category_id": {
+      "$oid": "0718a9ccf36701783965543f"
+    },
+    "category_name": "Ổ cứng SSD",
+    "brand_id": {
+      "$oid": "34d69624db77b46eb88fefb5"
+    },
+    "brand_name": "Kingsman",
+    "name": "Ổ Cứng SSD AITC Kingsman 128GB 2.5\" SATA III Đọc: 520 MB/s - Ghi: 450 MB/s (128SK350)",
+    "slug": "o-cung-ssd-aitc-kingsman-128gb-2-5-sata-iii-oc-520-mb-s-ghi-450-mb-s-128sk350",
+    "short_description": "Ổ Cứng SSD AITC Kingsman 128GB 2.5\" SATA III Đọc: 520 MB/s - Ghi: 450 MB/s (128SK350) là sản phẩm thuộc danh mục Ổ cứng SSD, mang thương hiệu Kingsman.\nThiết kế và cấu hình hướng đến nhu cầu sử dụng phổ biến trong học tập, làm việc hoặc giải trí.\nThông tin phiên bản, màu sắc và mức giá được trình bày riêng để người mua dễ so sánh.\nSản phẩm có nhiều lựa chọn biến thể; mỗi biến thể được quản lý mã SKU và tồn kho độc lập.\nDữ liệu giá và thông tin mô tả trong bộ seed là dữ liệu giả lập phục vụ kiểm thử giao diện, không phải báo giá thương mại.",
+    "tags": [
+      "ổ cứng ssd",
+      "kingsman"
+    ],
+    "is_new": false,
+    "is_best_seller": false,
+    "status": true,
+    "avg_rating": 0,
+    "review_count": 0,
+    "variants": [
+      {
+        "_id": {
+          "$oid": "9ebbff548fb36a627cdd52d0"
+        },
+        "sku": "00928301",
+        "variant_name": "Phiên bản tiêu chuẩn",
+        "color": "Xanh đậm",
+        "size": "",
+        "selling_price": 1290000,
+        "discount_price": 1790000,
+        "stock_quantity": 8,
+        "status": true
+      },
+      {
+        "_id": {
+          "$oid": "ff27d0c26b395e0d7e992d04"
+        },
+        "sku": "00928301-B",
+        "variant_name": "Phiên bản nâng cấp",
+        "color": "Đen",
+        "size": "",
+        "selling_price": 1390000,
+        "discount_price": null,
+        "stock_quantity": 18,
+        "status": true
+      }
+    ],
+    "images": [
+      {
+        "variant_id": {
+          "$oid": "9ebbff548fb36a627cdd52d0"
+        },
+        "image_path": "images/products/o-cung-ssd-aitc-kingsman-128gb-2-5-sata-iii-oc-520-mb-s-ghi-450-mb-s-128sk350-phien-ban-tieu-chuan/01-aitc_sk350_128_58f7cefb86.png",
+        "sort_order": 1
+      },
+      {
+        "variant_id": {
+          "$oid": "9ebbff548fb36a627cdd52d0"
+        },
+        "image_path": "images/products/o-cung-ssd-aitc-kingsman-128gb-2-5-sata-iii-oc-520-mb-s-ghi-450-mb-s-128sk350-phien-ban-tieu-chuan/02-o_cung_ssd_aitc_kingsman_128gb_25_sata_iii_doc_5.jpg",
+        "sort_order": 2
+      },
+      {
+        "variant_id": {
+          "$oid": "9ebbff548fb36a627cdd52d0"
+        },
+        "image_path": "images/products/o-cung-ssd-aitc-kingsman-128gb-2-5-sata-iii-oc-520-mb-s-ghi-450-mb-s-128sk350-phien-ban-tieu-chuan/03-6_2840ad361a.jpg",
+        "sort_order": 3
+      },
+      {
+        "variant_id": {
+          "$oid": "9ebbff548fb36a627cdd52d0"
+        },
+        "image_path": "images/products/o-cung-ssd-aitc-kingsman-128gb-2-5-sata-iii-oc-520-mb-s-ghi-450-mb-s-128sk350-phien-ban-tieu-chuan/04-mua_o_cung_ssd_cho_laptop_o_dau_uy_tin_71c8e8aee.jpg",
+        "sort_order": 4
+      },
+      {
+        "variant_id": {
+          "$oid": "9ebbff548fb36a627cdd52d0"
+        },
+        "image_path": "images/products/o-cung-ssd-aitc-kingsman-128gb-2-5-sata-iii-oc-520-mb-s-ghi-450-mb-s-128sk350-phien-ban-tieu-chuan/05-Anh_dai_dien_cbacb9f866.jpg",
+        "sort_order": 5
+      }
+    ],
+    "created_at": {
+      "$date": "2026-12-03T07:52:23Z"
+    },
+    "updated_at": {
+      "$date": "2026-12-03T07:52:23Z"
+    }
+  },
+  {
+    "_id": {
+      "$oid": "e4f1b857cdc4593cb5c2086e"
+    },
+    "category_id": {
+      "$oid": "0718a9ccf36701783965543f"
+    },
+    "category_name": "Ổ cứng SSD",
+    "brand_id": {
+      "$oid": "34d69624db77b46eb88fefb5"
+    },
+    "brand_name": "Kingsman",
+    "name": "Ổ Cứng SSD AITC Kingsman 512GB M.2 NVMe Đọc: 3200 MB/s - Ghi: 2500 MB/s (512KM600ULTRA)",
+    "slug": "o-cung-ssd-aitc-kingsman-512gb-m-2-nvme-oc-3200-mb-s-ghi-2500-mb-s-512km600ultra",
+    "short_description": "Ổ Cứng SSD AITC Kingsman 512GB M.2 NVMe Đọc: 3200 MB/s - Ghi: 2500 MB/s (512KM600ULTRA) là sản phẩm thuộc danh mục Ổ cứng SSD, mang thương hiệu Kingsman.\nThiết kế và cấu hình hướng đến nhu cầu sử dụng phổ biến trong học tập, làm việc hoặc giải trí.\nThông tin phiên bản, màu sắc và mức giá được trình bày riêng để người mua dễ so sánh.\nSản phẩm có nhiều lựa chọn biến thể; mỗi biến thể được quản lý mã SKU và tồn kho độc lập.\nDữ liệu giá và thông tin mô tả trong bộ seed là dữ liệu giả lập phục vụ kiểm thử giao diện, không phải báo giá thương mại.",
+    "tags": [
+      "ổ cứng ssd",
+      "kingsman"
+    ],
+    "is_new": false,
+    "is_best_seller": false,
+    "status": true,
+    "avg_rating": 0,
+    "review_count": 0,
+    "variants": [
+      {
+        "_id": {
+          "$oid": "a9ee2f6248cca4dff80a18fd"
+        },
+        "sku": "00928296",
+        "variant_name": "Phiên bản tiêu chuẩn",
+        "color": "Đỏ",
+        "size": "",
+        "selling_price": 1290000,
+        "discount_price": 6290000,
+        "stock_quantity": 15,
+        "status": true
+      },
+      {
+        "_id": {
+          "$oid": "b4a89fba0c8724f92ce43f04"
+        },
+        "sku": "00928296-B",
+        "variant_name": "Phiên bản nâng cấp",
+        "color": "Bạc",
+        "size": "",
+        "selling_price": 1390000,
+        "discount_price": null,
+        "stock_quantity": 31,
+        "status": true
+      }
+    ],
+    "images": [
+      {
+        "variant_id": {
+          "$oid": "a9ee2f6248cca4dff80a18fd"
+        },
+        "image_path": "images/products/o-cung-ssd-aitc-kingsman-512gb-m-2-nvme-oc-3200-mb-s-ghi-2500-mb-s-512km600ultra-phien-ban-tieu-chuan/01-aitc_km600_1_21b3a8fe28.png",
+        "sort_order": 1
+      },
+      {
+        "variant_id": {
+          "$oid": "a9ee2f6248cca4dff80a18fd"
+        },
+        "image_path": "images/products/o-cung-ssd-aitc-kingsman-512gb-m-2-nvme-oc-3200-mb-s-ghi-2500-mb-s-512km600ultra-phien-ban-tieu-chuan/02-o_cung_ssd_aitc_kingsman_512gb_m2_nvme_doc_3200.jpg",
+        "sort_order": 2
+      }
+    ],
+    "created_at": {
+      "$date": "2026-12-03T07:52:23Z"
+    },
+    "updated_at": {
+      "$date": "2026-12-03T07:52:23Z"
+    }
+  },
+  {
+    "_id": {
+      "$oid": "a24b21aa7b38ad0397b08b55"
+    },
+    "category_id": {
+      "$oid": "753c4f70b23c5951c38354c2"
+    },
+    "category_name": "Bo mạch chủ",
+    "brand_id": {
+      "$oid": "997068826abbadb2557f21c6"
+    },
+    "brand_name": "ASUS",
+    "name": "Mainboard Asus PRIME H510M-K (LGA 1200 - m-ATX Form Factor - DDR4)",
+    "slug": "mainboard-asus-prime-h510m-k-lga-1200-m-atx-form-factor-ddr4",
+    "short_description": "Mainboard Asus PRIME H510M-K (LGA 1200 - m-ATX Form Factor - DDR4) là sản phẩm thuộc danh mục Bo mạch chủ, mang thương hiệu ASUS.\nThiết kế và cấu hình hướng đến nhu cầu sử dụng phổ biến trong học tập, làm việc hoặc giải trí.\nThông tin phiên bản, màu sắc và mức giá được trình bày riêng để người mua dễ so sánh.\nSản phẩm có nhiều lựa chọn biến thể; mỗi biến thể được quản lý mã SKU và tồn kho độc lập.\nDữ liệu giá và thông tin mô tả trong bộ seed là dữ liệu giả lập phục vụ kiểm thử giao diện, không phải báo giá thương mại.",
+    "tags": [
+      "bo mạch chủ",
+      "asus"
+    ],
+    "is_new": false,
+    "is_best_seller": false,
+    "status": true,
+    "avg_rating": 0,
+    "review_count": 0,
+    "variants": [
+      {
+        "_id": {
+          "$oid": "34336ede3db645b097508f8b"
+        },
+        "sku": "00772709",
+        "variant_name": "Phiên bản tiêu chuẩn",
+        "color": "Đen",
+        "size": "",
+        "selling_price": 2590000,
+        "discount_price": 1990000,
+        "stock_quantity": 22,
+        "status": true
+      },
+      {
+        "_id": {
+          "$oid": "c1e17bb02e07623ac2a9e366"
+        },
+        "sku": "00772709-B",
+        "variant_name": "Phiên bản nâng cấp",
+        "color": "Trắng",
+        "size": "",
+        "selling_price": 2790000,
+        "discount_price": null,
+        "stock_quantity": 17,
+        "status": true
+      }
+    ],
+    "images": [
+      {
+        "variant_id": {
+          "$oid": "34336ede3db645b097508f8b"
+        },
+        "image_path": "images/products/mainboard-asus-prime-h510m-k-lga-1200-m-atx-form-factor-ddr4-phien-ban-tieu-chuan/01-2021_11_3_637715454328580644_mainboard-asus-prim.jpg",
+        "sort_order": 1
+      },
+      {
+        "variant_id": {
+          "$oid": "34336ede3db645b097508f8b"
+        },
+        "image_path": "images/products/mainboard-asus-prime-h510m-k-lga-1200-m-atx-form-factor-ddr4-phien-ban-tieu-chuan/02-Asus-PRIME-H510M-K-5.jpg",
+        "sort_order": 2
+      }
+    ],
+    "created_at": {
+      "$date": "2026-12-03T07:52:23Z"
+    },
+    "updated_at": {
+      "$date": "2026-12-03T07:52:23Z"
+    }
+  },
+  {
+    "_id": {
+      "$oid": "c467f8cc89c432f3b32eb982"
+    },
+    "category_id": {
+      "$oid": "753c4f70b23c5951c38354c2"
+    },
+    "category_name": "Bo mạch chủ",
+    "brand_id": {
+      "$oid": "997068826abbadb2557f21c6"
+    },
+    "brand_name": "ASUS",
+    "name": "Mainboard Asus Prime A320M-K (AMD AM4 - m-ATX Form Factor - DDR4)",
+    "slug": "mainboard-asus-prime-a320m-k-amd-am4-m-atx-form-factor-ddr4",
+    "short_description": "Mainboard Asus Prime A320M-K (AMD AM4 - m-ATX Form Factor - DDR4) là sản phẩm thuộc danh mục Bo mạch chủ, mang thương hiệu ASUS.\nThiết kế và cấu hình hướng đến nhu cầu sử dụng phổ biến trong học tập, làm việc hoặc giải trí.\nThông tin phiên bản, màu sắc và mức giá được trình bày riêng để người mua dễ so sánh.\nSản phẩm có nhiều lựa chọn biến thể; mỗi biến thể được quản lý mã SKU và tồn kho độc lập.\nDữ liệu giá và thông tin mô tả trong bộ seed là dữ liệu giả lập phục vụ kiểm thử giao diện, không phải báo giá thương mại.",
+    "tags": [
+      "bo mạch chủ",
+      "asus"
+    ],
+    "is_new": false,
+    "is_best_seller": false,
+    "status": true,
+    "avg_rating": 0,
+    "review_count": 0,
+    "variants": [
+      {
+        "_id": {
+          "$oid": "5a3cd4a9fa76d502d4f10c77"
+        },
+        "sku": "00772728",
+        "variant_name": "Phiên bản tiêu chuẩn",
+        "color": "Bạc",
+        "size": "",
+        "selling_price": 2590000,
+        "discount_price": 1399000,
+        "stock_quantity": 29,
+        "status": true
+      },
+      {
+        "_id": {
+          "$oid": "caa218d4e2e4f8f1195bb248"
+        },
+        "sku": "00772728-B",
+        "variant_name": "Phiên bản nâng cấp",
+        "color": "Xám",
+        "size": "",
+        "selling_price": 2790000,
+        "discount_price": null,
+        "stock_quantity": 30,
+        "status": true
+      }
+    ],
+    "images": [
+      {
+        "variant_id": {
+          "$oid": "5a3cd4a9fa76d502d4f10c77"
+        },
+        "image_path": "images/products/mainboard-asus-prime-a320m-k-amd-am4-m-atx-form-factor-ddr4-phien-ban-tieu-chuan/01-2021_9_10_637668773367128119_mainboard-asus-prim.jpg",
+        "sort_order": 1
+      },
+      {
+        "variant_id": {
+          "$oid": "5a3cd4a9fa76d502d4f10c77"
+        },
+        "image_path": "images/products/mainboard-asus-prime-a320m-k-amd-am4-m-atx-form-factor-ddr4-phien-ban-tieu-chuan/02-Asus-prime-a320m-k-1.jpg",
+        "sort_order": 2
+      }
+    ],
+    "created_at": {
+      "$date": "2026-12-03T07:52:23Z"
+    },
+    "updated_at": {
+      "$date": "2026-12-03T07:52:23Z"
+    }
+  },
+  {
+    "_id": {
+      "$oid": "d809a713e4e062eb126abeca"
+    },
+    "category_id": {
+      "$oid": "753c4f70b23c5951c38354c2"
+    },
+    "category_name": "Bo mạch chủ",
+    "brand_id": {
+      "$oid": "674d621b562d82b6596ec531"
+    },
+    "brand_name": "MSI",
+    "name": "Mainboard MSI PRO H610M-B DDR4 (LGA1700 - mATX From Factor - DDR4)",
+    "slug": "mainboard-msi-pro-h610m-b-ddr4-lga1700-matx-from-factor-ddr4",
+    "short_description": "Mainboard MSI PRO H610M-B DDR4 (LGA1700 - mATX From Factor - DDR4) là sản phẩm thuộc danh mục Bo mạch chủ, mang thương hiệu MSI.\nThiết kế và cấu hình hướng đến nhu cầu sử dụng phổ biến trong học tập, làm việc hoặc giải trí.\nThông tin phiên bản, màu sắc và mức giá được trình bày riêng để người mua dễ so sánh.\nSản phẩm có nhiều lựa chọn biến thể; mỗi biến thể được quản lý mã SKU và tồn kho độc lập.\nDữ liệu giá và thông tin mô tả trong bộ seed là dữ liệu giả lập phục vụ kiểm thử giao diện, không phải báo giá thương mại.",
+    "tags": [
+      "bo mạch chủ",
+      "msi"
+    ],
+    "is_new": false,
+    "is_best_seller": false,
+    "status": true,
+    "avg_rating": 0,
+    "review_count": 0,
+    "variants": [
+      {
+        "_id": {
+          "$oid": "da54a91d3e0ee4512c9e566c"
+        },
+        "sku": "00795068",
+        "variant_name": "Phiên bản tiêu chuẩn",
+        "color": "Trắng",
+        "size": "",
+        "selling_price": 2590000,
+        "discount_price": 2690000,
+        "stock_quantity": 36,
+        "status": true
+      },
+      {
+        "_id": {
+          "$oid": "e10ac6cfcdc562f0b14e75b4"
+        },
+        "sku": "00795068-B",
+        "variant_name": "Phiên bản nâng cấp",
+        "color": "Xanh đậm",
+        "size": "",
+        "selling_price": 2790000,
+        "discount_price": null,
+        "stock_quantity": 16,
+        "status": true
+      }
+    ],
+    "images": [
+      {
+        "variant_id": {
+          "$oid": "da54a91d3e0ee4512c9e566c"
+        },
+        "image_path": "images/products/mainboard-msi-pro-h610m-b-ddr4-lga1700-matx-from-factor-ddr4-phien-ban-tieu-chuan/01-2022_2_8_637799108118141185_mainboard-msi-pro-h6.jpg",
+        "sort_order": 1
+      },
+      {
+        "variant_id": {
+          "$oid": "da54a91d3e0ee4512c9e566c"
+        },
+        "image_path": "images/products/mainboard-msi-pro-h610m-b-ddr4-lga1700-matx-from-factor-ddr4-phien-ban-tieu-chuan/02-MSI-PRO-H610M-B-01.jpg",
+        "sort_order": 2
+      }
+    ],
+    "created_at": {
+      "$date": "2026-12-03T07:52:23Z"
+    },
+    "updated_at": {
+      "$date": "2026-12-03T07:52:23Z"
+    }
+  },
+  {
+    "_id": {
+      "$oid": "5c88616e3fd4831470b5e1ee"
+    },
+    "category_id": {
+      "$oid": "753c4f70b23c5951c38354c2"
+    },
+    "category_name": "Bo mạch chủ",
+    "brand_id": {
+      "$oid": "997068826abbadb2557f21c6"
+    },
+    "brand_name": "ASUS",
+    "name": "Mainboard Asus Prime B660M-K D4-CSM ( LGA1700 - m-ATX Form Factor - DDR4 )",
+    "slug": "mainboard-asus-prime-b660m-k-d4-csm-lga1700-m-atx-form-factor-ddr4",
+    "short_description": "Mainboard Asus Prime B660M-K D4-CSM ( LGA1700 - m-ATX Form Factor - DDR4 ) là sản phẩm thuộc danh mục Bo mạch chủ, mang thương hiệu ASUS.\nThiết kế và cấu hình hướng đến nhu cầu sử dụng phổ biến trong học tập, làm việc hoặc giải trí.\nThông tin phiên bản, màu sắc và mức giá được trình bày riêng để người mua dễ so sánh.\nSản phẩm có nhiều lựa chọn biến thể; mỗi biến thể được quản lý mã SKU và tồn kho độc lập.\nDữ liệu giá và thông tin mô tả trong bộ seed là dữ liệu giả lập phục vụ kiểm thử giao diện, không phải báo giá thương mại.",
+    "tags": [
+      "bo mạch chủ",
+      "asus"
+    ],
+    "is_new": false,
+    "is_best_seller": false,
+    "status": true,
+    "avg_rating": 0,
+    "review_count": 0,
+    "variants": [
+      {
+        "_id": {
+          "$oid": "2f6792ebe7168681d6492d3d"
+        },
+        "sku": "00813445",
+        "variant_name": "Phiên bản tiêu chuẩn",
+        "color": "Xám",
+        "size": "",
+        "selling_price": 2590000,
+        "discount_price": 2999000,
+        "stock_quantity": 43,
+        "status": true
+      },
+      {
+        "_id": {
+          "$oid": "11fa70419ded97a657b5dc3c"
+        },
+        "sku": "00813445-B",
+        "variant_name": "Phiên bản nâng cấp",
+        "color": "Đỏ",
+        "size": "",
+        "selling_price": 2790000,
+        "discount_price": null,
+        "stock_quantity": 29,
+        "status": true
+      }
+    ],
+    "images": [
+      {
+        "variant_id": {
+          "$oid": "2f6792ebe7168681d6492d3d"
+        },
+        "image_path": "images/products/mainboard-asus-prime-b660m-k-d4-csm-lga1700-m-atx-form-factor-ddr4-phien-ban-tieu-chuan/01-2022_5_31_637896079038098028_mainboard-asus-prim.jpg",
+        "sort_order": 1
+      },
+      {
+        "variant_id": {
+          "$oid": "2f6792ebe7168681d6492d3d"
+        },
+        "image_path": "images/products/mainboard-asus-prime-b660m-k-d4-csm-lga1700-m-atx-form-factor-ddr4-phien-ban-tieu-chuan/02-Mainboard-PRIME-B660M-K-D4-CSM-01.jpg",
+        "sort_order": 2
+      },
+      {
+        "variant_id": {
+          "$oid": "2f6792ebe7168681d6492d3d"
+        },
+        "image_path": "images/products/mainboard-asus-prime-b660m-k-d4-csm-lga1700-m-atx-form-factor-ddr4-phien-ban-tieu-chuan/03-Mainboard-PRIME-B660M-K-D4-CSM-02.jpg",
+        "sort_order": 3
+      },
+      {
+        "variant_id": {
+          "$oid": "2f6792ebe7168681d6492d3d"
+        },
+        "image_path": "images/products/mainboard-asus-prime-b660m-k-d4-csm-lga1700-m-atx-form-factor-ddr4-phien-ban-tieu-chuan/04-Mainboard-PRIME-B660M-K-D4-CSM-03.jpg",
+        "sort_order": 4
+      },
+      {
+        "variant_id": {
+          "$oid": "2f6792ebe7168681d6492d3d"
+        },
+        "image_path": "images/products/mainboard-asus-prime-b660m-k-d4-csm-lga1700-m-atx-form-factor-ddr4-phien-ban-tieu-chuan/05-Mainboard-PRIME-B660M-K-D4-CSM-04.jpg",
+        "sort_order": 5
+      }
+    ],
+    "created_at": {
+      "$date": "2026-12-03T07:52:23Z"
+    },
+    "updated_at": {
+      "$date": "2026-12-03T07:52:23Z"
+    }
+  },
+  {
+    "_id": {
+      "$oid": "3e71b13cdce60ed447be5bbc"
+    },
+    "category_id": {
+      "$oid": "753c4f70b23c5951c38354c2"
+    },
+    "category_name": "Bo mạch chủ",
+    "brand_id": {
+      "$oid": "674d621b562d82b6596ec531"
+    },
+    "brand_name": "MSI",
+    "name": "Mainboard MSI MPG Z690 FORCE WIFI (LGA1700 - ATX Form Factor - DDR5)",
+    "slug": "mainboard-msi-mpg-z690-force-wifi-lga1700-atx-form-factor-ddr5",
+    "short_description": "Mainboard MSI MPG Z690 FORCE WIFI (LGA1700 - ATX Form Factor - DDR5) là sản phẩm thuộc danh mục Bo mạch chủ, mang thương hiệu MSI.\nThiết kế và cấu hình hướng đến nhu cầu sử dụng phổ biến trong học tập, làm việc hoặc giải trí.\nThông tin phiên bản, màu sắc và mức giá được trình bày riêng để người mua dễ so sánh.\nSản phẩm có nhiều lựa chọn biến thể; mỗi biến thể được quản lý mã SKU và tồn kho độc lập.\nDữ liệu giá và thông tin mô tả trong bộ seed là dữ liệu giả lập phục vụ kiểm thử giao diện, không phải báo giá thương mại.",
+    "tags": [
+      "bo mạch chủ",
+      "msi"
+    ],
+    "is_new": false,
+    "is_best_seller": false,
+    "status": true,
+    "avg_rating": 0,
+    "review_count": 0,
+    "variants": [
+      {
+        "_id": {
+          "$oid": "651affff1f059fb0d47dcdc5"
+        },
+        "sku": "00782753",
+        "variant_name": "Phiên bản tiêu chuẩn",
+        "color": "Xanh đậm",
+        "size": "",
+        "selling_price": 2590000,
+        "discount_price": 11490000,
+        "stock_quantity": 11,
+        "status": true
+      },
+      {
+        "_id": {
+          "$oid": "7083347e5092821dee6f2ff7"
+        },
+        "sku": "00782753-B",
+        "variant_name": "Phiên bản nâng cấp",
+        "color": "Đen",
+        "size": "",
+        "selling_price": 2790000,
+        "discount_price": null,
+        "stock_quantity": 15,
+        "status": true
+      }
+    ],
+    "images": [
+      {
+        "variant_id": {
+          "$oid": "651affff1f059fb0d47dcdc5"
+        },
+        "image_path": "images/products/mainboard-msi-mpg-z690-force-wifi-lga1700-atx-form-factor-ddr5-phien-ban-tieu-chuan/01-2021_12_14_637750952875714517_mainboard-msi-msi.jpg",
+        "sort_order": 1
+      },
+      {
+        "variant_id": {
+          "$oid": "651affff1f059fb0d47dcdc5"
+        },
+        "image_path": "images/products/mainboard-msi-mpg-z690-force-wifi-lga1700-atx-form-factor-ddr5-phien-ban-tieu-chuan/02-mainboard_msi_mpg_z690_force_wifi_1_75377d5b30.jpg",
+        "sort_order": 2
+      }
+    ],
+    "created_at": {
+      "$date": "2026-12-03T07:52:23Z"
+    },
+    "updated_at": {
+      "$date": "2026-12-03T07:52:23Z"
+    }
+  },
+  {
+    "_id": {
+      "$oid": "52739470d2c8648f15ae3ceb"
+    },
+    "category_id": {
+      "$oid": "753c4f70b23c5951c38354c2"
+    },
+    "category_name": "Bo mạch chủ",
+    "brand_id": {
+      "$oid": "674d621b562d82b6596ec531"
+    },
+    "brand_name": "MSI",
+    "name": "Mainboard MSI MAG Z790 TOMAHAWK MAX WIFI DDR5",
+    "slug": "mainboard-msi-mag-z790-tomahawk-max-wifi-ddr5",
+    "short_description": "Mainboard MSI MAG Z790 TOMAHAWK MAX WIFI DDR5 là sản phẩm thuộc danh mục Bo mạch chủ, mang thương hiệu MSI.\nThiết kế và cấu hình hướng đến nhu cầu sử dụng phổ biến trong học tập, làm việc hoặc giải trí.\nThông tin phiên bản, màu sắc và mức giá được trình bày riêng để người mua dễ so sánh.\nSản phẩm có nhiều lựa chọn biến thể; mỗi biến thể được quản lý mã SKU và tồn kho độc lập.\nDữ liệu giá và thông tin mô tả trong bộ seed là dữ liệu giả lập phục vụ kiểm thử giao diện, không phải báo giá thương mại.",
+    "tags": [
+      "bo mạch chủ",
+      "msi"
+    ],
+    "is_new": false,
+    "is_best_seller": false,
+    "status": true,
+    "avg_rating": 0,
+    "review_count": 0,
+    "variants": [
+      {
+        "_id": {
+          "$oid": "c5b096c34053be08aa193123"
+        },
+        "sku": "00905847",
+        "variant_name": "Phiên bản tiêu chuẩn",
+        "color": "Đỏ",
+        "size": "",
+        "selling_price": 2590000,
+        "discount_price": 9999000,
+        "stock_quantity": 18,
+        "status": true
+      },
+      {
+        "_id": {
+          "$oid": "758c6921f1746e45dfe79520"
+        },
+        "sku": "00905847-B",
+        "variant_name": "Phiên bản nâng cấp",
+        "color": "Bạc",
+        "size": "",
+        "selling_price": 2790000,
+        "discount_price": null,
+        "stock_quantity": 28,
+        "status": true
+      }
+    ],
+    "images": [
+      {
+        "variant_id": {
+          "$oid": "c5b096c34053be08aa193123"
+        },
+        "image_path": "images/products/mainboard-msi-mag-z790-tomahawk-max-wifi-ddr5-phien-ban-tieu-chuan/01-2024_1_15_638409279239531186_mainboard-msi-msg-z.jpg",
+        "sort_order": 1
+      },
+      {
+        "variant_id": {
+          "$oid": "c5b096c34053be08aa193123"
+        },
+        "image_path": "images/products/mainboard-msi-mag-z790-tomahawk-max-wifi-ddr5-phien-ban-tieu-chuan/02-2023_12_26_638392061005494374_mainboard.jpg",
+        "sort_order": 2
+      }
+    ],
+    "created_at": {
+      "$date": "2026-12-03T07:52:23Z"
+    },
+    "updated_at": {
+      "$date": "2026-12-03T07:52:23Z"
+    }
+  },
+  {
+    "_id": {
+      "$oid": "1beec0640e437dad47466174"
+    },
+    "category_id": {
+      "$oid": "753c4f70b23c5951c38354c2"
+    },
+    "category_name": "Bo mạch chủ",
+    "brand_id": {
+      "$oid": "997068826abbadb2557f21c6"
+    },
+    "brand_name": "ASUS",
+    "name": "Mainboard Asus PRIME Z790-P WIFI D4-CSM",
+    "slug": "mainboard-asus-prime-z790-p-wifi-d4-csm",
+    "short_description": "Mainboard Asus PRIME Z790-P WIFI D4-CSM là sản phẩm thuộc danh mục Bo mạch chủ, mang thương hiệu ASUS.\nThiết kế và cấu hình hướng đến nhu cầu sử dụng phổ biến trong học tập, làm việc hoặc giải trí.\nThông tin phiên bản, màu sắc và mức giá được trình bày riêng để người mua dễ so sánh.\nSản phẩm có nhiều lựa chọn biến thể; mỗi biến thể được quản lý mã SKU và tồn kho độc lập.\nDữ liệu giá và thông tin mô tả trong bộ seed là dữ liệu giả lập phục vụ kiểm thử giao diện, không phải báo giá thương mại.",
+    "tags": [
+      "bo mạch chủ",
+      "asus"
+    ],
+    "is_new": false,
+    "is_best_seller": false,
+    "status": true,
+    "avg_rating": 0,
+    "review_count": 0,
+    "variants": [
+      {
+        "_id": {
+          "$oid": "505b4021311574af8f863961"
+        },
+        "sku": "00905144",
+        "variant_name": "Phiên bản tiêu chuẩn",
+        "color": "Đen",
+        "size": "",
+        "selling_price": 2590000,
+        "discount_price": 5890000,
+        "stock_quantity": 25,
+        "status": true
+      },
+      {
+        "_id": {
+          "$oid": "d4b84470799091578a43bb04"
+        },
+        "sku": "00905144-B",
+        "variant_name": "Phiên bản nâng cấp",
+        "color": "Trắng",
+        "size": "",
+        "selling_price": 2790000,
+        "discount_price": null,
+        "stock_quantity": 14,
+        "status": true
+      }
+    ],
+    "images": [
+      {
+        "variant_id": {
+          "$oid": "505b4021311574af8f863961"
+        },
+        "image_path": "images/products/mainboard-asus-prime-z790-p-wifi-d4-csm-phien-ban-tieu-chuan/01-2024_1_19_638412544415701866_mainboard-asus-prim.jpg",
+        "sort_order": 1
+      },
+      {
+        "variant_id": {
+          "$oid": "505b4021311574af8f863961"
+        },
+        "image_path": "images/products/mainboard-asus-prime-z790-p-wifi-d4-csm-phien-ban-tieu-chuan/02-2023_12_26_638392061005494374_mainboard.jpg",
+        "sort_order": 2
+      }
+    ],
+    "created_at": {
+      "$date": "2026-12-03T07:52:23Z"
+    },
+    "updated_at": {
+      "$date": "2026-12-03T07:52:23Z"
+    }
+  },
+  {
+    "_id": {
+      "$oid": "247bf04f16a6198eefa8a23e"
+    },
+    "category_id": {
+      "$oid": "35c828ad672d82b76071ad51"
+    },
+    "category_name": "Màn hình",
+    "brand_id": {
+      "$oid": "674d621b562d82b6596ec531"
+    },
+    "brand_name": "MSI",
+    "name": "Màn hình MSI Pro MP245 E14VL 23.8 inch Full HD/VA/144Hz",
+    "slug": "man-hinh-msi-pro-mp245-e14vl-23-8-inch-full-hd-va-144hz",
+    "short_description": "Màn hình MSI Pro MP245 E14VL 23.8 inch Full HD/VA/144Hz là sản phẩm thuộc danh mục Màn hình, mang thương hiệu MSI.\nThiết kế và cấu hình hướng đến nhu cầu sử dụng phổ biến trong học tập, làm việc hoặc giải trí.\nThông tin phiên bản, màu sắc và mức giá được trình bày riêng để người mua dễ so sánh.\nSản phẩm có nhiều lựa chọn biến thể; mỗi biến thể được quản lý mã SKU và tồn kho độc lập.\nDữ liệu giá và thông tin mô tả trong bộ seed là dữ liệu giả lập phục vụ kiểm thử giao diện, không phải báo giá thương mại.",
+    "tags": [
+      "màn hình",
+      "msi"
+    ],
+    "is_new": false,
+    "is_best_seller": false,
+    "status": true,
+    "avg_rating": 0,
+    "review_count": 0,
+    "variants": [
+      {
+        "_id": {
+          "$oid": "3a6b53281abc53fd88aa803a"
+        },
+        "sku": "00928909",
+        "variant_name": "Phiên bản tiêu chuẩn",
+        "color": "Bạc",
+        "size": "",
+        "selling_price": 3290000,
+        "discount_price": 3090000,
+        "stock_quantity": 32,
+        "status": true
+      },
+      {
+        "_id": {
+          "$oid": "231cc555de4dbed845082601"
+        },
+        "sku": "00928909-B",
+        "variant_name": "Phiên bản nâng cấp",
+        "color": "Xám",
+        "size": "",
+        "selling_price": 3550000,
+        "discount_price": null,
+        "stock_quantity": 27,
+        "status": true
+      }
+    ],
+    "images": [
+      {
+        "variant_id": {
+          "$oid": "3a6b53281abc53fd88aa803a"
+        },
+        "image_path": "images/products/man-hinh-msi-pro-mp245-e14vl-23-8-inch-full-hd-va-144hz-phien-ban-tieu-chuan/01-00928909_man_hinh_msi_pro_mp245_e14vl_01_f574114.png",
+        "sort_order": 1
+      },
+      {
+        "variant_id": {
+          "$oid": "3a6b53281abc53fd88aa803a"
+        },
+        "image_path": "images/products/man-hinh-msi-pro-mp245-e14vl-23-8-inch-full-hd-va-144hz-phien-ban-tieu-chuan/02-MSI_Pro_MP_245_E14_VL_1_c9c91918e3.webp",
+        "sort_order": 2
+      },
+      {
+        "variant_id": {
+          "$oid": "3a6b53281abc53fd88aa803a"
+        },
+        "image_path": "images/products/man-hinh-msi-pro-mp245-e14vl-23-8-inch-full-hd-va-144hz-phien-ban-tieu-chuan/03-MSI_Pro_MP_245_E14_VL_7_8a567f0669.png",
+        "sort_order": 3
+      }
+    ],
+    "created_at": {
+      "$date": "2026-12-03T07:52:23Z"
+    },
+    "updated_at": {
+      "$date": "2026-12-03T07:52:23Z"
+    }
+  },
+  {
+    "_id": {
+      "$oid": "29119a96710c5a75ff08dbb0"
+    },
+    "category_id": {
+      "$oid": "35c828ad672d82b76071ad51"
+    },
+    "category_name": "Màn hình",
+    "brand_id": {
+      "$oid": "8e05895fcdd30989d2235f95"
+    },
+    "brand_name": "LG",
+    "name": "Màn hình LG 24U411B-B 23.8 inch Full HD (1920x1080)/IPS 144Hz",
+    "slug": "man-hinh-lg-24u411b-b-23-8-inch-full-hd-1920x1080-ips-144hz",
+    "short_description": "Màn hình LG 24U411B-B 23.8 inch Full HD (1920x1080)/IPS 144Hz là sản phẩm thuộc danh mục Màn hình, mang thương hiệu LG.\nThiết kế và cấu hình hướng đến nhu cầu sử dụng phổ biến trong học tập, làm việc hoặc giải trí.\nThông tin phiên bản, màu sắc và mức giá được trình bày riêng để người mua dễ so sánh.\nSản phẩm có nhiều lựa chọn biến thể; mỗi biến thể được quản lý mã SKU và tồn kho độc lập.\nDữ liệu giá và thông tin mô tả trong bộ seed là dữ liệu giả lập phục vụ kiểm thử giao diện, không phải báo giá thương mại.",
+    "tags": [
+      "màn hình",
+      "lg"
+    ],
+    "is_new": false,
+    "is_best_seller": false,
+    "status": true,
+    "avg_rating": 0,
+    "review_count": 0,
+    "variants": [
+      {
+        "_id": {
+          "$oid": "2aad0236ddc73addc936cc66"
+        },
+        "sku": "00930336",
+        "variant_name": "Phiên bản tiêu chuẩn",
+        "color": "Trắng",
+        "size": "",
+        "selling_price": 3290000,
+        "discount_price": 4090000,
+        "stock_quantity": 39,
+        "status": true
+      },
+      {
+        "_id": {
+          "$oid": "59d697ae4ae876d1f38a8f9d"
+        },
+        "sku": "00930336-B",
+        "variant_name": "Phiên bản nâng cấp",
+        "color": "Xanh đậm",
+        "size": "",
+        "selling_price": 3550000,
+        "discount_price": null,
+        "stock_quantity": 13,
+        "status": true
+      }
+    ],
+    "images": [
+      {
+        "variant_id": {
+          "$oid": "2aad0236ddc73addc936cc66"
+        },
+        "image_path": "images/products/man-hinh-lg-24u411b-b-23-8-inch-full-hd-1920x1080-ips-144hz-phien-ban-tieu-chuan/01-00930336_man_hinh_lg_24u411b_b_01_95823af0e7.png",
+        "sort_order": 1
+      },
+      {
+        "variant_id": {
+          "$oid": "2aad0236ddc73addc936cc66"
+        },
+        "image_path": "images/products/man-hinh-lg-24u411b-b-23-8-inch-full-hd-1920x1080-ips-144hz-phien-ban-tieu-chuan/02-man_hinh_lg_24u411b_b_1_fa8d3e30e8.jpg",
+        "sort_order": 2
+      }
+    ],
+    "created_at": {
+      "$date": "2026-12-03T07:52:23Z"
+    },
+    "updated_at": {
+      "$date": "2026-12-03T07:52:23Z"
+    }
+  },
+  {
+    "_id": {
+      "$oid": "d9327e1f70aba9e5b408f1ed"
+    },
+    "category_id": {
+      "$oid": "35c828ad672d82b76071ad51"
+    },
+    "category_name": "Màn hình",
+    "brand_id": {
+      "$oid": "997068826abbadb2557f21c6"
+    },
+    "brand_name": "ASUS",
+    "name": "Màn hình Asus VY279HG2 27 inch Full HD (1920 x 1080)/ IPS 144Hz",
+    "slug": "man-hinh-asus-vy279hg2-27-inch-full-hd-1920-x-1080-ips-144hz",
+    "short_description": "Màn hình Asus VY279HG2 27 inch Full HD (1920 x 1080)/ IPS 144Hz là sản phẩm thuộc danh mục Màn hình, mang thương hiệu ASUS.\nThiết kế và cấu hình hướng đến nhu cầu sử dụng phổ biến trong học tập, làm việc hoặc giải trí.\nThông tin phiên bản, màu sắc và mức giá được trình bày riêng để người mua dễ so sánh.\nSản phẩm có nhiều lựa chọn biến thể; mỗi biến thể được quản lý mã SKU và tồn kho độc lập.\nDữ liệu giá và thông tin mô tả trong bộ seed là dữ liệu giả lập phục vụ kiểm thử giao diện, không phải báo giá thương mại.",
+    "tags": [
+      "màn hình",
+      "asus"
+    ],
+    "is_new": false,
+    "is_best_seller": false,
+    "status": true,
+    "avg_rating": 0,
+    "review_count": 0,
+    "variants": [
+      {
+        "_id": {
+          "$oid": "9439282577f0e3dbcecf0da9"
+        },
+        "sku": "00931558",
+        "variant_name": "Phiên bản tiêu chuẩn",
+        "color": "Xám",
+        "size": "",
+        "selling_price": 3290000,
+        "discount_price": 3990000,
+        "stock_quantity": 7,
+        "status": true
+      },
+      {
+        "_id": {
+          "$oid": "a3400c46dff6a3c83ef38bbc"
+        },
+        "sku": "00931558-B",
+        "variant_name": "Phiên bản nâng cấp",
+        "color": "Đỏ",
+        "size": "",
+        "selling_price": 3550000,
+        "discount_price": null,
+        "stock_quantity": 26,
+        "status": true
+      }
+    ],
+    "images": [
+      {
+        "variant_id": {
+          "$oid": "9439282577f0e3dbcecf0da9"
+        },
+        "image_path": "images/products/man-hinh-asus-vy279hg2-27-inch-full-hd-1920-x-1080-ips-144hz-phien-ban-tieu-chuan/01-00931558_man_hinh_asus_vy279hg2_01_ca00c8d96c.png",
+        "sort_order": 1
+      },
+      {
+        "variant_id": {
+          "$oid": "9439282577f0e3dbcecf0da9"
+        },
+        "image_path": "images/products/man-hinh-asus-vy279hg2-27-inch-full-hd-1920-x-1080-ips-144hz-phien-ban-tieu-chuan/02-asus_vy279hg2_1_fb585a6998.jpg",
+        "sort_order": 2
+      }
+    ],
+    "created_at": {
+      "$date": "2026-12-03T07:52:23Z"
+    },
+    "updated_at": {
+      "$date": "2026-12-03T07:52:23Z"
+    }
+  },
+  {
+    "_id": {
+      "$oid": "6df87122fed7ab79ba817502"
+    },
+    "category_id": {
+      "$oid": "35c828ad672d82b76071ad51"
+    },
+    "category_name": "Màn hình",
+    "brand_id": {
+      "$oid": "21d46d788400136dd502b680"
+    },
+    "brand_name": "Samsung",
+    "name": "Màn hình Samsung LS24HG320EEXXV 23.8 inch Full HD (1920 x 1080)/ IPS 144Hz",
+    "slug": "man-hinh-samsung-ls24hg320eexxv-23-8-inch-full-hd-1920-x-1080-ips-144hz",
+    "short_description": "Màn hình Samsung LS24HG320EEXXV 23.8 inch Full HD (1920 x 1080)/ IPS 144Hz là sản phẩm thuộc danh mục Màn hình, mang thương hiệu Samsung.\nThiết kế và cấu hình hướng đến nhu cầu sử dụng phổ biến trong học tập, làm việc hoặc giải trí.\nThông tin phiên bản, màu sắc và mức giá được trình bày riêng để người mua dễ so sánh.\nSản phẩm có nhiều lựa chọn biến thể; mỗi biến thể được quản lý mã SKU và tồn kho độc lập.\nDữ liệu giá và thông tin mô tả trong bộ seed là dữ liệu giả lập phục vụ kiểm thử giao diện, không phải báo giá thương mại.",
+    "tags": [
+      "màn hình",
+      "samsung"
+    ],
+    "is_new": false,
+    "is_best_seller": false,
+    "status": true,
+    "avg_rating": 0,
+    "review_count": 0,
+    "variants": [
+      {
+        "_id": {
+          "$oid": "4ea887301e46c23642cbe1a5"
+        },
+        "sku": "00932797",
+        "variant_name": "Phiên bản tiêu chuẩn",
+        "color": "Xanh đậm",
+        "size": "",
+        "selling_price": 3290000,
+        "discount_price": 4500000,
+        "stock_quantity": 14,
+        "status": true
+      },
+      {
+        "_id": {
+          "$oid": "e79f308607a2c0804c6876bb"
+        },
+        "sku": "00932797-B",
+        "variant_name": "Phiên bản nâng cấp",
+        "color": "Đen",
+        "size": "",
+        "selling_price": 3550000,
+        "discount_price": null,
+        "stock_quantity": 12,
+        "status": true
+      }
+    ],
+    "images": [
+      {
+        "variant_id": {
+          "$oid": "4ea887301e46c23642cbe1a5"
+        },
+        "image_path": "images/products/man-hinh-samsung-ls24hg320eexxv-23-8-inch-full-hd-1920-x-1080-ips-144hz-phien-ban-tieu-chuan/01-00932797_man_hinh_samsung_ls24hg320eexxv_01_6944.png",
+        "sort_order": 1
+      },
+      {
+        "variant_id": {
+          "$oid": "4ea887301e46c23642cbe1a5"
+        },
+        "image_path": "images/products/man-hinh-samsung-ls24hg320eexxv-23-8-inch-full-hd-1920-x-1080-ips-144hz-phien-ban-tieu-chuan/02-samsung_ls24hg320eexxv_1_f539f27424.jpg",
+        "sort_order": 2
+      }
+    ],
+    "created_at": {
+      "$date": "2026-12-03T07:52:23Z"
+    },
+    "updated_at": {
+      "$date": "2026-12-03T07:52:23Z"
+    }
+  },
+  {
+    "_id": {
+      "$oid": "c38ab7a468eb3db74a371333"
+    },
+    "category_id": {
+      "$oid": "35c828ad672d82b76071ad51"
+    },
+    "category_name": "Màn hình",
+    "brand_id": {
+      "$oid": "303ffe3fbee3411332edc205"
+    },
+    "brand_name": "Lenovo",
+    "name": "Màn hình Gaming Lenovo Legion R27s 68CCGAC1VN 27 inch Full HD/IPS/144Hz",
+    "slug": "man-hinh-gaming-lenovo-legion-r27s-68ccgac1vn-27-inch-full-hd-ips-144hz",
+    "short_description": "Màn hình Gaming Lenovo Legion R27s 68CCGAC1VN 27 inch Full HD/IPS/144Hz là sản phẩm thuộc danh mục Màn hình, mang thương hiệu Lenovo.\nThiết kế và cấu hình hướng đến nhu cầu sử dụng phổ biến trong học tập, làm việc hoặc giải trí.\nThông tin phiên bản, màu sắc và mức giá được trình bày riêng để người mua dễ so sánh.\nSản phẩm có nhiều lựa chọn biến thể; mỗi biến thể được quản lý mã SKU và tồn kho độc lập.\nDữ liệu giá và thông tin mô tả trong bộ seed là dữ liệu giả lập phục vụ kiểm thử giao diện, không phải báo giá thương mại.",
+    "tags": [
+      "màn hình",
+      "lenovo"
+    ],
+    "is_new": false,
+    "is_best_seller": false,
+    "status": true,
+    "avg_rating": 0,
+    "review_count": 0,
+    "variants": [
+      {
+        "_id": {
+          "$oid": "f417354852e405a2c7ac07ff"
+        },
+        "sku": "00929516",
+        "variant_name": "Phiên bản tiêu chuẩn",
+        "color": "Đỏ",
+        "size": "",
+        "selling_price": 3290000,
+        "discount_price": 3190000,
+        "stock_quantity": 21,
+        "status": true
+      },
+      {
+        "_id": {
+          "$oid": "4d9b2b4713772855899aedd0"
+        },
+        "sku": "00929516-B",
+        "variant_name": "Phiên bản nâng cấp",
+        "color": "Bạc",
+        "size": "",
+        "selling_price": 3550000,
+        "discount_price": null,
+        "stock_quantity": 25,
+        "status": true
+      }
+    ],
+    "images": [
+      {
+        "variant_id": {
+          "$oid": "f417354852e405a2c7ac07ff"
+        },
+        "image_path": "images/products/man-hinh-gaming-lenovo-legion-r27s-68ccgac1vn-27-inch-full-hd-ips-144hz-phien-ban-tieu-chuan/01-00929516_man_hinh_gaming_lenovo_legion_r27s_01_9.png",
+        "sort_order": 1
+      },
+      {
+        "variant_id": {
+          "$oid": "f417354852e405a2c7ac07ff"
+        },
+        "image_path": "images/products/man-hinh-gaming-lenovo-legion-r27s-68ccgac1vn-27-inch-full-hd-ips-144hz-phien-ban-tieu-chuan/02-Lenovo_Legion_R27s_5_fab78ce592.jpg",
+        "sort_order": 2
+      }
+    ],
+    "created_at": {
+      "$date": "2026-12-03T07:52:23Z"
+    },
+    "updated_at": {
+      "$date": "2026-12-03T07:52:23Z"
+    }
+  },
+  {
+    "_id": {
+      "$oid": "e14e6597b2c5877682119943"
+    },
+    "category_id": {
+      "$oid": "35c828ad672d82b76071ad51"
+    },
+    "category_name": "Màn hình",
+    "brand_id": {
+      "$oid": "8e05895fcdd30989d2235f95"
+    },
+    "brand_name": "LG",
+    "name": "Màn hình LG 27U411B-B 27 inch Full HD (1920 × 1080)/IPS/144Hz",
+    "slug": "man-hinh-lg-27u411b-b-27-inch-full-hd-1920-1080-ips-144hz",
+    "short_description": "Màn hình LG 27U411B-B 27 inch Full HD (1920 × 1080)/IPS/144Hz là sản phẩm thuộc danh mục Màn hình, mang thương hiệu LG.\nThiết kế và cấu hình hướng đến nhu cầu sử dụng phổ biến trong học tập, làm việc hoặc giải trí.\nThông tin phiên bản, màu sắc và mức giá được trình bày riêng để người mua dễ so sánh.\nSản phẩm có nhiều lựa chọn biến thể; mỗi biến thể được quản lý mã SKU và tồn kho độc lập.\nDữ liệu giá và thông tin mô tả trong bộ seed là dữ liệu giả lập phục vụ kiểm thử giao diện, không phải báo giá thương mại.",
+    "tags": [
+      "màn hình",
+      "lg"
+    ],
+    "is_new": false,
+    "is_best_seller": false,
+    "status": true,
+    "avg_rating": 0,
+    "review_count": 0,
+    "variants": [
+      {
+        "_id": {
+          "$oid": "32417c4cde00bb6f56ae6d52"
+        },
+        "sku": "00930335",
+        "variant_name": "Phiên bản tiêu chuẩn",
+        "color": "Đen",
+        "size": "",
+        "selling_price": 3290000,
+        "discount_price": 4599000,
+        "stock_quantity": 28,
+        "status": true
+      },
+      {
+        "_id": {
+          "$oid": "6c827f7a7ec727ff361440e6"
+        },
+        "sku": "00930335-B",
+        "variant_name": "Phiên bản nâng cấp",
+        "color": "Trắng",
+        "size": "",
+        "selling_price": 3550000,
+        "discount_price": null,
+        "stock_quantity": 11,
+        "status": true
+      }
+    ],
+    "images": [
+      {
+        "variant_id": {
+          "$oid": "32417c4cde00bb6f56ae6d52"
+        },
+        "image_path": "images/products/man-hinh-lg-27u411b-b-27-inch-full-hd-1920-1080-ips-144hz-phien-ban-tieu-chuan/01-00930335_man_hinh_lg_27u411b_b_01_5bed4842c7.png",
+        "sort_order": 1
+      },
+      {
+        "variant_id": {
+          "$oid": "32417c4cde00bb6f56ae6d52"
+        },
+        "image_path": "images/products/man-hinh-lg-27u411b-b-27-inch-full-hd-1920-1080-ips-144hz-phien-ban-tieu-chuan/02-man_hinh_lg_27u411b_b_1_697d0c87e3.jpg",
+        "sort_order": 2
+      }
+    ],
+    "created_at": {
+      "$date": "2026-12-03T07:52:23Z"
+    },
+    "updated_at": {
+      "$date": "2026-12-03T07:52:23Z"
+    }
+  },
+  {
+    "_id": {
+      "$oid": "3c289d1b5c33cd1dc77f6576"
+    },
+    "category_id": {
+      "$oid": "35c828ad672d82b76071ad51"
+    },
+    "category_name": "Màn hình",
+    "brand_id": {
+      "$oid": "674d621b562d82b6596ec531"
+    },
+    "brand_name": "MSI",
+    "name": "Màn hình MSI Pro MP225 E12VL 21.45 inch Full HD/VA/120Hz",
+    "slug": "man-hinh-msi-pro-mp225-e12vl-21-45-inch-full-hd-va-120hz",
+    "short_description": "Màn hình MSI Pro MP225 E12VL 21.45 inch Full HD/VA/120Hz là sản phẩm thuộc danh mục Màn hình, mang thương hiệu MSI.\nThiết kế và cấu hình hướng đến nhu cầu sử dụng phổ biến trong học tập, làm việc hoặc giải trí.\nThông tin phiên bản, màu sắc và mức giá được trình bày riêng để người mua dễ so sánh.\nSản phẩm có nhiều lựa chọn biến thể; mỗi biến thể được quản lý mã SKU và tồn kho độc lập.\nDữ liệu giá và thông tin mô tả trong bộ seed là dữ liệu giả lập phục vụ kiểm thử giao diện, không phải báo giá thương mại.",
+    "tags": [
+      "màn hình",
+      "msi"
+    ],
+    "is_new": false,
+    "is_best_seller": false,
+    "status": true,
+    "avg_rating": 0,
+    "review_count": 0,
+    "variants": [
+      {
+        "_id": {
+          "$oid": "cb2d46b894efea7c58e0e6c0"
+        },
+        "sku": "00925608",
+        "variant_name": "Phiên bản tiêu chuẩn",
+        "color": "Bạc",
+        "size": "",
+        "selling_price": 3290000,
+        "discount_price": null,
+        "stock_quantity": 35,
+        "status": true
+      },
+      {
+        "_id": {
+          "$oid": "55dbaacf741fc7a8619255f9"
+        },
+        "sku": "00925608-B",
+        "variant_name": "Phiên bản nâng cấp",
+        "color": "Xám",
+        "size": "",
+        "selling_price": 3550000,
+        "discount_price": null,
+        "stock_quantity": 24,
+        "status": true
+      }
+    ],
+    "images": [
+      {
+        "variant_id": {
+          "$oid": "cb2d46b894efea7c58e0e6c0"
+        },
+        "image_path": "images/products/man-hinh-msi-pro-mp225-e12vl-21-45-inch-full-hd-va-120hz-phien-ban-tieu-chuan/01-msi_pro_mp225_e12vl_den_01_a1020e80e9.png",
+        "sort_order": 1
+      },
+      {
+        "variant_id": {
+          "$oid": "cb2d46b894efea7c58e0e6c0"
+        },
+        "image_path": "images/products/man-hinh-msi-pro-mp225-e12vl-21-45-inch-full-hd-va-120hz-phien-ban-tieu-chuan/02-msi_pro_mp225_e12vl_1_45dc19e640.jpg",
+        "sort_order": 2
+      }
+    ],
+    "created_at": {
+      "$date": "2026-12-03T07:52:23Z"
+    },
+    "updated_at": {
+      "$date": "2026-12-03T07:52:23Z"
+    }
+  },
+  {
+    "_id": {
+      "$oid": "f825fabab9deff699c47fa8e"
+    },
+    "category_id": {
+      "$oid": "28634665d7de09604aa81c00"
+    },
+    "category_name": "Laptop",
+    "brand_id": {
+      "$oid": "84c5b4106ec8086550e2c4e1"
+    },
+    "brand_name": "Apple",
+    "name": "Laptop Apple MacBook Neo 13 inch A18 Pro",
+    "slug": "laptop-apple-macbook-neo-13-inch-a18-pro",
+    "short_description": "Laptop Apple MacBook Neo 13 inch A18 Pro là sản phẩm thuộc danh mục Laptop, mang thương hiệu Apple.\nThiết kế và cấu hình hướng đến nhu cầu sử dụng phổ biến trong học tập, làm việc hoặc giải trí.\nThông tin phiên bản, màu sắc và mức giá được trình bày riêng để người mua dễ so sánh.\nSản phẩm có nhiều lựa chọn biến thể; mỗi biến thể được quản lý mã SKU và tồn kho độc lập.\nDữ liệu giá và thông tin mô tả trong bộ seed là dữ liệu giả lập phục vụ kiểm thử giao diện, không phải báo giá thương mại.",
+    "tags": [
+      "laptop",
+      "apple",
+      "macbook"
+    ],
+    "is_new": true,
+    "is_best_seller": false,
+    "status": true,
+    "avg_rating": 0,
+    "review_count": 0,
+    "variants": [
+      {
+        "_id": {
+          "$oid": "04915b2cdd4601b37941de67"
+        },
+        "sku": "MBNEO13-8-256",
+        "variant_name": "8GB/256GB",
+        "color": "Trắng",
+        "size": "",
+        "selling_price": 19190000,
+        "discount_price": null,
+        "stock_quantity": 42,
+        "status": true
+      },
+      {
+        "_id": {
+          "$oid": "68f38cd8636627a39f754b5c"
+        },
+        "sku": "MBNEO13-8-512",
+        "variant_name": "8GB/512GB",
+        "color": "Xám",
+        "size": "",
+        "selling_price": 21290000,
+        "discount_price": null,
+        "stock_quantity": 14,
+        "status": true
+      }
+    ],
+    "images": [
+      {
+        "variant_id": {
+          "$oid": "04915b2cdd4601b37941de67"
+        },
+        "image_path": "images/products/laptop-apple-macbook-neo-13-inch-a18-pro-8gb-256gb/01.jpg",
+        "sort_order": 1
+      },
+      {
+        "variant_id": {
+          "$oid": "04915b2cdd4601b37941de67"
+        },
+        "image_path": "images/products/laptop-apple-macbook-neo-13-inch-a18-pro-8gb-256gb/02.jpg",
+        "sort_order": 2
+      },
+      {
+        "variant_id": {
+          "$oid": "04915b2cdd4601b37941de67"
+        },
+        "image_path": "images/products/laptop-apple-macbook-neo-13-inch-a18-pro-8gb-256gb/03.jpg",
+        "sort_order": 3
+      },
+      {
+        "variant_id": {
+          "$oid": "04915b2cdd4601b37941de67"
+        },
+        "image_path": "images/products/laptop-apple-macbook-neo-13-inch-a18-pro-8gb-256gb/04.jpg",
+        "sort_order": 4
+      },
+      {
+        "variant_id": {
+          "$oid": "04915b2cdd4601b37941de67"
+        },
+        "image_path": "images/products/laptop-apple-macbook-neo-13-inch-a18-pro-8gb-256gb/05.jpg",
+        "sort_order": 5
+      },
+      {
+        "variant_id": {
+          "$oid": "04915b2cdd4601b37941de67"
+        },
+        "image_path": "images/products/laptop-apple-macbook-neo-13-inch-a18-pro-8gb-256gb/06.jpg",
+        "sort_order": 6
+      },
+      {
+        "variant_id": {
+          "$oid": "04915b2cdd4601b37941de67"
+        },
+        "image_path": "images/products/laptop-apple-macbook-neo-13-inch-a18-pro-8gb-256gb/07.jpg",
+        "sort_order": 7
+      },
+      {
+        "variant_id": {
+          "$oid": "04915b2cdd4601b37941de67"
+        },
+        "image_path": "images/products/laptop-apple-macbook-neo-13-inch-a18-pro-8gb-256gb/08.jpg",
+        "sort_order": 8
+      },
+      {
+        "variant_id": {
+          "$oid": "04915b2cdd4601b37941de67"
+        },
+        "image_path": "images/products/laptop-apple-macbook-neo-13-inch-a18-pro-8gb-256gb/09.jpg",
+        "sort_order": 9
+      },
+      {
+        "variant_id": {
+          "$oid": "04915b2cdd4601b37941de67"
+        },
+        "image_path": "images/products/laptop-apple-macbook-neo-13-inch-a18-pro-8gb-256gb/10.jpg",
+        "sort_order": 10
+      },
+      {
+        "variant_id": {
+          "$oid": "04915b2cdd4601b37941de67"
+        },
+        "image_path": "images/products/laptop-apple-macbook-neo-13-inch-a18-pro-8gb-256gb/11.jpg",
+        "sort_order": 11
+      },
+      {
+        "variant_id": {
+          "$oid": "04915b2cdd4601b37941de67"
+        },
+        "image_path": "images/products/laptop-apple-macbook-neo-13-inch-a18-pro-8gb-256gb/12.jpg",
+        "sort_order": 12
+      },
+      {
+        "variant_id": {
+          "$oid": "68f38cd8636627a39f754b5c"
+        },
+        "image_path": "images/products/laptop-apple-macbook-neo-13-inch-a18-pro-8gb-512gb/01.jpg",
+        "sort_order": 1
+      },
+      {
+        "variant_id": {
+          "$oid": "68f38cd8636627a39f754b5c"
+        },
+        "image_path": "images/products/laptop-apple-macbook-neo-13-inch-a18-pro-8gb-512gb/02.jpg",
+        "sort_order": 2
+      },
+      {
+        "variant_id": {
+          "$oid": "68f38cd8636627a39f754b5c"
+        },
+        "image_path": "images/products/laptop-apple-macbook-neo-13-inch-a18-pro-8gb-512gb/03.jpg",
+        "sort_order": 3
+      },
+      {
+        "variant_id": {
+          "$oid": "68f38cd8636627a39f754b5c"
+        },
+        "image_path": "images/products/laptop-apple-macbook-neo-13-inch-a18-pro-8gb-512gb/04.jpg",
+        "sort_order": 4
+      },
+      {
+        "variant_id": {
+          "$oid": "68f38cd8636627a39f754b5c"
+        },
+        "image_path": "images/products/laptop-apple-macbook-neo-13-inch-a18-pro-8gb-512gb/05.jpg",
+        "sort_order": 5
+      },
+      {
+        "variant_id": {
+          "$oid": "68f38cd8636627a39f754b5c"
+        },
+        "image_path": "images/products/laptop-apple-macbook-neo-13-inch-a18-pro-8gb-512gb/06.jpg",
+        "sort_order": 6
+      },
+      {
+        "variant_id": {
+          "$oid": "68f38cd8636627a39f754b5c"
+        },
+        "image_path": "images/products/laptop-apple-macbook-neo-13-inch-a18-pro-8gb-512gb/07.jpg",
+        "sort_order": 7
+      },
+      {
+        "variant_id": {
+          "$oid": "68f38cd8636627a39f754b5c"
+        },
+        "image_path": "images/products/laptop-apple-macbook-neo-13-inch-a18-pro-8gb-512gb/08.jpg",
+        "sort_order": 8
+      },
+      {
+        "variant_id": {
+          "$oid": "68f38cd8636627a39f754b5c"
+        },
+        "image_path": "images/products/laptop-apple-macbook-neo-13-inch-a18-pro-8gb-512gb/09.jpg",
+        "sort_order": 9
+      },
+      {
+        "variant_id": {
+          "$oid": "68f38cd8636627a39f754b5c"
+        },
+        "image_path": "images/products/laptop-apple-macbook-neo-13-inch-a18-pro-8gb-512gb/10.jpg",
+        "sort_order": 10
+      },
+      {
+        "variant_id": {
+          "$oid": "68f38cd8636627a39f754b5c"
+        },
+        "image_path": "images/products/laptop-apple-macbook-neo-13-inch-a18-pro-8gb-512gb/11.jpg",
+        "sort_order": 11
+      },
+      {
+        "variant_id": {
+          "$oid": "68f38cd8636627a39f754b5c"
+        },
+        "image_path": "images/products/laptop-apple-macbook-neo-13-inch-a18-pro-8gb-512gb/12.jpg",
+        "sort_order": 12
+      }
+    ],
+    "created_at": {
+      "$date": "2026-12-03T09:17:03Z"
+    },
+    "updated_at": {
+      "$date": "2026-12-03T09:17:03Z"
+    }
+  },
+  {
+    "_id": {
+      "$oid": "033f4fdf4372f0658aa23354"
+    },
+    "category_id": {
+      "$oid": "28634665d7de09604aa81c00"
+    },
+    "category_name": "Laptop",
+    "brand_id": {
+      "$oid": "84c5b4106ec8086550e2c4e1"
+    },
+    "brand_name": "Apple",
+    "name": "Laptop Apple MacBook Air 13 inch M5",
+    "slug": "laptop-apple-macbook-air-13-inch-m5",
+    "short_description": "Laptop Apple MacBook Air 13 inch M5 là sản phẩm thuộc danh mục Laptop, mang thương hiệu Apple.\nThiết kế và cấu hình hướng đến nhu cầu sử dụng phổ biến trong học tập, làm việc hoặc giải trí.\nThông tin phiên bản, màu sắc và mức giá được trình bày riêng để người mua dễ so sánh.\nSản phẩm có nhiều lựa chọn biến thể; mỗi biến thể được quản lý mã SKU và tồn kho độc lập.\nDữ liệu giá và thông tin mô tả trong bộ seed là dữ liệu giả lập phục vụ kiểm thử giao diện, không phải báo giá thương mại.",
+    "tags": [
+      "laptop",
+      "apple",
+      "macbook"
+    ],
+    "is_new": true,
+    "is_best_seller": false,
+    "status": true,
+    "avg_rating": 0,
+    "review_count": 0,
+    "variants": [
+      {
+        "_id": {
+          "$oid": "ddf708e22f9f83716301ff42"
+        },
+        "sku": "MBA13M5-16-512-30W",
+        "variant_name": "16GB/512GB - sạc 30W",
+        "color": "Xám",
+        "size": "",
+        "selling_price": 29990000,
+        "discount_price": null,
+        "stock_quantity": 10,
+        "status": true
+      },
+      {
+        "_id": {
+          "$oid": "aff5cef341bba48e40f3ff12"
+        },
+        "sku": "MBA13M5-16-512-70W",
+        "variant_name": "16GB/512GB - sạc 70W",
+        "color": "Xanh đậm",
+        "size": "",
+        "selling_price": 30590000,
+        "discount_price": null,
+        "stock_quantity": 21,
+        "status": true
+      },
+      {
+        "_id": {
+          "$oid": "f51754832285c7cde1ecefe2"
+        },
+        "sku": "MBA13M5-16-1TB",
+        "variant_name": "16GB/1TB",
+        "color": "Đỏ",
+        "size": "",
+        "selling_price": 35490000,
+        "discount_price": null,
+        "stock_quantity": 32,
+        "status": true
+      }
+    ],
+    "images": [
+      {
+        "variant_id": {
+          "$oid": "ddf708e22f9f83716301ff42"
+        },
+        "image_path": "images/products/laptop-apple-macbook-air-13-inch-m5-16gb-512gb-sac-30w/01.jpg",
+        "sort_order": 1
+      },
+      {
+        "variant_id": {
+          "$oid": "ddf708e22f9f83716301ff42"
+        },
+        "image_path": "images/products/laptop-apple-macbook-air-13-inch-m5-16gb-512gb-sac-30w/02.jpg",
+        "sort_order": 2
+      },
+      {
+        "variant_id": {
+          "$oid": "ddf708e22f9f83716301ff42"
+        },
+        "image_path": "images/products/laptop-apple-macbook-air-13-inch-m5-16gb-512gb-sac-30w/03.jpg",
+        "sort_order": 3
+      },
+      {
+        "variant_id": {
+          "$oid": "ddf708e22f9f83716301ff42"
+        },
+        "image_path": "images/products/laptop-apple-macbook-air-13-inch-m5-16gb-512gb-sac-30w/04.jpg",
+        "sort_order": 4
+      },
+      {
+        "variant_id": {
+          "$oid": "ddf708e22f9f83716301ff42"
+        },
+        "image_path": "images/products/laptop-apple-macbook-air-13-inch-m5-16gb-512gb-sac-30w/05.jpg",
+        "sort_order": 5
+      },
+      {
+        "variant_id": {
+          "$oid": "ddf708e22f9f83716301ff42"
+        },
+        "image_path": "images/products/laptop-apple-macbook-air-13-inch-m5-16gb-512gb-sac-30w/06.jpg",
+        "sort_order": 6
+      },
+      {
+        "variant_id": {
+          "$oid": "ddf708e22f9f83716301ff42"
+        },
+        "image_path": "images/products/laptop-apple-macbook-air-13-inch-m5-16gb-512gb-sac-30w/07.jpg",
+        "sort_order": 7
+      },
+      {
+        "variant_id": {
+          "$oid": "ddf708e22f9f83716301ff42"
+        },
+        "image_path": "images/products/laptop-apple-macbook-air-13-inch-m5-16gb-512gb-sac-30w/08.jpg",
+        "sort_order": 8
+      },
+      {
+        "variant_id": {
+          "$oid": "aff5cef341bba48e40f3ff12"
+        },
+        "image_path": "images/products/laptop-apple-macbook-air-13-inch-m5-16gb-512gb-sac-70w/01.jpg",
+        "sort_order": 1
+      },
+      {
+        "variant_id": {
+          "$oid": "aff5cef341bba48e40f3ff12"
+        },
+        "image_path": "images/products/laptop-apple-macbook-air-13-inch-m5-16gb-512gb-sac-70w/02.jpg",
+        "sort_order": 2
+      },
+      {
+        "variant_id": {
+          "$oid": "aff5cef341bba48e40f3ff12"
+        },
+        "image_path": "images/products/laptop-apple-macbook-air-13-inch-m5-16gb-512gb-sac-70w/03.jpg",
+        "sort_order": 3
+      },
+      {
+        "variant_id": {
+          "$oid": "aff5cef341bba48e40f3ff12"
+        },
+        "image_path": "images/products/laptop-apple-macbook-air-13-inch-m5-16gb-512gb-sac-70w/04.jpg",
+        "sort_order": 4
+      },
+      {
+        "variant_id": {
+          "$oid": "aff5cef341bba48e40f3ff12"
+        },
+        "image_path": "images/products/laptop-apple-macbook-air-13-inch-m5-16gb-512gb-sac-70w/05.jpg",
+        "sort_order": 5
+      },
+      {
+        "variant_id": {
+          "$oid": "aff5cef341bba48e40f3ff12"
+        },
+        "image_path": "images/products/laptop-apple-macbook-air-13-inch-m5-16gb-512gb-sac-70w/06.jpg",
+        "sort_order": 6
+      },
+      {
+        "variant_id": {
+          "$oid": "aff5cef341bba48e40f3ff12"
+        },
+        "image_path": "images/products/laptop-apple-macbook-air-13-inch-m5-16gb-512gb-sac-70w/07.jpg",
+        "sort_order": 7
+      },
+      {
+        "variant_id": {
+          "$oid": "f51754832285c7cde1ecefe2"
+        },
+        "image_path": "images/products/laptop-apple-macbook-air-13-inch-m5-16gb-1tb/01.jpg",
+        "sort_order": 1
+      },
+      {
+        "variant_id": {
+          "$oid": "f51754832285c7cde1ecefe2"
+        },
+        "image_path": "images/products/laptop-apple-macbook-air-13-inch-m5-16gb-1tb/02.jpg",
+        "sort_order": 2
+      },
+      {
+        "variant_id": {
+          "$oid": "f51754832285c7cde1ecefe2"
+        },
+        "image_path": "images/products/laptop-apple-macbook-air-13-inch-m5-16gb-1tb/03.jpg",
+        "sort_order": 3
+      },
+      {
+        "variant_id": {
+          "$oid": "f51754832285c7cde1ecefe2"
+        },
+        "image_path": "images/products/laptop-apple-macbook-air-13-inch-m5-16gb-1tb/04.jpg",
+        "sort_order": 4
+      },
+      {
+        "variant_id": {
+          "$oid": "f51754832285c7cde1ecefe2"
+        },
+        "image_path": "images/products/laptop-apple-macbook-air-13-inch-m5-16gb-1tb/05.jpg",
+        "sort_order": 5
+      },
+      {
+        "variant_id": {
+          "$oid": "f51754832285c7cde1ecefe2"
+        },
+        "image_path": "images/products/laptop-apple-macbook-air-13-inch-m5-16gb-1tb/06.jpg",
+        "sort_order": 6
+      },
+      {
+        "variant_id": {
+          "$oid": "f51754832285c7cde1ecefe2"
+        },
+        "image_path": "images/products/laptop-apple-macbook-air-13-inch-m5-16gb-1tb/07.jpg",
+        "sort_order": 7
+      },
+      {
+        "variant_id": {
+          "$oid": "f51754832285c7cde1ecefe2"
+        },
+        "image_path": "images/products/laptop-apple-macbook-air-13-inch-m5-16gb-1tb/08.jpg",
+        "sort_order": 8
+      },
+      {
+        "variant_id": {
+          "$oid": "f51754832285c7cde1ecefe2"
+        },
+        "image_path": "images/products/laptop-apple-macbook-air-13-inch-m5-16gb-1tb/09.jpg",
+        "sort_order": 9
+      },
+      {
+        "variant_id": {
+          "$oid": "f51754832285c7cde1ecefe2"
+        },
+        "image_path": "images/products/laptop-apple-macbook-air-13-inch-m5-16gb-1tb/10.jpg",
+        "sort_order": 10
+      }
+    ],
+    "created_at": {
+      "$date": "2026-12-03T09:17:03Z"
+    },
+    "updated_at": {
+      "$date": "2026-12-03T09:17:03Z"
+    }
+  },
+  {
+    "_id": {
+      "$oid": "f9aa585e971e2a3cc2860d97"
+    },
+    "category_id": {
+      "$oid": "28634665d7de09604aa81c00"
+    },
+    "category_name": "Laptop",
+    "brand_id": {
+      "$oid": "737b5f707f6be6adcb03213f"
+    },
+    "brand_name": "Acer",
+    "name": "Acer Laptop Aspire Mock Edition",
+    "slug": "acer-laptop-aspire-mock-edition",
+    "short_description": "Acer Laptop Aspire Mock Edition là sản phẩm giả lập thuộc danh mục Laptop, mang thương hiệu Acer.\nThiết kế hướng đến nhu cầu sử dụng phổ biến và dễ dàng lựa chọn theo cấu hình.\nThông tin phiên bản, màu sắc và mức giá được phân tách rõ ràng để tiện so sánh.\nMỗi biến thể có SKU, giá bán và số lượng tồn kho riêng biệt.\nDữ liệu giá và mô tả chỉ phục vụ kiểm thử chức năng, không phải báo giá thương mại.",
+    "tags": [
+      "laptop",
+      "acer",
+      "mock-data"
+    ],
+    "is_new": true,
+    "is_best_seller": false,
+    "status": true,
+    "avg_rating": 0,
+    "review_count": 0,
+    "variants": [
+      {
+        "_id": {
+          "$oid": "0996a7c79236da25212d1675"
+        },
+        "sku": "MOCK-F9AA585E-1",
+        "variant_name": "Phiên bản tiêu chuẩn",
+        "color": "Đen",
+        "size": "",
+        "selling_price": 15990000,
+        "discount_price": null,
+        "stock_quantity": 18,
+        "status": true
+      },
+      {
+        "_id": {
+          "$oid": "38e3f4a02dd1ca1e9885c450"
+        },
+        "sku": "MOCK-F9AA585E-2",
+        "variant_name": "Phiên bản nâng cấp",
+        "color": "Bạc",
+        "size": "",
+        "selling_price": 16640000,
+        "discount_price": null,
+        "stock_quantity": 9,
+        "status": true
+      }
+    ],
+    "images": [],
+    "created_at": {
+      "$date": "2026-12-04T00:00:00Z"
+    },
+    "updated_at": {
+      "$date": "2026-12-04T00:00:00Z"
+    }
+  },
+  {
+    "_id": {
+      "$oid": "0acb0dfd1c04abfb4741dfdb"
+    },
+    "category_id": {
+      "$oid": "4f840ea29e92d25f4947524c"
+    },
+    "category_name": "RAM",
+    "brand_id": {
+      "$oid": "34d69624db77b46eb88fefb5"
+    },
+    "brand_name": "Kingsman",
+    "name": "Kingsman RAM Fury Beast Mock 16GB",
+    "slug": "kingsman-ram-fury-beast-mock-16gb",
+    "short_description": "Kingsman RAM Fury Beast Mock 16GB là sản phẩm giả lập thuộc danh mục RAM, mang thương hiệu Kingsman.\nThiết kế hướng đến nhu cầu sử dụng phổ biến và dễ dàng lựa chọn theo cấu hình.\nThông tin phiên bản, màu sắc và mức giá được phân tách rõ ràng để tiện so sánh.\nMỗi biến thể có SKU, giá bán và số lượng tồn kho riêng biệt.\nDữ liệu giá và mô tả chỉ phục vụ kiểm thử chức năng, không phải báo giá thương mại.",
+    "tags": [
+      "ram",
+      "kingsman",
+      "mock-data"
+    ],
+    "is_new": false,
+    "is_best_seller": true,
+    "status": true,
+    "avg_rating": 0,
+    "review_count": 0,
+    "variants": [
+      {
+        "_id": {
+          "$oid": "5f79902a64856bacb2271f1e"
+        },
+        "sku": "MOCK-0ACB0DFD-1",
+        "variant_name": "Phiên bản tiêu chuẩn",
+        "color": "Đen",
+        "size": "",
+        "selling_price": 1090000,
+        "discount_price": null,
+        "stock_quantity": 18,
+        "status": true
+      },
+      {
+        "_id": {
+          "$oid": "bc74dbf796a3b9b32422f700"
+        },
+        "sku": "MOCK-0ACB0DFD-2",
+        "variant_name": "Phiên bản nâng cấp",
+        "color": "Bạc",
+        "size": "",
+        "selling_price": 1740000,
+        "discount_price": null,
+        "stock_quantity": 9,
+        "status": true
+      }
+    ],
+    "images": [],
+    "created_at": {
+      "$date": "2026-12-04T00:00:00Z"
+    },
+    "updated_at": {
+      "$date": "2026-12-04T00:00:00Z"
+    }
+  },
+  {
+    "_id": {
+      "$oid": "4fb2cb27d3a69923a3941621"
+    },
+    "category_id": {
+      "$oid": "0718a9ccf36701783965543f"
+    },
+    "category_name": "Ổ cứng SSD",
+    "brand_id": {
+      "$oid": "0fb6dd08799dcb75d5faa22f"
+    },
+    "brand_name": "Kingston",
+    "name": "Kingston SSD NV2 Mock 1TB",
+    "slug": "kingston-ssd-nv2-mock-1tb",
+    "short_description": "Kingston SSD NV2 Mock 1TB là sản phẩm giả lập thuộc danh mục Ổ cứng SSD, mang thương hiệu Kingston.\nThiết kế hướng đến nhu cầu sử dụng phổ biến và dễ dàng lựa chọn theo cấu hình.\nThông tin phiên bản, màu sắc và mức giá được phân tách rõ ràng để tiện so sánh.\nMỗi biến thể có SKU, giá bán và số lượng tồn kho riêng biệt.\nDữ liệu giá và mô tả chỉ phục vụ kiểm thử chức năng, không phải báo giá thương mại.",
+    "tags": [
+      "ổ cứng ssd",
+      "kingston",
+      "mock-data"
+    ],
+    "is_new": false,
+    "is_best_seller": false,
+    "status": true,
+    "avg_rating": 0,
+    "review_count": 0,
+    "variants": [
+      {
+        "_id": {
+          "$oid": "dde32a96bbf081837fcc551e"
+        },
+        "sku": "MOCK-4FB2CB27-1",
+        "variant_name": "Phiên bản tiêu chuẩn",
+        "color": "Đen",
+        "size": "",
+        "selling_price": 1690000,
+        "discount_price": null,
+        "stock_quantity": 18,
+        "status": true
+      },
+      {
+        "_id": {
+          "$oid": "4fba2aa6e077b48e216d35cf"
+        },
+        "sku": "MOCK-4FB2CB27-2",
+        "variant_name": "Phiên bản nâng cấp",
+        "color": "Bạc",
+        "size": "",
+        "selling_price": 2340000,
+        "discount_price": null,
+        "stock_quantity": 9,
+        "status": true
+      }
+    ],
+    "images": [],
+    "created_at": {
+      "$date": "2026-12-04T00:00:00Z"
+    },
+    "updated_at": {
+      "$date": "2026-12-04T00:00:00Z"
+    }
+  },
+  {
+    "_id": {
+      "$oid": "a18b059bec23057ff6aab408"
+    },
+    "category_id": {
+      "$oid": "35c828ad672d82b76071ad51"
+    },
+    "category_name": "Màn hình",
+    "brand_id": {
+      "$oid": "674d621b562d82b6596ec531"
+    },
+    "brand_name": "MSI",
+    "name": "MSI Màn hình UltraGear Mock 24 inch",
+    "slug": "msi-man-hinh-ultragear-mock-24-inch",
+    "short_description": "MSI Màn hình UltraGear Mock 24 inch là sản phẩm giả lập thuộc danh mục Màn hình, mang thương hiệu MSI.\nThiết kế hướng đến nhu cầu sử dụng phổ biến và dễ dàng lựa chọn theo cấu hình.\nThông tin phiên bản, màu sắc và mức giá được phân tách rõ ràng để tiện so sánh.\nMỗi biến thể có SKU, giá bán và số lượng tồn kho riêng biệt.\nDữ liệu giá và mô tả chỉ phục vụ kiểm thử chức năng, không phải báo giá thương mại.",
+    "tags": [
+      "màn hình",
+      "msi",
+      "mock-data"
+    ],
+    "is_new": false,
+    "is_best_seller": false,
+    "status": true,
+    "avg_rating": 0,
+    "review_count": 0,
+    "variants": [
+      {
+        "_id": {
+          "$oid": "f477dbbbea430d54cdaec9f1"
+        },
+        "sku": "MOCK-A18B059B-1",
+        "variant_name": "Phiên bản tiêu chuẩn",
+        "color": "Đen",
+        "size": "",
+        "selling_price": 3490000,
+        "discount_price": null,
+        "stock_quantity": 18,
+        "status": true
+      },
+      {
+        "_id": {
+          "$oid": "3483b58f4862cbbc5769c850"
+        },
+        "sku": "MOCK-A18B059B-2",
+        "variant_name": "Phiên bản nâng cấp",
+        "color": "Bạc",
+        "size": "",
+        "selling_price": 4140000,
+        "discount_price": null,
+        "stock_quantity": 9,
+        "status": true
+      }
+    ],
+    "images": [],
+    "created_at": {
+      "$date": "2026-12-04T00:00:00Z"
+    },
+    "updated_at": {
+      "$date": "2026-12-04T00:00:00Z"
+    }
+  }
+]

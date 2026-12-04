@@ -2,8 +2,13 @@ export type ProductVariant = {
   id: string;
   label: string;
   price: number;
+  originalPrice?: number;
   stock: number;
+  color?: string;
+  size?: string;
+  sku?: string;
 };
+
 
 export type Product = {
   id: string;
@@ -26,6 +31,8 @@ export type Product = {
   variants: ProductVariant[];
   isNew?: boolean;
   isBestSeller?: boolean;
+  /** variantId → danh sách ảnh riêng của variant đó (nếu backend có gắn ảnh theo variant) */
+  variantImages?: Record<string, string[]>;
 };
 
 export type CartItem = {

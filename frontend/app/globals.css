@@ -42,7 +42,7 @@ button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible
 ::selection { background: #DBEAFE; color: #1E3A8A; }
 
 @layer components {
-  .page-shell { @apply container mx-auto w-full; }
+  .page-shell { @apply container mx-auto w-full px-4 sm:px-6 lg:px-8; }
   .section-space { @apply py-12 md:py-16; }
   .surface-card { @apply rounded-card border border-border bg-white shadow-card; }
   .muted-text { color: var(--color-text-secondary); }

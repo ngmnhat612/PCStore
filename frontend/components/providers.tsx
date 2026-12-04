@@ -40,7 +40,8 @@ const AppContext = createContext<AppContextValue | null>(null);
 async function fetchMe(): Promise<Customer | null> {
   try {
     const res = await apiClient.get<{
-      name: string;
+      full_name?: string;
+      name?: string;
       email: string;
       loyalty_points?: number;
       address?: string;
@@ -48,7 +49,7 @@ async function fetchMe(): Promise<Customer | null> {
     }>("/users/me");
     const d = res.data;
     return {
-      name: d.name,
+      name: d.full_name ?? d.name,
       email: d.email,
       points: d.loyalty_points ?? 0,
       address: d.address,

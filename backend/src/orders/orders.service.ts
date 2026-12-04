@@ -182,6 +182,20 @@ export class OrdersService {
         return order;
     }
 
+    // POST /orders/guest/lookup: tra cứu đơn không cần JWT
+    // Điều kiện: _id khớp VÀ guest_email khớp (lowercase)
+    async findByGuest(orderId: string, email: string) {
+        if (!Types.ObjectId.isValid(orderId)) throw new NotFoundException('Không tìm thấy đơn hàng');
+        const order = await this.orderModel
+            .findOne({
+                _id: new Types.ObjectId(orderId),
+                guest_email: email.trim().toLowerCase(),
+            } as any)
+            .lean();
+        if (!order) throw new NotFoundException('Không tìm thấy đơn hàng');
+        return order;
+    }
+
     // Bỏ các variant vừa mua khỏi giỏ phía server (nếu có)
     private async removePurchasedFromCart(owner: CartOwnerInfo, variantIds: Types.ObjectId[]) {
         const filter = owner.userId

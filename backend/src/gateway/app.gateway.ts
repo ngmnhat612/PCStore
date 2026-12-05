@@ -34,7 +34,7 @@ export class AppGateway implements OnGatewayConnection, OnGatewayDisconnect {
     @MessageBody() data: { productId: string },
     @ConnectedSocket() client: Socket,
   ) {
-    client.join(`product:${data.productId}`);
+    void client.join(`product:${data.productId}`);
   }
 
   @SubscribeMessage('leave:product')
@@ -42,7 +42,7 @@ export class AppGateway implements OnGatewayConnection, OnGatewayDisconnect {
     @MessageBody() data: { productId: string },
     @ConnectedSocket() client: Socket,
   ) {
-    client.leave(`product:${data.productId}`);
+    void client.leave(`product:${data.productId}`);
   }
 
   // Có token hợp lệ: room của user. Không có token: room của session (khách)
@@ -60,14 +60,14 @@ export class AppGateway implements OnGatewayConnection, OnGatewayDisconnect {
         throw new WsException('Unauthorized: invalid or expired token');
       }
       if (user.role !== 'CUSTOMER') throw new WsException('Forbidden');
-      client.join(`cart:user:${user.sub}`);
+      void client.join(`cart:user:${user.sub}`);
       return;
     }
     const sid = data?.sessionId;
     if (typeof sid !== 'string' || !/^[A-Za-z0-9-]{8,64}$/.test(sid)) {
       throw new WsException('sessionId không hợp lệ');
     }
-    client.join(`cart:session:${sid}`);
+    void client.join(`cart:session:${sid}`);
   }
 
   // Emit helpers: A gọi từ ReviewService / CartService

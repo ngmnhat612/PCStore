@@ -48,6 +48,10 @@ services:
       FRONTEND_URL: http://localhost
       REDIS_HOST: redis
       REDIS_PORT: 6379
+      UPLOAD_DIR: /app/uploads
+    volumes:
+      # Ảnh sản phẩm admin upload: dùng chung giữa 2 API instance và nginx
+      - uploads-data:/app/uploads
     depends_on:
       mongodb:
         condition: service_started
@@ -84,6 +88,10 @@ services:
       FRONTEND_URL: http://localhost
       REDIS_HOST: redis
       REDIS_PORT: 6379
+      UPLOAD_DIR: /app/uploads
+    volumes:
+      # Ảnh sản phẩm admin upload: dùng chung giữa 2 API instance và nginx
+      - uploads-data:/app/uploads
     depends_on:
       mongodb:
         condition: service_started
@@ -134,6 +142,7 @@ services:
       - "80:80"
     volumes:
       - ./nginx/nginx.conf:/etc/nginx/conf.d/default.conf:ro
+      - uploads-data:/usr/share/nginx/uploads:ro
     depends_on:
       nestjs-api:
         condition: service_healthy
@@ -147,6 +156,7 @@ services:
 volumes:
   mongo-data:
   redis-data:
+  uploads-data:
 
 networks:
   pcstore_net:

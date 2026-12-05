@@ -5,12 +5,16 @@ import {
     NotFoundException,
 } from '@nestjs/common';
 import { InjectModel } from '@nestjs/mongoose';
+import { promises as fs } from 'fs';
+import { join } from 'path';
 import { isMongoId } from 'class-validator';
 import { Model, Types } from 'mongoose';
 import { Brand, BrandDocument } from '../brands/schemas/brand.schema';
 import { Category, CategoryDocument } from '../categories/schemas/category.schema';
 import { CreateProductDto } from './dto/create-product.dto';
 import { UpdateProductDto } from './dto/update-product.dto';
+import { UpdateStockDto } from './dto/update-stock.dto';
+import { UploadImagesDto } from './dto/upload-images.dto';
 import { Product, ProductDocument, Variant } from './schemas/product.schema';
 import { toSlug } from './utils/slug.util';
 
@@ -21,6 +25,41 @@ type PopulatedReference = {
     slug?: string;
     logo_path?: string;
 };
+
+export type UploadedImageFile = {
+    originalname: string;
+    mimetype: string;
+    size: number;
+    buffer: Buffer;
+};
+
+/** Định dạng ảnh cho phép, nhận diện bằng magic bytes (không tin Content-Type/đuôi file do client gửi). */
+const IMAGE_SIGNATURES: Array<{ ext: string; mime: string; match: (b: Buffer) => boolean }> = [
+    { ext: '.jpg', mime: 'image/jpeg', match: (b) => b.length > 3 && b[0] === 0xff && b[1] === 0xd8 && b[2] === 0xff },
+    {
+        ext: '.png',
+        mime: 'image/png',
+        match: (b) => b.length > 8 && b.subarray(0, 8).equals(Buffer.from([0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a])),
+    },
+    { ext: '.gif', mime: 'image/gif', match: (b) => b.length > 6 && ['GIF87a', 'GIF89a'].includes(b.subarray(0, 6).toString('latin1')) },
+    {
+        ext: '.webp',
+        mime: 'image/webp',
+        match: (b) => b.length > 12 && b.subarray(0, 4).toString('latin1') === 'RIFF' && b.subarray(8, 12).toString('latin1') === 'WEBP',
+    },
+    {
+        ext: '.avif',
+        mime: 'image/avif',
+        match: (b) => b.length > 12 && b.subarray(4, 8).toString('latin1') === 'ftyp' &&
+            ['avif', 'avis'].includes(b.subarray(8, 12).toString('latin1')),
+    },
+];
+
+export const MAX_UPLOAD_IMAGES = 10;
+export const MAX_UPLOAD_IMAGE_BYTES = 5 * 1024 * 1024;
+
+/** Thư mục gốc lưu ảnh upload; trong Docker là volume dùng chung giữa các instance API và nginx. */
+export const UPLOAD_ROOT = process.env.UPLOAD_DIR ?? join(process.cwd(), 'uploads');
 
 @Injectable()
 export class AdminProductsService {
@@ -66,6 +105,92 @@ export class AdminProductsService {
             page,
             limit,
             totalPages: Math.ceil(total / limit),
+        };
+    }
+
+    /**
+     * Lưu file ảnh lên đĩa theo quy ước images/products/{slug}-{variant-slug}/NN-ten-file.ext
+     * và trả về image_path để client gửi tiếp trong POST/PATCH sản phẩm (đường dẫn này mới được lưu vào DB).
+     */
+    async uploadImages(files: UploadedImageFile[] | undefined, dto: UploadImagesDto) {
+        if (!files || files.length === 0) throw new BadRequestException('Chưa chọn file ảnh nào');
+        if (files.length > MAX_UPLOAD_IMAGES) {
+            throw new BadRequestException(`Mỗi lần chỉ upload tối đa ${MAX_UPLOAD_IMAGES} ảnh`);
+        }
+
+        const productSlug = toSlug(dto.name);
+        const variantSlug = toSlug(dto.variant_name);
+        if (!productSlug) throw new BadRequestException('Tên sản phẩm không hợp lệ để tạo thư mục ảnh');
+        if (!variantSlug) throw new BadRequestException('Tên variant không hợp lệ để tạo thư mục ảnh');
+
+        // Kiểm tra toàn bộ file trước khi ghi để không để lại file dở dang.
+        const detected = files.map((file) => {
+            if (file.size > MAX_UPLOAD_IMAGE_BYTES) {
+                throw new BadRequestException(`Ảnh "${file.originalname}" vượt quá 5MB`);
+            }
+            const type = IMAGE_SIGNATURES.find((signature) => signature.match(file.buffer));
+            if (!type) {
+                throw new BadRequestException(
+                    `File "${file.originalname}" không phải ảnh hợp lệ (chỉ nhận JPG, PNG, WEBP, AVIF, GIF)`,
+                );
+            }
+            return type;
+        });
+
+        const folder = `${productSlug}-${variantSlug}`;
+        const relativeDir = `images/products/${folder}`;
+        const absoluteDir = join(UPLOAD_ROOT, 'images', 'products', folder);
+        await fs.mkdir(absoluteDir, { recursive: true });
+
+        const start = dto.start_index ?? 0;
+        const saved: Array<{ image_path: string; original_name: string; size: number }> = [];
+
+        for (let index = 0; index < files.length; index++) {
+            const file = files[index];
+            const baseName = file.originalname.replace(/\.[^.]*$/, '');
+            const base = toSlug(baseName) || 'image';
+            const number = String(start + index + 1).padStart(2, '0');
+
+            let fileName = `${number}-${base}${detected[index].ext}`;
+            for (let attempt = 0; ; attempt++) {
+                try {
+                    // 'wx': không ghi đè file đã có (vd. ảnh cũ của sản phẩm khi thêm ảnh mới).
+                    await fs.writeFile(join(absoluteDir, fileName), file.buffer, { flag: 'wx' });
+                    break;
+                } catch (error: unknown) {
+                    const code = (error as { code?: string }).code;
+                    if (code !== 'EEXIST' || attempt >= 5) throw error;
+                    fileName = `${number}-${base}-${Date.now().toString(36)}${attempt}${detected[index].ext}`;
+                }
+            }
+            saved.push({
+                image_path: `${relativeDir}/${fileName}`,
+                original_name: file.originalname,
+                size: file.size,
+            });
+        }
+
+        return { images: saved };
+    }
+
+    /** Cập nhật nhanh tồn kho của một variant (dùng cho trang quản lý kho). */
+    async updateVariantStock(id: string, variantId: string, dto: UpdateStockDto) {
+        this.assertMongoId(id, 'ID sản phẩm');
+        this.assertMongoId(variantId, 'ID variant');
+        const updated = await this.productModel
+            .findOneAndUpdate(
+                { _id: id, 'variants._id': variantId },
+                { $set: { 'variants.$.stock_quantity': dto.stock_quantity } },
+                { new: true },
+            )
+            .select('variants')
+            .lean()
+            .exec();
+        if (!updated) throw new NotFoundException('Không tìm thấy sản phẩm hoặc variant');
+        return {
+            product_id: id,
+            variant_id: variantId,
+            stock_quantity: dto.stock_quantity,
         };
     }
 

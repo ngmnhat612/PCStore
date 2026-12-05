@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState, useCallback } from "react";
+import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { adminFetch, clearAdminAuth } from "@/lib/admin-auth";
 import {
@@ -24,6 +25,9 @@ import {
   TrendingDown,
   RefreshCw,
   Minus,
+  UserPlus,
+  AlertTriangle,
+  PackageX,
 } from "lucide-react";
 
 const API = process.env.NEXT_PUBLIC_API_URL ?? "http://localhost:3001/api";
@@ -46,11 +50,17 @@ interface Stats {
   pending_orders: number;
   revenue_by_day: { date: string; revenue: number }[];
   top_products: TopProduct[];
+  new_users: number;
+  new_users_by_day: { date: string; count: number }[];
+  out_of_stock_variants: number;
+  low_stock_variants: number;
 }
 
 interface BucketPrevious {
   revenue: number;
   orders: number;
+  units: number;
+  product_types: number;
 }
 
 interface Bucket {
@@ -58,17 +68,38 @@ interface Bucket {
   label: string;
   revenue: number;
   orders: number;
+  units: number;
+  product_types: number;
   previous: BucketPrevious | null;
 }
+
+interface CategoryStat {
+  category: string;
+  units: number;
+  revenue: number;
+  product_types: number;
+}
+
+type CompareMetric = "revenue" | "orders" | "units" | "product_types";
+const METRICS: { value: CompareMetric; label: string; unit: string }[] = [
+  { value: "revenue", label: "Doanh thu", unit: "₫" },
+  { value: "orders", label: "Số đơn bán", unit: "đơn" },
+  { value: "units", label: "Số sản phẩm bán", unit: "sản phẩm" },
+  { value: "product_types", label: "Số loại sản phẩm", unit: "loại" },
+];
 
 interface GrowthStats {
   revenue_percent: number | null;
   orders_percent: number | null;
+  units_percent: number | null;
+  product_types_percent: number | null;
 }
 
 interface PreviousStats {
   total_revenue: number;
   total_orders: number;
+  total_units: number;
+  total_product_types: number;
 }
 
 interface RevenueStats {
@@ -77,6 +108,9 @@ interface RevenueStats {
   to: string;
   total_revenue: number;
   total_orders: number;
+  total_units: number;
+  total_product_types: number;
+  categories: CategoryStat[];
   buckets: Bucket[];
   previous: PreviousStats | null;
   growth: GrowthStats | null;
@@ -240,6 +274,21 @@ function CustomTooltip({ active, payload, label }: { active?: boolean; payload?:
   );
 }
 
+function CountTooltip({ active, payload, label, unit }: { active?: boolean; payload?: any[]; label?: string; unit: string }) {
+  if (!active || !payload?.length) return null;
+  return (
+    <div className="bg-secondary text-white text-xs rounded-lg px-3 py-2 shadow-lg space-y-1">
+      <p className="font-medium">{label}</p>
+      {payload.map((p: any) => (
+        <p key={p.name}>
+          <span className="opacity-70">{p.name}: </span>
+          {fmtNum(p.value ?? 0)} {unit}
+        </p>
+      ))}
+    </div>
+  );
+}
+
 function Skeleton({ className }: { className?: string }) {
   return (
     <div className={`animate-pulse rounded bg-surface-muted ${className ?? ""}`} />
@@ -259,7 +308,7 @@ export default function DashboardPage() {
   const basicAbortRef = useRef<AbortController | null>(null);
 
   // ── Revenue filter state ──
-  const [filterMode, setFilterMode] = useState<FilterMode>("month");
+  const [filterMode, setFilterMode] = useState<FilterMode>("year");
   const [selectedYear, setSelectedYear] = useState(() => new Date().getFullYear());
   const [selectedQuarter, setSelectedQuarter] = useState<1 | 2 | 3 | 4>(
     () => Math.ceil((new Date().getMonth() + 1) / 3) as 1 | 2 | 3 | 4
@@ -274,6 +323,7 @@ export default function DashboardPage() {
   const [rangeTo, setRangeTo] = useState(() => toLocalDate(new Date()));
   const [granularity, setGranularity] = useState<Granularity>("day");
   const [compareMode, setCompareMode] = useState<CompareMode>("none");
+  const [metric, setMetric] = useState<CompareMetric>("revenue");
 
   // ── Revenue data state ──
   const [revenueStats, setRevenueStats] = useState<RevenueStats | null>(null);
@@ -436,32 +486,46 @@ export default function DashboardPage() {
     label: b.label,
     revenue: b.revenue,
     previousRevenue: b.previous?.revenue ?? null,
+    current: b[metric],
+    previousValue: b.previous ? b.previous[metric] : null,
+  }));
+  const metricInfo = METRICS.find((m) => m.value === metric) ?? METRICS[0];
+  const categoryData = (revenueStats?.categories ?? []).map((c) => ({
+    ...c,
+    short_name: c.category.length > 20 ? `${c.category.slice(0, 19)}…` : c.category,
   }));
 
   const hasCompare = compareMode !== "none" && revenueStats?.previous != null;
 
   // ── Basic stat cards ──
+  const rangeLabel = BASIC_RANGES.find((r) => r.value === basicRange)?.label ?? "";
   const statCards = [
     {
-      label: "Người dùng",
+      label: "Tổng người dùng",
       value: basicLoading ? "…" : fmtNum(stats?.total_users ?? 0),
       icon: Users,
       iconBg: "bg-info",
     },
     {
-      label: "Tổng đơn hàng",
+      label: `Người dùng mới (${rangeLabel})`,
+      value: basicLoading ? "…" : fmtNum(stats?.new_users ?? 0),
+      icon: UserPlus,
+      iconBg: "bg-secondary",
+    },
+    {
+      label: `Đơn hàng (${rangeLabel})`,
       value: basicLoading ? "…" : fmtNum(stats?.all_orders ?? 0),
       icon: ShoppingCart,
       iconBg: "bg-primary",
     },
     {
-      label: "Doanh thu",
+      label: `Doanh thu (${rangeLabel})`,
       value: basicLoading ? "…" : fmtVND(stats?.total_revenue ?? 0),
       icon: DollarSign,
       iconBg: "bg-success",
     },
     {
-      label: "Sản phẩm",
+      label: "Sản phẩm đang bán",
       value: basicLoading ? "…" : fmtNum(stats?.total_products ?? 0),
       icon: Package,
       iconBg: "bg-warning",
@@ -473,10 +537,31 @@ export default function DashboardPage() {
 
   return (
     <div className="space-y-6">
-      <h1 className="text-2xl font-bold text-secondary">Dashboard</h1>
+      <div className="flex flex-wrap items-center justify-between gap-3">
+        <div>
+          <h1 className="text-2xl font-bold text-secondary">Dashboard</h1>
+          <p className="mt-1 text-sm text-text-muted">
+            Doanh thu chỉ tính đơn đã giao. Các chỉ số theo khoảng thời gian áp dụng cho: {rangeLabel}.
+          </p>
+        </div>
+        <div className="flex gap-1.5" role="group" aria-label="Khoảng thời gian thống kê">
+          {BASIC_RANGES.map(({ value: r, label }) => (
+            <button
+              key={r}
+              onClick={() => setBasicRange(r)}
+              className={`px-3 py-1.5 rounded-lg text-xs font-semibold transition-colors
+                ${basicRange === r
+                  ? "bg-primary text-white"
+                  : "bg-surface-muted text-text-secondary hover:bg-border"}`}
+            >
+              {label}
+            </button>
+          ))}
+        </div>
+      </div>
 
       {/* ── Basic stat cards ── */}
-      <div className="grid grid-cols-2 xl:grid-cols-4 gap-4">
+      <div className="grid grid-cols-2 xl:grid-cols-5 gap-4">
         {statCards.map(({ label, value, icon, iconBg }) => (
           <StatCard key={label} label={label} value={value} icon={icon} iconBg={iconBg} />
         ))}
@@ -486,20 +571,6 @@ export default function DashboardPage() {
       <div className="surface-card p-5">
         <div className="flex flex-wrap items-center justify-between gap-3 mb-4">
           <h2 className="font-semibold text-secondary">Doanh thu nhanh</h2>
-          <div className="flex gap-1.5">
-            {BASIC_RANGES.map(({ value: r, label }) => (
-              <button
-                key={r}
-                onClick={() => setBasicRange(r)}
-                className={`px-3 py-1 rounded-lg text-xs font-semibold transition-colors
-                  ${basicRange === r
-                    ? "bg-primary text-white"
-                    : "bg-surface-muted text-text-secondary hover:bg-border"}`}
-              >
-                {label}
-              </button>
-            ))}
-          </div>
         </div>
 
         {basicError ? (
@@ -556,9 +627,62 @@ export default function DashboardPage() {
         )}
       </div>
 
+      {/* ── Người dùng mới + Top sản phẩm (biểu đồ) ── */}
+      <div className="grid grid-cols-1 xl:grid-cols-2 gap-6">
+        <div className="surface-card p-5">
+          <h2 className="font-semibold text-secondary mb-4">Người dùng mới ({rangeLabel})</h2>
+          {basicLoading ? (
+            <div className="h-56 flex items-center justify-center text-text-muted text-sm animate-pulse">Đang tải…</div>
+          ) : !stats || stats.new_users_by_day.length === 0 ? (
+            <div className="h-56 flex items-center justify-center text-text-muted text-sm">Chưa có dữ liệu</div>
+          ) : (
+            <ResponsiveContainer width="100%" height={224}>
+              <BarChart data={stats.new_users_by_day} margin={{ top: 4, right: 8, left: 0, bottom: 4 }}>
+                <CartesianGrid strokeDasharray="3 3" stroke="var(--color-border, #e5e7eb)" />
+                <XAxis
+                  dataKey="date"
+                  tick={{ fontSize: 11, fill: "var(--color-text-secondary, #6b7280)" }}
+                  tickFormatter={(v: string) => v.slice(5)}
+                  interval="preserveStartEnd"
+                />
+                <YAxis allowDecimals={false} tick={{ fontSize: 11, fill: "var(--color-text-secondary, #6b7280)" }} width={32} />
+                <Tooltip content={<CountTooltip unit="người dùng" />} />
+                <Bar dataKey="count" name="Đăng ký mới" fill="var(--color-info, #0ea5e9)" radius={[4, 4, 0, 0]} maxBarSize={40} />
+              </BarChart>
+            </ResponsiveContainer>
+          )}
+        </div>
+
+        <div className="surface-card p-5">
+          <h2 className="font-semibold text-secondary mb-4">Sản phẩm bán chạy (số lượng, {rangeLabel})</h2>
+          {basicLoading ? (
+            <div className="h-56 flex items-center justify-center text-text-muted text-sm animate-pulse">Đang tải…</div>
+          ) : !stats || stats.top_products.length === 0 ? (
+            <div className="h-56 flex items-center justify-center text-text-muted text-sm">Chưa có dữ liệu sản phẩm bán chạy</div>
+          ) : (
+            <ResponsiveContainer width="100%" height={224}>
+              <BarChart
+                layout="vertical"
+                data={stats.top_products.map((p) => ({
+                  ...p,
+                  short_name: p.product_name.length > 22 ? `${p.product_name.slice(0, 21)}…` : p.product_name,
+                }))}
+                margin={{ top: 4, right: 16, left: 0, bottom: 4 }}
+              >
+                <CartesianGrid strokeDasharray="3 3" stroke="var(--color-border, #e5e7eb)" horizontal={false} />
+                <XAxis type="number" allowDecimals={false} tick={{ fontSize: 11, fill: "var(--color-text-secondary, #6b7280)" }} />
+                <YAxis type="category" dataKey="short_name" width={140} tick={{ fontSize: 11, fill: "var(--color-text-secondary, #6b7280)" }} />
+                <Tooltip content={<CountTooltip unit="sản phẩm" />} />
+                <Bar dataKey="quantity_sold" name="Đã bán" fill="var(--color-primary, #3b82f6)" radius={[0, 4, 4, 0]} maxBarSize={28} />
+              </BarChart>
+            </ResponsiveContainer>
+          )}
+        </div>
+      </div>
+
       {/* ── Advanced revenue analysis ── */}
       <div className="surface-card p-5 space-y-5">
-        <h2 className="font-semibold text-secondary">Phân tích doanh thu nâng cao</h2>
+        <h2 className="font-semibold text-secondary">Phân tích nâng cao: đơn bán, doanh thu, sản phẩm</h2>
 
         {/* Filter mode tabs */}
         <div className="flex flex-wrap gap-1.5">
@@ -731,51 +855,41 @@ export default function DashboardPage() {
 
         {/* Compare stat cards */}
         {!revenueLoading && !revenueError && revenueStats && (
-          <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-3">
+          <div className="grid grid-cols-2 lg:grid-cols-4 gap-3">
             <CompareCard
-              label="Doanh thu hiện tại"
+              label="Doanh thu"
               current={revenueStats.total_revenue}
               previous={revenueStats.previous?.total_revenue}
               growth={revenueStats.growth?.revenue_percent}
               formatFn={fmtVND}
             />
             <CompareCard
-              label="Đơn hàng hiện tại"
+              label="Số đơn bán"
               current={revenueStats.total_orders}
               previous={revenueStats.previous?.total_orders}
               growth={revenueStats.growth?.orders_percent}
               formatFn={fmtNum}
             />
-            {hasCompare && revenueStats.previous && (
-              <>
-                <CompareCard
-                  label="Doanh thu kỳ trước"
-                  current={revenueStats.previous.total_revenue}
-                  previous={undefined}
-                  growth={undefined}
-                  formatFn={fmtVND}
-                />
-                <CompareCard
-                  label="Đơn hàng kỳ trước"
-                  current={revenueStats.previous.total_orders}
-                  previous={undefined}
-                  growth={undefined}
-                  formatFn={fmtNum}
-                />
-                <div className="surface-card p-4 flex flex-col gap-1.5 col-span-2 md:col-span-1">
-                  <p className="text-xs text-text-secondary uppercase tracking-wide">Tăng trưởng DT</p>
-                  <GrowthBadge pct={revenueStats.growth?.revenue_percent} />
-                  <p className="text-xs text-text-secondary uppercase tracking-wide mt-1">Tăng trưởng đơn</p>
-                  <GrowthBadge pct={revenueStats.growth?.orders_percent} />
-                </div>
-              </>
-            )}
+            <CompareCard
+              label="Số sản phẩm bán"
+              current={revenueStats.total_units}
+              previous={revenueStats.previous?.total_units}
+              growth={revenueStats.growth?.units_percent}
+              formatFn={fmtNum}
+            />
+            <CompareCard
+              label="Số loại sản phẩm"
+              current={revenueStats.total_product_types}
+              previous={revenueStats.previous?.total_product_types}
+              growth={revenueStats.growth?.product_types_percent}
+              formatFn={fmtNum}
+            />
           </div>
         )}
 
         {/* Loading skeleton for compare cards */}
         {revenueLoading && (
-          <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-3">
+          <div className="grid grid-cols-2 lg:grid-cols-4 gap-3">
             {Array.from({ length: 4 }).map((_, i) => (
               <div key={i} className="surface-card p-4 space-y-2">
                 <Skeleton className="h-3 w-20" />
@@ -863,6 +977,107 @@ export default function DashboardPage() {
         </div>
       </div>
 
+      {/* ── Biểu đồ so sánh theo kỳ + loại sản phẩm ── */}
+      <div className="grid grid-cols-1 xl:grid-cols-2 gap-6">
+        <div className="surface-card p-5">
+          <div className="flex flex-wrap items-center justify-between gap-2 mb-4">
+            <h2 className="font-semibold text-secondary">
+              So sánh theo {GRANULARITY_LABELS[granularity].toLowerCase()}
+            </h2>
+            <div className="flex flex-wrap gap-1.5">
+              {METRICS.map((m) => (
+                <button
+                  key={m.value}
+                  onClick={() => setMetric(m.value)}
+                  className={`px-2.5 py-1 rounded-lg text-xs font-semibold transition-colors
+                    ${metric === m.value
+                      ? "bg-primary text-white"
+                      : "bg-surface-muted text-text-secondary hover:bg-border"}`}
+                >
+                  {m.label}
+                </button>
+              ))}
+            </div>
+          </div>
+          {revenueLoading ? (
+            <div className="h-64 flex items-center justify-center text-text-muted text-sm animate-pulse">Đang tải…</div>
+          ) : !revenueStats || chartData.length === 0 ? (
+            <div className="h-64 flex items-center justify-center text-text-muted text-sm">Chưa có dữ liệu</div>
+          ) : (
+            <ResponsiveContainer width="100%" height={280}>
+              <BarChart data={chartData} margin={{ top: 4, right: 8, left: 0, bottom: 4 }}>
+                <CartesianGrid strokeDasharray="3 3" stroke="var(--color-border, #e5e7eb)" />
+                <XAxis dataKey="label" tick={{ fontSize: 11, fill: "var(--color-text-secondary, #6b7280)" }} interval="preserveStartEnd" />
+                <YAxis
+                  allowDecimals={false}
+                  tick={{ fontSize: 11, fill: "var(--color-text-secondary, #6b7280)" }}
+                  tickFormatter={(v: number) =>
+                    metric === "revenue" && v >= 1_000_000 ? `${(v / 1_000_000).toFixed(0)}M` : String(v)
+                  }
+                  width={48}
+                />
+                <Tooltip
+                  content={metric === "revenue" ? <CustomTooltip /> : <CountTooltip unit={metricInfo.unit} />}
+                />
+                <Legend />
+                <Bar dataKey="current" name="Kỳ hiện tại" fill="var(--color-primary, #3b82f6)" radius={[4, 4, 0, 0]} maxBarSize={32} />
+                {hasCompare && (
+                  <Bar dataKey="previousValue" name="Kỳ so sánh" fill="var(--color-warning, #f59e0b)" radius={[4, 4, 0, 0]} maxBarSize={32} />
+                )}
+              </BarChart>
+            </ResponsiveContainer>
+          )}
+          <p className="mt-2 text-xs text-text-muted">
+            Chỉ tính đơn đã giao. Chọn Năm / Quý / Tháng / Tuần ở phần "Độ chi tiết" để xem so sánh theo từng kỳ; bật "So sánh" để đặt cạnh kỳ trước.
+          </p>
+        </div>
+
+        <div className="surface-card p-5">
+          <h2 className="font-semibold text-secondary mb-4">Loại sản phẩm đã bán (theo danh mục)</h2>
+          {revenueLoading ? (
+            <div className="h-64 flex items-center justify-center text-text-muted text-sm animate-pulse">Đang tải…</div>
+          ) : categoryData.length === 0 ? (
+            <div className="h-64 flex items-center justify-center text-text-muted text-sm">Chưa có sản phẩm nào được bán trong kỳ này</div>
+          ) : (
+            <>
+              <ResponsiveContainer width="100%" height={Math.max(220, categoryData.length * 40 + 40)}>
+                <BarChart layout="vertical" data={categoryData} margin={{ top: 4, right: 16, left: 0, bottom: 4 }}>
+                  <CartesianGrid strokeDasharray="3 3" stroke="var(--color-border, #e5e7eb)" horizontal={false} />
+                  <XAxis type="number" allowDecimals={false} tick={{ fontSize: 11, fill: "var(--color-text-secondary, #6b7280)" }} />
+                  <YAxis type="category" dataKey="short_name" width={120} tick={{ fontSize: 11, fill: "var(--color-text-secondary, #6b7280)" }} />
+                  <Tooltip content={<CountTooltip unit="sản phẩm" />} />
+                  <Legend />
+                  <Bar dataKey="units" name="Số lượng bán" fill="var(--color-primary, #3b82f6)" radius={[0, 4, 4, 0]} maxBarSize={22} />
+                  <Bar dataKey="product_types" name="Số loại sản phẩm" fill="var(--color-success, #22c55e)" radius={[0, 4, 4, 0]} maxBarSize={22} />
+                </BarChart>
+              </ResponsiveContainer>
+              <div className="mt-3 overflow-x-auto">
+                <table className="w-full text-sm">
+                  <thead>
+                    <tr className="border-b border-border text-left text-text-secondary">
+                      <th className="pb-2 font-medium">Danh mục</th>
+                      <th className="pb-2 text-right font-medium">Số lượng</th>
+                      <th className="pb-2 text-right font-medium">Số loại</th>
+                      <th className="pb-2 text-right font-medium">Doanh thu</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    {categoryData.map((c) => (
+                      <tr key={c.category} className="border-b border-border/50 last:border-0">
+                        <td className="py-2 text-secondary font-medium">{c.category}</td>
+                        <td className="py-2 text-right tabular-nums text-text-secondary">{fmtNum(c.units)}</td>
+                        <td className="py-2 text-right tabular-nums text-text-secondary">{fmtNum(c.product_types)}</td>
+                        <td className="py-2 text-right tabular-nums text-success font-medium">{fmtVND(c.revenue)}</td>
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              </div>
+            </>
+          )}
+        </div>
+      </div>
+
       {/* ── Top 5 sản phẩm bán chạy ── */}
       <div className="surface-card p-5">
         <h2 className="font-semibold text-secondary mb-4">Top 5 sản phẩm bán chạy</h2>
@@ -928,15 +1143,28 @@ export default function DashboardPage() {
         )}
       </div>
 
-      {/* ── Đơn chờ xử lý ── */}
-      {!basicLoading && stats && stats.pending_orders > 0 && (
-        <div className="rounded-card bg-warning-soft border border-warning/20 p-4 flex items-center gap-3">
-          <TrendingUp className="text-warning shrink-0" size={20} aria-hidden="true" />
-          <p className="text-sm text-text-primary">
-            Có{" "}
-            <strong className="text-warning">{fmtNum(stats.pending_orders)}</strong>{" "}
-            đơn hàng đang chờ xác nhận.
-          </p>
+      {/* ── Việc cần xử lý ── */}
+      {!basicLoading && stats && (stats.pending_orders > 0 || stats.out_of_stock_variants > 0 || stats.low_stock_variants > 0) && (
+        <div className="surface-card p-5 space-y-3">
+          <h2 className="font-semibold text-secondary">Việc cần xử lý</h2>
+          {stats.pending_orders > 0 && (
+            <Link href="/admin/orders" className="flex items-center gap-3 rounded-lg bg-warning-soft border border-warning/20 p-3 text-sm hover:opacity-90">
+              <TrendingUp className="text-warning shrink-0" size={18} aria-hidden="true" />
+              <span><strong className="text-warning">{fmtNum(stats.pending_orders)}</strong> đơn hàng đang chờ xác nhận.</span>
+            </Link>
+          )}
+          {stats.out_of_stock_variants > 0 && (
+            <Link href="/admin/inventory" className="flex items-center gap-3 rounded-lg bg-danger/5 border border-danger/20 p-3 text-sm hover:opacity-90">
+              <PackageX className="text-danger shrink-0" size={18} aria-hidden="true" />
+              <span><strong className="text-danger">{fmtNum(stats.out_of_stock_variants)}</strong> variant đã hết hàng, cần nhập thêm.</span>
+            </Link>
+          )}
+          {stats.low_stock_variants > 0 && (
+            <Link href="/admin/inventory" className="flex items-center gap-3 rounded-lg bg-warning-soft border border-warning/20 p-3 text-sm hover:opacity-90">
+              <AlertTriangle className="text-warning shrink-0" size={18} aria-hidden="true" />
+              <span><strong className="text-warning">{fmtNum(stats.low_stock_variants)}</strong> variant sắp hết hàng (tồn kho ≤ 5).</span>
+            </Link>
+          )}
         </div>
       )}
     </div>

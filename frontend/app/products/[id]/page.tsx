@@ -1,6 +1,5 @@
 "use client";
 
-import { use } from "react";
 import { useProduct } from "@/lib/api/hooks";
 import { Breadcrumbs } from "@/components/breadcrumbs";
 import { ProductDetailClient } from "@/components/product/product-detail-client";

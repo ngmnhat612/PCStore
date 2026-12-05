@@ -1,5 +1,4 @@
 import { apiClient } from "@/lib/api-client";
-import type { Paginated } from "@/lib/api/types";
 
 // ---------------------------------------------------------------------------
 // Backend response types

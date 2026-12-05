@@ -3,7 +3,7 @@
 import { useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
 import { useApp } from "@/components/providers";
-import { apiClient, tokenStore, ApiError } from "@/lib/api-client";
+import { tokenStore, ApiError } from "@/lib/api-client";
 
 type State = "loading" | "error";
 

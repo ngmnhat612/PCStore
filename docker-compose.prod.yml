@@ -1,0 +1,125 @@
+# Compose cho môi trường deploy (CD): chỉ dùng image dựng sẵn trên GHCR, không build từ source.
+# Biến bắt buộc: IMAGE_OWNER (owner GitHub, viết thường) và IMAGE_TAG (commit SHA).
+# File .env nằm cùng thư mục (do job deploy tạo từ GitHub Secrets).
+
+x-api: &api
+  image: ghcr.io/${IMAGE_OWNER}/pcstore-backend:${IMAGE_TAG}
+  restart: unless-stopped
+  env_file: .env
+  environment:
+    PORT: 3001
+    MONGODB_URI: mongodb://mongodb:27017/${MONGO_INITDB_DATABASE:-pcstore}
+    FRONTEND_URL: http://localhost
+    REDIS_HOST: redis
+    REDIS_PORT: 6379
+    UPLOAD_DIR: /app/uploads
+  volumes:
+    # Ảnh admin upload: dùng chung giữa 2 API instance và nginx
+    - uploads-data:/app/uploads
+  depends_on:
+    mongodb:
+      condition: service_started
+    redis:
+      condition: service_started
+  healthcheck:
+    test:
+      - CMD
+      - node
+      - -e
+      - >-
+        require('http').get('http://127.0.0.1:3001/api/health', (r) => {
+          process.exit(r.statusCode === 200 ? 0 : 1);
+        }).on('error', () => process.exit(1))
+    interval: 15s
+    timeout: 5s
+    retries: 5
+    start_period: 30s
+  networks:
+    - pcstore_net
+
+services:
+  mongodb:
+    image: mongo:7.0
+    container_name: pcstore_mongo
+    restart: unless-stopped
+    environment:
+      MONGO_INITDB_DATABASE: ${MONGO_INITDB_DATABASE:-pcstore}
+    volumes:
+      - mongo-data:/data/db
+    networks:
+      - pcstore_net
+
+  redis:
+    image: redis:7.2-alpine
+    container_name: pcstore_redis
+    restart: unless-stopped
+    volumes:
+      - redis-data:/data
+    networks:
+      - pcstore_net
+
+  # CẢNH BÁO: seed XOÁ SẠCH users, admin, products, categories... rồi nạp lại.
+  # Vì vậy chỉ chạy tay, KHÔNG chạy trong mỗi lần deploy:
+  #   docker compose -p pcstore -f docker-compose.prod.yml --profile seed run --rm seed
+  seed:
+    profiles: ["seed"]
+    image: ghcr.io/${IMAGE_OWNER}/pcstore-seed:${IMAGE_TAG}
+    env_file: .env
+    environment:
+      MONGODB_URI: mongodb://mongodb:27017/${MONGO_INITDB_DATABASE:-pcstore}
+    command: ["npm", "run", "seed"]
+    depends_on:
+      - mongodb
+    restart: "no"
+    networks:
+      - pcstore_net
+
+  nestjs-api:
+    <<: *api
+    container_name: pcstore_api_1
+
+  nestjs-api-2:
+    <<: *api
+    container_name: pcstore_api_2
+
+  nextjs-web:
+    image: ghcr.io/${IMAGE_OWNER}/pcstore-frontend:${IMAGE_TAG}
+    container_name: pcstore_web
+    restart: unless-stopped
+    env_file: .env
+    environment:
+      # Đè PORT=3001 trong .env (dành cho backend) để khớp upstream nginx (nextjs-web:3000)
+      PORT: 3000
+      HOSTNAME: 0.0.0.0
+    depends_on:
+      - nestjs-api
+    networks:
+      - pcstore_net
+
+  nginx:
+    # nginx.conf đã được đóng gói vào image, không cần mount từ source
+    image: ghcr.io/${IMAGE_OWNER}/pcstore-nginx:${IMAGE_TAG}
+    container_name: pcstore_nginx
+    restart: unless-stopped
+    ports:
+      - "80:80"
+    volumes:
+      - uploads-data:/usr/share/nginx/uploads:ro
+    depends_on:
+      nestjs-api:
+        condition: service_healthy
+      nestjs-api-2:
+        condition: service_healthy
+      nextjs-web:
+        condition: service_started
+    networks:
+      - pcstore_net
+
+volumes:
+  mongo-data:
+  redis-data:
+  uploads-data:
+
+networks:
+  pcstore_net:
+    driver: bridge

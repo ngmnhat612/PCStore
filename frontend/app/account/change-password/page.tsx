@@ -7,11 +7,6 @@ import { Button } from "@/components/ui/button";
 import { useApp } from "@/components/providers";
 import { apiClient, ApiError } from "@/lib/api-client";
 
-interface ProfileMini {
-  provider: string | null;
-  password_set: boolean; // dựa vào thông tin trả về
-}
-
 export default function ChangePasswordPage() {
   const { toast } = useApp();
 

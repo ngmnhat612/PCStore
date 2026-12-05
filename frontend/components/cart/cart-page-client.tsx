@@ -52,7 +52,8 @@ export function CartPageClient() {
   function setBusy(variantId: string, busy: boolean) {
     setBusyVariants((prev) => {
       const next = new Set(prev);
-      busy ? next.add(variantId) : next.delete(variantId);
+      if (busy) next.add(variantId);
+      else next.delete(variantId);
       return next;
     });
   }

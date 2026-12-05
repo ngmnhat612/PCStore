@@ -281,7 +281,7 @@ export default function UsersPage() {
       {/* Detail / Edit modal */}
       {detailUser && (
         <div className="fixed inset-0 z-40 flex items-center justify-center bg-black/40">
-          <div className="bg-surface-card rounded-xl shadow-xl w-full max-w-md p-6 space-y-4">
+          <div className="bg-white rounded-xl shadow-xl w-full max-w-md p-6 space-y-4">
             {/* Modal header */}
             <div className="flex items-center justify-between">
               <h2 className="text-lg font-bold text-secondary">

@@ -9,6 +9,7 @@
     "build": "nest build",
     "deploy": "nest deploy",
     "seed": "ts-node --transpile-only scripts/seed.ts",
+    "seed:orders": "ts-node --transpile-only scripts/seed-orders.ts",
     "format": "prettier --write \"src/**/*.ts\" \"test/**/*.ts\"",
     "start": "nest start",
     "start:dev": "nest start --watch",

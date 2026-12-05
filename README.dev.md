@@ -118,6 +118,8 @@ docker compose up -d --build -V
 
   ```bash
   docker compose run --rm -e SEED_FORCE=true seed
+
+  docker compose run --rm seed npm run seed:orders
   ```
 
 - Xem DB hiện có bao nhiêu sản phẩm:

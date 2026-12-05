@@ -202,7 +202,7 @@ export default function OrdersPage() {
       showToast(`Đã chuyển sang "${STATUS_LABEL[nextStatus]}"`);
       // Update list item
       setOrders((prev) =>
-        prev.map((o) => o._id === id ? { ...o, current_status: updated.current_status as 1|2|3|4 } : o)
+        prev.map((o) => o._id === id ? { ...o, current_status: updated.current_status as 1 | 2 | 3 | 4 } : o)
       );
       // Update detail if open
       if (detailId === id) setDetail(updated);
@@ -244,7 +244,7 @@ export default function OrdersPage() {
               className="select-control"
             >
               <option value="">Tất cả</option>
-              {[1,2,3,4].map((s) => <option key={s} value={s}>{STATUS_LABEL[s]}</option>)}
+              {[1, 2, 3, 4].map((s) => <option key={s} value={s}>{STATUS_LABEL[s]}</option>)}
             </select>
           </div>
           {/* Date range */}
@@ -281,7 +281,7 @@ export default function OrdersPage() {
             </button>
           )}
         </div>
-        {filterError && <p className="text-danger text-xs flex items-center gap-1"><AlertCircle size={12}/>{filterError}</p>}
+        {filterError && <p className="text-danger text-xs flex items-center gap-1"><AlertCircle size={12} />{filterError}</p>}
       </div>
 
       {/* Table */}
@@ -395,7 +395,7 @@ export default function OrdersPage() {
       {/* Detail modal */}
       {detailId && (
         <div className="fixed inset-0 z-40 flex items-start justify-center bg-black/40 overflow-y-auto py-8">
-          <div className="bg-surface-card rounded-xl shadow-xl w-full max-w-2xl mx-4 p-6 space-y-5">
+          <div className="bg-white rounded-xl shadow-xl w-full max-w-2xl mx-4 p-6 space-y-5">
             {/* Modal header */}
             <div className="flex items-center justify-between">
               <h2 className="text-lg font-bold text-secondary">Chi tiết đơn hàng</h2>

@@ -29,43 +29,43 @@ interface CouponOrder {
 
 interface Pagination { total: number; page: number; limit: number; totalPages: number }
 
-const STATUS_LABEL: Record<number, string> = { 1:"Chờ xác nhận", 2:"Đã xác nhận", 3:"Đang giao", 4:"Đã giao" };
+const STATUS_LABEL: Record<number, string> = { 1: "Chờ xác nhận", 2: "Đã xác nhận", 3: "Đang giao", 4: "Đã giao" };
 const STATUS_COLOR: Record<number, string> = {
-  1:"bg-warning/10 text-warning", 2:"bg-primary/10 text-primary",
-  3:"bg-info/10 text-info", 4:"bg-success/10 text-success",
+  1: "bg-warning/10 text-warning", 2: "bg-primary/10 text-primary",
+  3: "bg-info/10 text-info", 4: "bg-success/10 text-success",
 };
 
 function fmt(n: number) {
-  return new Intl.NumberFormat("vi-VN", { style:"currency", currency:"VND", maximumFractionDigits:0 }).format(n);
+  return new Intl.NumberFormat("vi-VN", { style: "currency", currency: "VND", maximumFractionDigits: 0 }).format(n);
 }
 
 const EMPTY_FORM = { code: "", discount_percent: 10, max_usage: 10 };
 
 /* ─── Component ──────────────────────────────────────────────────────────── */
 export default function CouponsPage() {
-  const [coupons, setCoupons]   = useState<Coupon[]>([]);
-  const [pagination, setPagination] = useState<Pagination>({ total:0, page:1, limit:10, totalPages:0 });
-  const [loading, setLoading]   = useState(true);
+  const [coupons, setCoupons] = useState<Coupon[]>([]);
+  const [pagination, setPagination] = useState<Pagination>({ total: 0, page: 1, limit: 10, totalPages: 0 });
+  const [loading, setLoading] = useState(true);
 
   // Create form
-  const [form, setForm]     = useState(EMPTY_FORM);
+  const [form, setForm] = useState(EMPTY_FORM);
   const [saving, setSaving] = useState(false);
   const [createErr, setCreateErr] = useState("");
 
   // Edit modal
   const [editCoupon, setEditCoupon] = useState<Coupon | null>(null);
-  const [editPct, setEditPct]       = useState(10);
-  const [editMax, setEditMax]       = useState(10);
+  const [editPct, setEditPct] = useState(10);
+  const [editMax, setEditMax] = useState(10);
   const [editLoading, setEditLoading] = useState(false);
-  const [editErr, setEditErr]       = useState("");
+  const [editErr, setEditErr] = useState("");
 
   // Delete
   const [deleting, setDeleting] = useState<string | null>(null);
 
   // Orders modal
   const [ordersFor, setOrdersFor] = useState<Coupon | null>(null);
-  const [orders, setOrders]       = useState<CouponOrder[]>([]);
-  const [ordersPag, setOrdersPag] = useState<Pagination>({ total:0, page:1, limit:10, totalPages:0 });
+  const [orders, setOrders] = useState<CouponOrder[]>([]);
+  const [ordersPag, setOrdersPag] = useState<Pagination>({ total: 0, page: 1, limit: 10, totalPages: 0 });
   const [ordersLoading, setOrdersLoading] = useState(false);
   const [ordersErr, setOrdersErr] = useState("");
 
@@ -85,7 +85,7 @@ export default function CouponsPage() {
       if (!r.ok) { showToast("Không thể tải danh sách", false); return; }
       const d = await r.json();
       setCoupons(d.items ?? []);
-      setPagination({ total: d.total??0, page: d.page??page, limit: d.limit??10, totalPages: d.totalPages??0 });
+      setPagination({ total: d.total ?? 0, page: d.page ?? page, limit: d.limit ?? 10, totalPages: d.totalPages ?? 0 });
     } catch { showToast("Lỗi kết nối", false); }
     finally { setLoading(false); }
   }, []);
@@ -108,7 +108,7 @@ export default function CouponsPage() {
         max_usage: form.max_usage,
       };
       if (code) body.code = code;
-      const r = await adminFetch(`${API}/admin/discounts`, { method:"POST", body: JSON.stringify(body) });
+      const r = await adminFetch(`${API}/admin/discounts`, { method: "POST", body: JSON.stringify(body) });
       if (!r.ok) { const d = await r.json(); setCreateErr(d.message ?? "Lỗi tạo mã"); return; }
       setForm(EMPTY_FORM);
       showToast("Tạo mã thành công");
@@ -150,7 +150,7 @@ export default function CouponsPage() {
     if (!confirm(`Xóa mã "${c.code}"?`)) return;
     setDeleting(c._id);
     try {
-      const r = await adminFetch(`${API}/admin/discounts/${c._id}`, { method:"DELETE" });
+      const r = await adminFetch(`${API}/admin/discounts/${c._id}`, { method: "DELETE" });
       if (!r.ok) { const d = await r.json(); showToast(d.message ?? "Không thể xóa", false); return; }
       showToast("Đã xóa mã");
       load(pagination.page);
@@ -167,7 +167,7 @@ export default function CouponsPage() {
       if (!r.ok) { setOrdersErr("Không thể tải đơn hàng"); return; }
       const d = await r.json();
       setOrders(d.items ?? []);
-      setOrdersPag({ total:d.total??0, page:d.page??page, limit:d.limit??10, totalPages:d.totalPages??0 });
+      setOrdersPag({ total: d.total ?? 0, page: d.page ?? page, limit: d.limit ?? 10, totalPages: d.totalPages ?? 0 });
     } catch { setOrdersErr("Lỗi kết nối"); }
     finally { setOrdersLoading(false); }
   }
@@ -252,9 +252,9 @@ export default function CouponsPage() {
                   <td className="px-4 py-3">
                     <div className="flex items-center gap-2">
                       <div className="flex-1 bg-border rounded-full h-1.5" role="progressbar"
-                           aria-valuenow={c.used_count} aria-valuemax={c.max_usage}>
+                        aria-valuenow={c.used_count} aria-valuemax={c.max_usage}>
                         <div className="bg-primary h-1.5 rounded-full transition-all"
-                             style={{ width: `${(c.used_count / c.max_usage) * 100}%` }} />
+                          style={{ width: `${(c.used_count / c.max_usage) * 100}%` }} />
                       </div>
                       <span className="text-text-muted text-xs tabular-nums">{c.used_count}/{c.max_usage}</span>
                     </div>
@@ -317,10 +317,10 @@ export default function CouponsPage() {
       {/* ── Edit modal ── */}
       {editCoupon && (
         <div className="fixed inset-0 z-40 flex items-center justify-center bg-black/40">
-          <div className="bg-surface-card rounded-xl shadow-xl w-full max-w-sm p-6 space-y-4">
+          <div className="bg-white rounded-xl shadow-xl w-full max-w-sm p-6 space-y-4">
             <div className="flex items-center justify-between">
               <h2 className="text-lg font-bold text-secondary">Sửa mã <span className="font-mono">{editCoupon.code}</span></h2>
-              <button onClick={() => setEditCoupon(null)} className="text-text-muted hover:text-secondary"><X size={18}/></button>
+              <button onClick={() => setEditCoupon(null)} className="text-text-muted hover:text-secondary"><X size={18} /></button>
             </div>
             <div className="text-xs text-text-muted bg-surface-muted rounded-lg px-3 py-2">
               Đã sử dụng: <strong>{editCoupon.used_count}</strong> lượt · Code không thể thay đổi
@@ -350,7 +350,7 @@ export default function CouponsPage() {
               <button onClick={handleEdit} disabled={editLoading}
                 className="flex items-center gap-1.5 px-4 py-2 text-sm rounded-control bg-primary hover:bg-primary-hover
                            text-white font-semibold transition-colors disabled:opacity-50">
-                <Check size={14}/> {editLoading ? "Đang lưu…" : "Lưu"}
+                <Check size={14} /> {editLoading ? "Đang lưu…" : "Lưu"}
               </button>
             </div>
           </div>
@@ -360,12 +360,12 @@ export default function CouponsPage() {
       {/* ── Orders modal ── */}
       {ordersFor && (
         <div className="fixed inset-0 z-40 flex items-start justify-center bg-black/40 overflow-y-auto py-8">
-          <div className="bg-surface-card rounded-xl shadow-xl w-full max-w-2xl mx-4 p-6 space-y-4">
+          <div className="bg-white rounded-xl shadow-xl w-full max-w-2xl mx-4 p-6 space-y-4">
             <div className="flex items-center justify-between">
               <h2 className="text-lg font-bold text-secondary">
                 Đơn đã dùng mã <span className="font-mono">{ordersFor.code}</span>
               </h2>
-              <button onClick={() => setOrdersFor(null)} className="text-text-muted hover:text-secondary"><X size={18}/></button>
+              <button onClick={() => setOrdersFor(null)} className="text-text-muted hover:text-secondary"><X size={18} /></button>
             </div>
             <p className="text-sm text-text-muted">{ordersPag.total} đơn hàng</p>
 
@@ -426,12 +426,12 @@ export default function CouponsPage() {
                   <button onClick={() => loadOrders(ordersFor, ordersPag.page - 1)}
                     disabled={ordersPag.page <= 1}
                     className="p-1.5 rounded-control border border-border hover:bg-surface-muted disabled:opacity-40">
-                    <ChevronLeft size={15}/>
+                    <ChevronLeft size={15} />
                   </button>
                   <button onClick={() => loadOrders(ordersFor, ordersPag.page + 1)}
                     disabled={ordersPag.page >= ordersPag.totalPages}
                     className="p-1.5 rounded-control border border-border hover:bg-surface-muted disabled:opacity-40">
-                    <ChevronRight size={15}/>
+                    <ChevronRight size={15} />
                   </button>
                 </div>
               </div>

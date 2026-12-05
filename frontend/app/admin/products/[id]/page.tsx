@@ -1,12 +1,24 @@
 "use client";
 
-import { useCallback, useEffect, useMemo, useState } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { useParams, useRouter } from "next/navigation";
 import { adminFetch } from "@/lib/admin-auth";
-import { ArrowLeft, ArrowDown, ArrowUp, Plus, Trash2 } from "lucide-react";
+import { ArrowLeft, ArrowDown, ArrowUp, FolderOpen, Plus, Trash2 } from "lucide-react";
 
 const API = process.env.NEXT_PUBLIC_API_URL ?? "http://localhost:3001/api";
 
+// ─── Slug utility (giống backend src/products/utils/slug.util.ts) ────────────
+function toSlug(str: string): string {
+  return str
+    .toLowerCase()
+    .normalize("NFD")
+    .replace(/[\u0300-\u036f]/g, "")
+    .replace(/đ/g, "d")
+    .replace(/[^a-z0-9]+/g, "-")
+    .replace(/(^-|-$)/g, "");
+}
+
+// ─── Types ────────────────────────────────────────────────────────────────────
 type VariantForm = {
   _id?: string;
   sku: string;
@@ -60,7 +72,6 @@ function createEmptyForm(): ProductForm {
     is_new: false,
     is_best_seller: false,
     status: true,
-    // New products start with two variant rows as requested.
     variants: [{ ...EMPTY_VARIANT }, { ...EMPTY_VARIANT }],
     images: [],
   };
@@ -98,6 +109,7 @@ function listFromResponse<T>(response: unknown): T[] {
   return [];
 }
 
+// ─── Component ────────────────────────────────────────────────────────────────
 export default function ProductEditPage() {
   const params = useParams<{ id: string }>();
   const id = params.id;
@@ -114,6 +126,16 @@ export default function ProductEditPage() {
   const [newImagePath, setNewImagePath] = useState("");
   const [newImageVariant, setNewImageVariant] = useState("");
 
+  // Slug của sản phẩm đã tồn tại (lấy từ API); sản phẩm mới sẽ derive từ form.name
+  const [savedSlug, setSavedSlug] = useState("");
+
+  // Ref cho hidden file input
+  const fileInputRef = useRef<HTMLInputElement>(null);
+
+  // objectURL tạm thời để preview ảnh vừa chọn từ thiết bị (key = generated image_path)
+  // Không gửi lên server; chỉ dùng cho <img src> trong session hiện tại
+  const [previewUrls, setPreviewUrls] = useState<Record<string, string>>({});
+
   const loadPage = useCallback(async () => {
     setLoading(true);
     setError("");
@@ -127,6 +149,7 @@ export default function ProductEditPage() {
 
       if (isNew) {
         setForm(createEmptyForm());
+        setSavedSlug("");
         setImagesDirty(false);
         return;
       }
@@ -134,6 +157,10 @@ export default function ProductEditPage() {
       const product = await getJson<Record<string, unknown>>(`${API}/admin/products/${id}`);
       const rawVariants = Array.isArray(product.variants) ? product.variants as Record<string, unknown>[] : [];
       const rawImages = Array.isArray(product.images) ? product.images as Record<string, unknown>[] : [];
+
+      // Lưu slug từ API để dùng khi auto-generate đường dẫn ảnh
+      setSavedSlug(String(product.slug ?? ""));
+
       setForm({
         name: String(product.name ?? ""),
         brand_id: getId(product.brand_id) || getId(product.brand),
@@ -198,6 +225,70 @@ export default function ProductEditPage() {
     setImagesDirty(true);
   }
 
+  // ─── Auto-generate đường dẫn từ file được chọn ──────────────────────────────
+  /**
+   * Quy ước: images/products/{product-slug}-{variant-slug}/{NN}-{filename-slug}.ext
+   *
+   * - product-slug : savedSlug (sản phẩm đã có) | toSlug(form.name) (sản phẩm mới)
+   * - variant-slug : toSlug(variant.variant_name) của variant đang chọn trong dropdown,
+   *                  hoặc nếu chọn "Ảnh chung" thì dùng tên variant đầu tiên có nội dung.
+   * - NN           : chỉ số tiếp theo (01, 02, …) tính từ số ảnh hiện có
+   * - filename-slug: tên file gốc (không extension) qua toSlug(); extension giữ nguyên
+   */
+  function handleFileSelect(event: React.ChangeEvent<HTMLInputElement>) {
+    const file = event.target.files?.[0];
+    // Reset ngay để lần sau cùng file vẫn trigger onChange
+    event.target.value = "";
+    if (!file) return;
+
+    // 1. Xác định product slug
+    const productSlug = isNew ? toSlug(form.name) : savedSlug;
+    if (!productSlug) {
+      setError("Vui lòng nhập tên sản phẩm trước để hệ thống tạo slug.");
+      return;
+    }
+
+    // 2. Xác định variant name → slug
+    let variantName = "";
+    if (newImageVariant) {
+      // Có chọn variant cụ thể trong dropdown
+      const matched = form.variants.find((v) => v._id === newImageVariant);
+      variantName = matched?.variant_name ?? "";
+    }
+    if (!variantName) {
+      // Fallback: lấy tên variant đầu tiên có nội dung (dùng cho ảnh chung hoặc sản phẩm mới)
+      variantName = form.variants.find((v) => v.variant_name.trim())?.variant_name ?? "";
+    }
+    const variantSlug = toSlug(variantName);
+    if (!variantSlug) {
+      setError('Vui lòng nhập tên variant trước (cột "Tên variant") để hệ thống tạo thư mục ảnh.');
+      return;
+    }
+
+    // 3. Chỉ số thứ tự (01, 02, …)
+    const nextIndex = String(form.images.length + 1).padStart(2, "0");
+
+    // 4. Slug hóa tên file gốc, giữ extension
+    const originalName = file.name;
+    const dotIndex = originalName.lastIndexOf(".");
+    const ext = dotIndex >= 0 ? originalName.slice(dotIndex).toLowerCase() : "";
+    const baseName = dotIndex >= 0 ? originalName.slice(0, dotIndex) : originalName;
+    const sluggedBase = toSlug(baseName) || "image";
+
+    // 5. Ghép lại
+    const generatedPath = `images/products/${productSlug}-${variantSlug}/${nextIndex}-${sluggedBase}${ext}`;
+
+    // 6. Tạo objectURL để preview ngay trong session (không upload)
+    //    Revoke URL cũ nếu người dùng chọn lại cùng path
+    setPreviewUrls((prev) => {
+      if (prev[generatedPath]) URL.revokeObjectURL(prev[generatedPath]);
+      return { ...prev, [generatedPath]: URL.createObjectURL(file) };
+    });
+
+    setNewImagePath(generatedPath);
+    setError("");
+  }
+
   function addImage() {
     const imagePath = newImagePath.trim();
     if (!imagePath) {
@@ -223,12 +314,27 @@ export default function ProductEditPage() {
   }
 
   function removeImage(index: number) {
-    setForm((current) => ({
-      ...current,
-      images: current.images
-        .filter((_, imageIndex) => imageIndex !== index)
-        .map((image, sortOrder) => ({ ...image, sort_order: sortOrder })),
-    }));
+    setForm((current) => {
+      const removed = current.images[index];
+      // Giải phóng objectURL tạm nếu có
+      if (removed) {
+        setPreviewUrls((prev) => {
+          if (prev[removed.image_path]) {
+            URL.revokeObjectURL(prev[removed.image_path]);
+            const next = { ...prev };
+            delete next[removed.image_path];
+            return next;
+          }
+          return prev;
+        });
+      }
+      return {
+        ...current,
+        images: current.images
+          .filter((_, imageIndex) => imageIndex !== index)
+          .map((image, sortOrder) => ({ ...image, sort_order: sortOrder })),
+      };
+    });
     setImagesDirty(true);
   }
 
@@ -303,7 +409,6 @@ export default function ProductEditPage() {
       payload.images = form.images.map((image, index) => ({
         image_path: image.image_path.trim(),
         sort_order: index,
-        // CreateImageDto has no variant_id; new product images are common images.
         ...(!isNew ? { variant_id: image.variant_id } : {}),
       }));
     }
@@ -324,6 +429,9 @@ export default function ProductEditPage() {
   }
 
   if (loading) return <div className="py-20 text-center text-sm text-text-muted">Đang tải dữ liệu sản phẩm…</div>;
+
+  // Preview slug sẽ dùng để auto-generate path (hiển thị cho người dùng biết)
+  const previewSlug = isNew ? toSlug(form.name) : savedSlug;
 
   return (
     <div className="w-full space-y-6">
@@ -417,21 +525,66 @@ export default function ProductEditPage() {
                   <input required type="number" min={0} step="1" value={variant.stock_quantity} onChange={(event) => updateVariant(index, "stock_quantity", Number(event.target.value))} className={CTRL} />
                 </Field>
               </div>
-              {variant._id && <p className="text-xs text-text-muted">Variant đã tồn tại được giữ nguyên trong cơ sở dữ liệu; bỏ chọn “Đang bán” để ẩn variant, không xóa vật lý.</p>}
+              {variant._id && <p className="text-xs text-text-muted">Variant đã tồn tại được giữ nguyên trong cơ sở dữ liệu; bỏ chọn "Đang bán" để ẩn variant, không xóa vật lý.</p>}
             </div>
           ))}
         </section>
 
+        {/* ── Hình ảnh sản phẩm ─────────────────────────────────────────────────── */}
         <section className="space-y-4 rounded-xl border border-border bg-white p-5 shadow-sm">
           <div>
             <h2 className="font-semibold text-secondary">Hình ảnh sản phẩm</h2>
-            <p className="mt-1 text-xs text-text-muted">Nhập URL/path ảnh đã có. Không có API upload file trong source hiện tại; không lưu Base64.</p>
+            <p className="mt-1 text-xs text-text-muted">
+              Nhập đường dẫn thủ công hoặc dùng{" "}
+              <span className="font-medium text-primary">Chọn từ thiết bị</span>{" "}
+              để tự tạo đường dẫn theo quy ước.
+            </p>
           </div>
 
+          {/* Slug preview — giúp người dùng biết hệ thống sẽ dùng slug nào */}
+          {previewSlug && (
+            <p className="rounded-md bg-surface-muted px-3 py-2 font-mono text-xs text-text-muted">
+              Thư mục sẽ dùng:{" "}
+              <span className="font-semibold text-secondary">
+                images/products/{previewSlug}-{"<variant-slug>"}/
+              </span>
+            </p>
+          )}
+
           <div className="grid grid-cols-1 gap-3 md:grid-cols-[minmax(0,1fr)_220px_auto]">
+            {/* Cột 1 — Đường dẫn ảnh (nhập tay hoặc auto-fill từ file picker) */}
             <Field label="URL / đường dẫn ảnh">
-              <input value={newImagePath} onChange={(event) => setNewImagePath(event.target.value)} className={CTRL} placeholder="images/products/{slug}-{variant}/01-ten-file.jpg hoặc https://…" />
+              <div className="flex gap-2">
+                <input
+                  value={newImagePath}
+                  onChange={(event) => setNewImagePath(event.target.value)}
+                  className={`${CTRL} flex-1`}
+                  placeholder={`images/products/${previewSlug || "{slug}"}-{variant}/01-ten-file.jpg`}
+                />
+                {/* Hidden file input — chỉ dùng để lấy tên file, KHÔNG upload */}
+                <input
+                  ref={fileInputRef}
+                  type="file"
+                  accept="image/jpeg,image/png,image/webp,image/avif,image/gif,image/svg+xml"
+                  className="hidden"
+                  onChange={handleFileSelect}
+                />
+                <button
+                  type="button"
+                  onClick={() => fileInputRef.current?.click()}
+                  title="Chọn file từ thiết bị để tự tạo đường dẫn"
+                  className="inline-flex h-11 shrink-0 items-center gap-1.5 rounded-lg border border-border bg-surface-muted px-3 text-sm font-medium text-text-secondary transition-colors hover:border-slate-300 hover:bg-white"
+                >
+                  <FolderOpen size={15} />
+                  <span className="hidden sm:inline">Chọn từ thiết bị</span>
+                </button>
+              </div>
+              <p className="mt-1 text-xs text-text-muted">
+                File chọn từ thiết bị <strong>không được upload</strong> — chỉ dùng để tạo đường dẫn tự động.
+              </p>
             </Field>
+
+            {/* Cột 2 — Gắn với variant */}
             <Field label="Gắn với variant">
               <select value={newImageVariant} onChange={(event) => setNewImageVariant(event.target.value)} className={CTRL}>
                 <option value="">Ảnh chung</option>
@@ -440,6 +593,8 @@ export default function ProductEditPage() {
                 ))}
               </select>
             </Field>
+
+            {/* Cột 3 — Nút thêm */}
             <div className="flex items-end">
               <button type="button" onClick={addImage} className="inline-flex h-11 items-center gap-2 rounded-lg bg-primary px-4 text-sm font-semibold text-white hover:bg-primary-hover">
                 <Plus size={15} /> Thêm ảnh
@@ -455,13 +610,33 @@ export default function ProductEditPage() {
                 const attachedVariant = image.variant_id ? form.variants.find((variant) => variant._id === image.variant_id) : null;
                 return (
                   <div key={`${image.image_path}-${index}`} className="overflow-hidden rounded-xl border border-border">
-                    <div className="flex h-40 items-center justify-center bg-surface-muted p-2">
-                      {/* Path preview only; uploading files is not supported by this backend. */}
+                    <div className="relative flex h-40 items-center justify-center bg-surface-muted p-2">
+                      {/* Dùng objectURL tạm nếu ảnh vừa được chọn từ thiết bị,
+                          ngược lại dùng đường dẫn public với / ở đầu */}
                       {/* eslint-disable-next-line @next/next/no-img-element */}
-                      <img src={image.image_path} alt={`Ảnh sản phẩm ${index + 1}`} className="h-full max-w-full object-contain" onError={(event) => { event.currentTarget.style.visibility = "hidden"; }} />
+                      <img
+                        src={
+                          previewUrls[image.image_path] ??
+                          (/^https?:\/\//i.test(image.image_path)
+                            ? image.image_path
+                            : `/${image.image_path.replace(/^\/+/, "")}`)
+                        }
+                        alt={`Ảnh sản phẩm ${index + 1}`}
+                        className="h-full max-w-full object-contain"
+                        onError={(event) => {
+                          event.currentTarget.style.display = "none";
+                          const placeholder = event.currentTarget.nextElementSibling as HTMLElement | null;
+                          if (placeholder) placeholder.style.display = "flex";
+                        }}
+                      />
+                      {/* Placeholder hiển thị khi ảnh chưa tồn tại trên server */}
+                      <div style={{ display: "none" }} className="absolute inset-0 flex flex-col items-center justify-center gap-1 text-text-muted">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><rect width="18" height="18" x="3" y="3" rx="2" ry="2"/><circle cx="9" cy="9" r="2"/><path d="m21 15-3.086-3.086a2 2 0 0 0-2.828 0L6 21"/></svg>
+                        <span className="text-center text-xs">Chưa có file<br />trên server</span>
+                      </div>
                     </div>
                     <div className="space-y-2 p-3">
-                      <p className="break-all text-xs text-text-secondary">{image.image_path}</p>
+                      <p className="break-all font-mono text-xs text-text-secondary">{image.image_path}</p>
                       <p className="text-xs text-text-muted">{attachedVariant ? `Variant: ${attachedVariant.variant_name || attachedVariant.sku}` : image.variant_id ? "Variant không xác định" : "Ảnh chung"}</p>
                       <div className="flex items-center justify-between">
                         <span className="text-xs text-text-muted">Thứ tự: {index + 1}</span>

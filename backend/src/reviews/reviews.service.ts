@@ -35,7 +35,7 @@ export class ReviewsService {
         const limit = q.limit ?? 10;
         const filter = { product_id: pid };
 
-        const [rows, total] = await Promise.all([
+        const [rows, total, summary] = await Promise.all([
             this.reviewModel
                 .find(filter as any)
                 .sort({ created_at: -1, _id: -1 })
@@ -44,9 +44,15 @@ export class ReviewsService {
                 .select('guest_name comment rating created_at')
                 .lean(),
             this.reviewModel.countDocuments(filter as any),
+            this.computeRating(pid),
         ]);
 
-        return { items: rows, total, page, limit, totalPages: Math.ceil(total / limit) };
+        // Đồng bộ lại avg_rating/review_count trên sản phẩm nếu đang lệch so với review thật
+        this.syncProductRating(pid, summary).catch((e: any) =>
+            this.logger.warn(`Không đồng bộ được điểm sao của sản phẩm ${productId}: ${e?.message}`),
+        );
+
+        return { items: rows, total, page, limit, totalPages: Math.ceil(total / limit), summary };
     }
 
     // POST /products/:productId/reviews: khách chỉ bình luận; user đăng nhập bình luận và/hoặc chấm sao
@@ -100,40 +106,12 @@ export class ReviewsService {
             created_at: (review as any).created_at,
         };
 
-        // Có chấm sao thì cộng dồn avg_rating/review_count (1 lệnh nguyên tử, không đọc rồi ghi)
+        // Có chấm sao thì tính lại avg_rating/review_count từ chính các review (luôn đúng, không bị lệch dần)
         let product_rating: { avg_rating: number; review_count: number } | null = null;
         if (review.rating !== null) {
             try {
-                const p: any = await this.productModel
-                    .findOneAndUpdate(
-                        { _id: pid } as any,
-                        [
-                            {
-                                $set: {
-                                    avg_rating: {
-                                        $round: [
-                                            {
-                                                $divide: [
-                                                    {
-                                                        $add: [
-                                                            { $multiply: [{ $ifNull: ['$avg_rating', 0] }, { $ifNull: ['$review_count', 0] }] },
-                                                            review.rating,
-                                                        ],
-                                                    },
-                                                    { $add: [{ $ifNull: ['$review_count', 0] }, 1] },
-                                                ],
-                                            },
-                                            2,
-                                        ],
-                                    },
-                                    review_count: { $add: [{ $ifNull: ['$review_count', 0] }, 1] },
-                                },
-                            },
-                        ] as any,
-                        { returnDocument: 'after', projection: 'avg_rating review_count' },
-                    )
-                    .lean();
-                if (p) product_rating = { avg_rating: p.avg_rating, review_count: p.review_count };
+                product_rating = await this.computeRating(pid);
+                await this.productModel.updateOne({ _id: pid } as any, { $set: product_rating });
             } catch (e: any) {
                 this.logger.error(`Chưa cập nhật được điểm sao của sản phẩm ${productId}: ${e?.message}`);
             }
@@ -156,6 +134,26 @@ export class ReviewsService {
         }
 
         return { ...view, product_rating };
+    }
+
+    // Tính điểm trung bình + số lượt chấm sao từ các review có rating
+    private async computeRating(pid: Types.ObjectId): Promise<{ avg_rating: number; review_count: number }> {
+        const [r] = await this.reviewModel.aggregate([
+            { $match: { product_id: pid, rating: { $type: 'number' } } },
+            { $group: { _id: null, avg: { $avg: '$rating' }, count: { $sum: 1 } } },
+        ]);
+        return {
+            avg_rating: r ? Math.round(r.avg * 100) / 100 : 0,
+            review_count: r ? r.count : 0,
+        };
+    }
+
+    // Chỉ ghi khi giá trị trên sản phẩm khác giá trị vừa tính
+    private async syncProductRating(pid: Types.ObjectId, s: { avg_rating: number; review_count: number }) {
+        await this.productModel.updateOne(
+            { _id: pid, $or: [{ avg_rating: { $ne: s.avg_rating } }, { review_count: { $ne: s.review_count } }] } as any,
+            { $set: s },
+        );
     }
 
     // Id sai → 400; sản phẩm không có hoặc đang ẩn → 404

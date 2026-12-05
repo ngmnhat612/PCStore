@@ -54,11 +54,13 @@ export type ReviewsQuery = { page?: number; limit?: number };
 export async function fetchReviews(
   productId: string,
   query: ReviewsQuery = {}
-): Promise<Paginated<Review>> {
+): Promise<Paginated<Review> & { summary?: { avg_rating: number; review_count: number } }> {
   const params: Record<string, number> = {};
   if (query.page) params.page = query.page;
   if (query.limit) params.limit = query.limit;
-  const res = await apiClient.get<Paginated<ApiReview>>(
+  const res = await apiClient.get<
+    Paginated<ApiReview> & { summary?: { avg_rating: number; review_count: number } }
+  >(
     `/products/${productId}/reviews`,
     { params }
   );

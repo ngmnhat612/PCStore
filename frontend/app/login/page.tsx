@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { useRouter, useSearchParams } from "next/navigation";
-import { useState } from "react";
+import { Suspense, useState } from "react";
 import { AuthShell } from "@/components/auth/auth-shell";
 import { useApp } from "@/components/providers";
 import { Button } from "@/components/ui/button";
@@ -15,7 +15,7 @@ const OAUTH_ERROR_MESSAGES: Record<string, string> = {
   banned: "Tài khoản của bạn đã bị khóa.",
 };
 
-export default function LoginPage() {
+function LoginForm() {
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [showPassword, setShowPassword] = useState(false);
@@ -140,5 +140,13 @@ export default function LoginPage() {
         Tiếp tục với Google
       </Button>
     </AuthShell>
+  );
+}
+
+export default function LoginPage() {
+  return (
+    <Suspense fallback={null}>
+      <LoginForm />
+    </Suspense>
   );
 }

@@ -166,6 +166,10 @@ export function ProductReviews({
         setReviews(res.items);
         setTotalPages(res.totalPages);
         setTotal(res.total);
+        if (res.summary) {
+          setAvgRating(res.summary.avg_rating);
+          setReviewCount(res.summary.review_count);
+        }
       } catch {
         setListError("Không thể tải đánh giá. Vui lòng thử lại.");
       } finally {
@@ -327,7 +331,7 @@ export function ProductReviews({
         <div className="flex items-end gap-4">
           <div>
             <p className="price text-5xl text-secondary">
-              {avgRating > 0 ? avgRating.toFixed(1) : "—"}
+              {avgRating.toFixed(1)}
               <span className="text-base font-medium text-text-muted">/5</span>
             </p>
             <div className="mt-1 flex items-center gap-1">

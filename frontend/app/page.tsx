@@ -6,6 +6,8 @@ import { ProductGrid } from "@/components/product/product-grid";
 import { Button } from "@/components/ui/button";
 import { ErrorState } from "@/components/ui/error-state";
 import { EmptyState } from "@/components/ui/empty-state";
+import { SafeImage } from "@/components/ui/safe-image";
+import { resolveImage } from "@/lib/api/mappers";
 import type { Product } from "@/lib/types";
 
 // ---------------------------------------------------------------------------
@@ -157,6 +159,17 @@ function CategorySection({ slug, name, description }: { slug: string; name: stri
 // Category grid (uses useCategories)
 // ---------------------------------------------------------------------------
 
+// Ảnh đại diện từng danh mục (đặt trong public/images/products). Slug không có trong bảng thì hiện khung trống.
+const CATEGORY_IMAGES: Record<string, string> = {
+  "bo-mach-chu": "/images/products/mainboard.svg",
+  "bo-vi-xu-ly": "/images/products/cpu.svg",
+  "card-do-hoa": "/images/products/gpu.svg",
+  laptop: "/images/products/laptop.svg",
+  "man-hinh": "/images/products/monitor.svg",
+  "o-cung-ssd": "/images/products/ssd.svg",
+  ram: "/images/products/ram.svg",
+};
+
 function CategoryGrid() {
   const { data: categories, isLoading, isError, refetch } = useCategories();
 
@@ -207,9 +220,15 @@ function CategoryGrid() {
         <Link
           key={category.slug}
           href={`/categories/${category.slug}`}
-          className="group flex min-h-32 flex-col justify-between rounded-card border border-border bg-white p-4 transition hover:border-primary/40 hover:bg-primary-soft"
+          className="group flex flex-col gap-3 rounded-card border border-border bg-white p-4 transition hover:border-primary/40 hover:bg-primary-soft"
         >
-          <div />
+          <div className="relative aspect-[20/9] w-full overflow-hidden rounded-lg">
+            <SafeImage
+              src={resolveImage(CATEGORY_IMAGES[category.slug])}
+              alt={category.name}
+              sizes="(min-width: 1280px) 160px, (min-width: 640px) 25vw, 50vw"
+            />
+          </div>
           <div>
             <p className="text-[15px] font-semibold text-secondary transition group-hover:text-primary">
               {category.name}

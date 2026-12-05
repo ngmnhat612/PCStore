@@ -65,6 +65,13 @@
         },
         "image_path": "images/products/laptop-acer-aspire-go-15-ai-ag15-52p-52wt-ultra5-fhd-win11-115u-16gb-512gb-15-6/02-acer_aspire_go_15_ai_ag15_52p_52wt_1_d67ab4a8c7.jpg",
         "sort_order": 2
+      },
+      {
+        "variant_id": {
+          "$oid": "f400a6438534af10d23e16e8"
+        },
+        "image_path": "images/products/laptop-acer-aspire-go-15-ai-ag15-52p-52wt-ultra5-fhd-win11-115u-16gb-512gb-15-6/03-acer_aspire_go_15_ai_ag15_52p_52wt_5_78484803ed.jpg",
+        "sort_order": 3
       }
     ],
     "created_at": {
@@ -133,6 +140,20 @@
         },
         "image_path": "images/products/laptop-hp-250r-g10-core-fhd-win11-c3sh7at-5-120u-16gb-512gb-15-6/01-hp_250r_g10_silver_no_figer_01_4189a6deca.png",
         "sort_order": 1
+      },
+      {
+        "variant_id": {
+          "$oid": "b694bd89e62a15056540a871"
+        },
+        "image_path": "images/products/laptop-hp-250r-g10-core-fhd-win11-c3sh7at-5-120u-16gb-512gb-15-6/02-hp_250r_g10_silver_no_figer_01_4189a6deca.png",
+        "sort_order": 2
+      },
+      {
+        "variant_id": {
+          "$oid": "b694bd89e62a15056540a871"
+        },
+        "image_path": "images/products/laptop-hp-250r-g10-core-fhd-win11-c3sh7at-5-120u-16gb-512gb-15-6/03-hp_250r_g10_silver_no_figer_01_4189a6deca.png",
+        "sort_order": 3
       }
     ],
     "created_at": {
@@ -208,6 +229,13 @@
         },
         "image_path": "images/products/laptop-asus-vivobook-x1404va-eb355w-core-7-fhd-win11-150u-16gb-512gb-14/02-507x85_3_e2ac152b3e.png",
         "sort_order": 2
+      },
+      {
+        "variant_id": {
+          "$oid": "02cb6e1743a9388b9d999994"
+        },
+        "image_path": "images/products/laptop-asus-vivobook-x1404va-eb355w-core-7-fhd-win11-150u-16gb-512gb-14/03-asus_vivobook_14_x1404_1_172d6c07b6.png",
+        "sort_order": 3
       }
     ],
     "created_at": {
@@ -283,6 +311,13 @@
         },
         "image_path": "images/products/laptop-dell-14-dc14250-core-5-fhd-win11-office-home-2024-microsoft-365-120u-16gb-512gb-14/02-Dell_14_DC_14250_8_1cbdb6acfd.jpg",
         "sort_order": 2
+      },
+      {
+        "variant_id": {
+          "$oid": "b65e9bedbae435d1ee8dc25c"
+        },
+        "image_path": "images/products/laptop-dell-14-dc14250-core-5-fhd-win11-office-home-2024-microsoft-365-120u-16gb-512gb-14/03-dell_14_dc14250_bac_01_187ecc6453.png",
+        "sort_order": 3
       }
     ],
     "created_at": {
@@ -358,6 +393,13 @@
         },
         "image_path": "images/products/laptop-lenovo-ideapad-slim-3-16iwc11-core-5-wuxga-win11hsl-83rs002kvn-320-ai-8gb-512gb-16/02-Lenovo_Idea_Pad_Slim_3_16_IWC_11_1_35b48b02d8.jpg",
         "sort_order": 2
+      },
+      {
+        "variant_id": {
+          "$oid": "ef1597a45272bc1bcd760181"
+        },
+        "image_path": "images/products/laptop-lenovo-ideapad-slim-3-16iwc11-core-5-wuxga-win11hsl-83rs002kvn-320-ai-8gb-512gb-16/03-00930377_lenovo_ideapad_slim_3_16iwc11_01_dae181.png",
+        "sort_order": 3
       }
     ],
     "created_at": {
@@ -426,6 +468,20 @@
         },
         "image_path": "images/products/laptop-acer-gaming-aspire-7-a715-59g-59rd-core-5-fhd-rtx3050-4gb-win-11-210h-16gb-512gb-15-6/01-00930069_acer_gaming_aspire_7_a715_59g_59rd_01_3.png",
         "sort_order": 1
+      },
+      {
+        "variant_id": {
+          "$oid": "fa60a0582e32eb3232bd66b8"
+        },
+        "image_path": "images/products/laptop-acer-gaming-aspire-7-a715-59g-59rd-core-5-fhd-rtx3050-4gb-win-11-210h-16gb-512gb-15-6/02-00930069_acer_gaming_aspire_7_a715_59g_59rd_01_3.png",
+        "sort_order": 2
+      },
+      {
+        "variant_id": {
+          "$oid": "fa60a0582e32eb3232bd66b8"
+        },
+        "image_path": "images/products/laptop-acer-gaming-aspire-7-a715-59g-59rd-core-5-fhd-rtx3050-4gb-win-11-210h-16gb-512gb-15-6/03-00930069_acer_gaming_aspire_7_a715_59g_59rd_01_3.png",
+        "sort_order": 3
       }
     ],
     "created_at": {
@@ -501,6 +557,13 @@
         },
         "image_path": "images/products/card-o-hoa-asus-dual-geforce-rtx-4070-12gb-gddr6x-phien-ban-tieu-chuan/02-08-vga-asus-dual-geforce-rtx-4070-12gb-gddr6x-01.jpg",
         "sort_order": 2
+      },
+      {
+        "variant_id": {
+          "$oid": "88fcfae81c4f7252e0e2b201"
+        },
+        "image_path": "images/products/card-o-hoa-asus-dual-geforce-rtx-4070-12gb-gddr6x-phien-ban-tieu-chuan/03-2023_8_30_638290035922264927_vga-asus-dual-gefor.jpg",
+        "sort_order": 3
       }
     ],
     "created_at": {
@@ -576,6 +639,13 @@
         },
         "image_path": "images/products/card-o-hoa-asus-tuf-rtx-4080-oc-16gb-gaming-gddr6x-phien-ban-tieu-chuan/02-06-vga-asus-tuf-rtx-4080-oc-16gb-gaming-gddr6x-0.jpg",
         "sort_order": 2
+      },
+      {
+        "variant_id": {
+          "$oid": "9bff1b143835074d6569df0e"
+        },
+        "image_path": "images/products/card-o-hoa-asus-tuf-rtx-4080-oc-16gb-gaming-gddr6x-phien-ban-tieu-chuan/03-2023_8_30_638290017093066602_vga-asus-tuf-rtx-40.jpg",
+        "sort_order": 3
       }
     ],
     "created_at": {
@@ -651,6 +721,13 @@
         },
         "image_path": "images/products/card-o-hoa-asus-rog-geforce-rtx-4080-super-16gb-oc-rog-rtx4080s-o16g-gaming-phien-ban-tieu-chuan/02-2023_3_24_638152492183130357_card-man-hinh-choi.jpg",
         "sort_order": 2
+      },
+      {
+        "variant_id": {
+          "$oid": "2ac8940c09d49107680f55d2"
+        },
+        "image_path": "images/products/card-o-hoa-asus-rog-geforce-rtx-4080-super-16gb-oc-rog-rtx4080s-o16g-gaming-phien-ban-tieu-chuan/03-vga_asus_rog_geforce_rtx_4080_super_16gb_oc_ed00.jpg",
+        "sort_order": 3
       }
     ],
     "created_at": {
@@ -726,6 +803,13 @@
         },
         "image_path": "images/products/cpu-desktop-amd-ryzen-3-3200g-phien-ban-tieu-chuan/02-CPU-Desktop-AMD-Ryzen-3-3200G-1.png",
         "sort_order": 2
+      },
+      {
+        "variant_id": {
+          "$oid": "f37cd831a4410db177539784"
+        },
+        "image_path": "images/products/cpu-desktop-amd-ryzen-3-3200g-phien-ban-tieu-chuan/03-2021_9_14_637672375635119188_cpu-amd-ryzen-3-320.jpg",
+        "sort_order": 3
       }
     ],
     "created_at": {
@@ -801,6 +885,13 @@
         },
         "image_path": "images/products/cpu-intel-core-ultra-7-265k-phien-ban-tieu-chuan/02-aitc_km600_1_21b3a8fe28.png",
         "sort_order": 2
+      },
+      {
+        "variant_id": {
+          "$oid": "5afe55a9a7e61011d65b8abb"
+        },
+        "image_path": "images/products/cpu-intel-core-ultra-7-265k-phien-ban-tieu-chuan/03-cpu_intel_core_ultra_7_265k_655f6f23d3.jpg",
+        "sort_order": 3
       }
     ],
     "created_at": {
@@ -876,6 +967,13 @@
         },
         "image_path": "images/products/cpu-intel-core-ultra-7-265kf-phien-ban-tieu-chuan/02-aitc_km600_1_21b3a8fe28.png",
         "sort_order": 2
+      },
+      {
+        "variant_id": {
+          "$oid": "7eecfce19b4838daae7ac759"
+        },
+        "image_path": "images/products/cpu-intel-core-ultra-7-265kf-phien-ban-tieu-chuan/03-cpu_intel_core_ultra_7_265k_655f6f23d3.jpg",
+        "sort_order": 3
       }
     ],
     "created_at": {
@@ -951,6 +1049,13 @@
         },
         "image_path": "images/products/cpu-intel-core-ultra-5-245k-phien-ban-tieu-chuan/02-aitc_km600_1_21b3a8fe28.png",
         "sort_order": 2
+      },
+      {
+        "variant_id": {
+          "$oid": "346af55c488d2561b55b9473"
+        },
+        "image_path": "images/products/cpu-intel-core-ultra-5-245k-phien-ban-tieu-chuan/03-cpu_intel_core_ultra_5_245k_2fda9da77f.jpg",
+        "sort_order": 3
       }
     ],
     "created_at": {
@@ -1019,6 +1124,20 @@
         },
         "image_path": "images/products/cpu-amd-ryzen-5-9600x-phien-ban-tieu-chuan/01-amd_ryzen_5_9000_1fa4e16577.png",
         "sort_order": 1
+      },
+      {
+        "variant_id": {
+          "$oid": "3eb865dc9353f2db13d42894"
+        },
+        "image_path": "images/products/cpu-amd-ryzen-5-9600x-phien-ban-tieu-chuan/02-amd_ryzen_5_9000_1fa4e16577.png",
+        "sort_order": 2
+      },
+      {
+        "variant_id": {
+          "$oid": "3eb865dc9353f2db13d42894"
+        },
+        "image_path": "images/products/cpu-amd-ryzen-5-9600x-phien-ban-tieu-chuan/03-amd_ryzen_5_9000_1fa4e16577.png",
+        "sort_order": 3
       }
     ],
     "created_at": {
@@ -1087,6 +1206,20 @@
         },
         "image_path": "images/products/cpu-amd-ryzen-9-9900x-phien-ban-tieu-chuan/01-cpu_amd_ryzen_9_9900x_e7816fa54f.jpg",
         "sort_order": 1
+      },
+      {
+        "variant_id": {
+          "$oid": "fc15fe696f53084e9910e092"
+        },
+        "image_path": "images/products/cpu-amd-ryzen-9-9900x-phien-ban-tieu-chuan/02-cpu_amd_ryzen_9_9900x_e7816fa54f.jpg",
+        "sort_order": 2
+      },
+      {
+        "variant_id": {
+          "$oid": "fc15fe696f53084e9910e092"
+        },
+        "image_path": "images/products/cpu-amd-ryzen-9-9900x-phien-ban-tieu-chuan/03-cpu_amd_ryzen_9_9900x_e7816fa54f.jpg",
+        "sort_order": 3
       }
     ],
     "created_at": {
@@ -1155,6 +1288,20 @@
         },
         "image_path": "images/products/cpu-amd-ryzen-7-9700x-phien-ban-tieu-chuan/01-cpu_amd_ryzen_7_9700x_9775c61581.jpg",
         "sort_order": 1
+      },
+      {
+        "variant_id": {
+          "$oid": "ad45413bd0f33597239a1622"
+        },
+        "image_path": "images/products/cpu-amd-ryzen-7-9700x-phien-ban-tieu-chuan/02-cpu_amd_ryzen_7_9700x_9775c61581.jpg",
+        "sort_order": 2
+      },
+      {
+        "variant_id": {
+          "$oid": "ad45413bd0f33597239a1622"
+        },
+        "image_path": "images/products/cpu-amd-ryzen-7-9700x-phien-ban-tieu-chuan/03-cpu_amd_ryzen_7_9700x_9775c61581.jpg",
+        "sort_order": 3
       }
     ],
     "created_at": {
@@ -1230,6 +1377,13 @@
         },
         "image_path": "images/products/ram-laptop-kingsman-by-aitc-8gb-ddr4-2666-mhz-ksd48g26c19sod-phien-ban-tieu-chuan/02-ram_laptop_kingsman_by_aitc_8gb_ddr4_2666_mhz_ks.jpg",
         "sort_order": 2
+      },
+      {
+        "variant_id": {
+          "$oid": "cda2459010829e5a6811157c"
+        },
+        "image_path": "images/products/ram-laptop-kingsman-by-aitc-8gb-ddr4-2666-mhz-ksd48g26c19sod-phien-ban-tieu-chuan/03-kingsman_by_aitc_ksd48g26c19sod_3c3cb64da0.png",
+        "sort_order": 3
       }
     ],
     "created_at": {
@@ -1394,13 +1548,6 @@
         },
         "image_path": "images/products/ram-laptop-kingsman-by-aitc-8gb-ddr3l-1600mhz-ksd38g16c11sol-phien-ban-tieu-chuan/03-1_5aa93f83b2.jpg",
         "sort_order": 3
-      },
-      {
-        "variant_id": {
-          "$oid": "e04176963cf0fcce20227ede"
-        },
-        "image_path": "images/products/ram-laptop-kingsman-by-aitc-8gb-ddr3l-1600mhz-ksd38g16c11sol-phien-ban-tieu-chuan/04-so_sanh_ram_ddr3_va_ddr3l_1_fd51d11192.jpg",
-        "sort_order": 4
       }
     ],
     "created_at": {
@@ -1476,6 +1623,13 @@
         },
         "image_path": "images/products/ram-laptop-kingsman-by-aitc-8gb-ddr4-3200-mhz-ksd48g32c22sod-phien-ban-tieu-chuan/02-ram_laptop_kingsman_by_aitc_8gb_ddr4_3200_mhz_ks.jpg",
         "sort_order": 2
+      },
+      {
+        "variant_id": {
+          "$oid": "f4de6b59eb118591a3f36a76"
+        },
+        "image_path": "images/products/ram-laptop-kingsman-by-aitc-8gb-ddr4-3200-mhz-ksd48g32c22sod-phien-ban-tieu-chuan/03-kingsman_by_aitc_ksd48g32c22sod_c211f30618.png",
+        "sort_order": 3
       }
     ],
     "created_at": {
@@ -1633,6 +1787,13 @@
         },
         "image_path": "images/products/ram-laptop-kingsman-by-aitc-16gb-ddr4-2666mhz-ksd416g26c19sod-phien-ban-tieu-chuan/02-ram_laptop_kingsman_by_aitc_16gb_ddr5_2666mhz_ks.jpg",
         "sort_order": 2
+      },
+      {
+        "variant_id": {
+          "$oid": "5341ce3ae66e17fa5883acb2"
+        },
+        "image_path": "images/products/ram-laptop-kingsman-by-aitc-16gb-ddr4-2666mhz-ksd416g26c19sod-phien-ban-tieu-chuan/03-kingsman_by_aitc_ksd416g26c19sod_a5a620a713.png",
+        "sort_order": 3
       }
     ],
     "created_at": {
@@ -1708,6 +1869,13 @@
         },
         "image_path": "images/products/ram-laptop-kingsman-by-aitc-16gb-ddr4-3200-mhz-ksd416g32c22sod-phien-ban-tieu-chuan/02-ram_laptop_kingsman_by_aitc_16gb_ddr5_3200_mhz_k.jpg",
         "sort_order": 2
+      },
+      {
+        "variant_id": {
+          "$oid": "f2d47d8faefd624cbddd181f"
+        },
+        "image_path": "images/products/ram-laptop-kingsman-by-aitc-16gb-ddr4-3200-mhz-ksd416g32c22sod-phien-ban-tieu-chuan/03-kingsman_by_aitc_ksd416g32c22sod_723dba6148.png",
+        "sort_order": 3
       }
     ],
     "created_at": {
@@ -1790,20 +1958,6 @@
         },
         "image_path": "images/products/o-cung-ssd-kingston-250-gb-m-2-nvme-oc-3000-mb-s-ghi-1300-mb-s-snv2s-250g-phien-ban-tieu-chuan/03-03-o-cung-ssd-kingston-02.jpg",
         "sort_order": 3
-      },
-      {
-        "variant_id": {
-          "$oid": "fb1e64417acbe745d3218192"
-        },
-        "image_path": "images/products/o-cung-ssd-kingston-250-gb-m-2-nvme-oc-3000-mb-s-ghi-1300-mb-s-snv2s-250g-phien-ban-tieu-chuan/04-03-o-cung-ssd-kingston-04.jpg",
-        "sort_order": 4
-      },
-      {
-        "variant_id": {
-          "$oid": "fb1e64417acbe745d3218192"
-        },
-        "image_path": "images/products/o-cung-ssd-kingston-250-gb-m-2-nvme-oc-3000-mb-s-ghi-1300-mb-s-snv2s-250g-phien-ban-tieu-chuan/05-03-o-cung-ssd-kingston-05.jpg",
-        "sort_order": 5
       }
     ],
     "created_at": {
@@ -1886,20 +2040,6 @@
         },
         "image_path": "images/products/o-cung-ssd-kingston-500-gb-m-2-nvme-oc-3500-mb-s-ghi-2100-mb-s-snv2s-500g-phien-ban-tieu-chuan/03-ssd-kingston-500-gb-m2-snv2s500g-6.jpg",
         "sort_order": 3
-      },
-      {
-        "variant_id": {
-          "$oid": "ca9bcc0949552a26952b3c5a"
-        },
-        "image_path": "images/products/o-cung-ssd-kingston-500-gb-m-2-nvme-oc-3500-mb-s-ghi-2100-mb-s-snv2s-500g-phien-ban-tieu-chuan/04-ssd-kingston-500-gb-m2-snv2s500g-5.jpg",
-        "sort_order": 4
-      },
-      {
-        "variant_id": {
-          "$oid": "ca9bcc0949552a26952b3c5a"
-        },
-        "image_path": "images/products/o-cung-ssd-kingston-500-gb-m-2-nvme-oc-3500-mb-s-ghi-2100-mb-s-snv2s-500g-phien-ban-tieu-chuan/05-ssd-kingston-500-gb-m2-snv2s500g-4.jpg",
-        "sort_order": 5
       }
     ],
     "created_at": {
@@ -1975,6 +2115,13 @@
         },
         "image_path": "images/products/o-cung-ssd-aitc-kingsman-128gb-m-2-nvme-oc-3200-mb-s-ghi-2500-mb-s-128km600ultra-phien-ban-tieu-chuan/02-o_cung_ssd_aitc_kingsman_128gb_m2_nvme_doc_3200.jpg",
         "sort_order": 2
+      },
+      {
+        "variant_id": {
+          "$oid": "7f91695f8faba9672eab4067"
+        },
+        "image_path": "images/products/o-cung-ssd-aitc-kingsman-128gb-m-2-nvme-oc-3200-mb-s-ghi-2500-mb-s-128km600ultra-phien-ban-tieu-chuan/03-aitc_km600_1_21b3a8fe28.png",
+        "sort_order": 3
       }
     ],
     "created_at": {
@@ -2050,6 +2197,13 @@
         },
         "image_path": "images/products/o-cung-ssd-aitc-kingsman-256gb-m-2-nvme-oc-3200-mb-s-ghi-2500-mb-s-256km600ultra-phien-ban-tieu-chuan/02-o_cung_ssd_aitc_kingsman_256gb_m2_nvme_doc_3200.jpg",
         "sort_order": 2
+      },
+      {
+        "variant_id": {
+          "$oid": "8f983fcc6a373f375f6d8748"
+        },
+        "image_path": "images/products/o-cung-ssd-aitc-kingsman-256gb-m-2-nvme-oc-3200-mb-s-ghi-2500-mb-s-256km600ultra-phien-ban-tieu-chuan/03-aitc_km600_1_21b3a8fe28.png",
+        "sort_order": 3
       }
     ],
     "created_at": {
@@ -2132,20 +2286,6 @@
         },
         "image_path": "images/products/o-cung-ssd-aitc-kingsman-256gb-2-5-sata-iii-oc-520-mb-s-ghi-450-mb-s-256sk350-phien-ban-tieu-chuan/03-6_2840ad361a.jpg",
         "sort_order": 3
-      },
-      {
-        "variant_id": {
-          "$oid": "dafe28bcb5079a5762361785"
-        },
-        "image_path": "images/products/o-cung-ssd-aitc-kingsman-256gb-2-5-sata-iii-oc-520-mb-s-ghi-450-mb-s-256sk350-phien-ban-tieu-chuan/04-mua_o_cung_ssd_cho_laptop_o_dau_uy_tin_71c8e8aee.jpg",
-        "sort_order": 4
-      },
-      {
-        "variant_id": {
-          "$oid": "dafe28bcb5079a5762361785"
-        },
-        "image_path": "images/products/o-cung-ssd-aitc-kingsman-256gb-2-5-sata-iii-oc-520-mb-s-ghi-450-mb-s-256sk350-phien-ban-tieu-chuan/05-Anh_dai_dien_cbacb9f866.jpg",
-        "sort_order": 5
       }
     ],
     "created_at": {
@@ -2228,20 +2368,6 @@
         },
         "image_path": "images/products/o-cung-ssd-aitc-kingsman-128gb-2-5-sata-iii-oc-520-mb-s-ghi-450-mb-s-128sk350-phien-ban-tieu-chuan/03-6_2840ad361a.jpg",
         "sort_order": 3
-      },
-      {
-        "variant_id": {
-          "$oid": "9ebbff548fb36a627cdd52d0"
-        },
-        "image_path": "images/products/o-cung-ssd-aitc-kingsman-128gb-2-5-sata-iii-oc-520-mb-s-ghi-450-mb-s-128sk350-phien-ban-tieu-chuan/04-mua_o_cung_ssd_cho_laptop_o_dau_uy_tin_71c8e8aee.jpg",
-        "sort_order": 4
-      },
-      {
-        "variant_id": {
-          "$oid": "9ebbff548fb36a627cdd52d0"
-        },
-        "image_path": "images/products/o-cung-ssd-aitc-kingsman-128gb-2-5-sata-iii-oc-520-mb-s-ghi-450-mb-s-128sk350-phien-ban-tieu-chuan/05-Anh_dai_dien_cbacb9f866.jpg",
-        "sort_order": 5
       }
     ],
     "created_at": {
@@ -2317,6 +2443,13 @@
         },
         "image_path": "images/products/o-cung-ssd-aitc-kingsman-512gb-m-2-nvme-oc-3200-mb-s-ghi-2500-mb-s-512km600ultra-phien-ban-tieu-chuan/02-o_cung_ssd_aitc_kingsman_512gb_m2_nvme_doc_3200.jpg",
         "sort_order": 2
+      },
+      {
+        "variant_id": {
+          "$oid": "a9ee2f6248cca4dff80a18fd"
+        },
+        "image_path": "images/products/o-cung-ssd-aitc-kingsman-512gb-m-2-nvme-oc-3200-mb-s-ghi-2500-mb-s-512km600ultra-phien-ban-tieu-chuan/03-aitc_km600_1_21b3a8fe28.png",
+        "sort_order": 3
       }
     ],
     "created_at": {
@@ -2392,6 +2525,13 @@
         },
         "image_path": "images/products/mainboard-asus-prime-h510m-k-lga-1200-m-atx-form-factor-ddr4-phien-ban-tieu-chuan/02-Asus-PRIME-H510M-K-5.jpg",
         "sort_order": 2
+      },
+      {
+        "variant_id": {
+          "$oid": "34336ede3db645b097508f8b"
+        },
+        "image_path": "images/products/mainboard-asus-prime-h510m-k-lga-1200-m-atx-form-factor-ddr4-phien-ban-tieu-chuan/03-2021_11_3_637715454328580644_mainboard-asus-prim.jpg",
+        "sort_order": 3
       }
     ],
     "created_at": {
@@ -2467,6 +2607,13 @@
         },
         "image_path": "images/products/mainboard-asus-prime-a320m-k-amd-am4-m-atx-form-factor-ddr4-phien-ban-tieu-chuan/02-Asus-prime-a320m-k-1.jpg",
         "sort_order": 2
+      },
+      {
+        "variant_id": {
+          "$oid": "5a3cd4a9fa76d502d4f10c77"
+        },
+        "image_path": "images/products/mainboard-asus-prime-a320m-k-amd-am4-m-atx-form-factor-ddr4-phien-ban-tieu-chuan/03-2021_9_10_637668773367128119_mainboard-asus-prim.jpg",
+        "sort_order": 3
       }
     ],
     "created_at": {
@@ -2542,6 +2689,13 @@
         },
         "image_path": "images/products/mainboard-msi-pro-h610m-b-ddr4-lga1700-matx-from-factor-ddr4-phien-ban-tieu-chuan/02-MSI-PRO-H610M-B-01.jpg",
         "sort_order": 2
+      },
+      {
+        "variant_id": {
+          "$oid": "da54a91d3e0ee4512c9e566c"
+        },
+        "image_path": "images/products/mainboard-msi-pro-h610m-b-ddr4-lga1700-matx-from-factor-ddr4-phien-ban-tieu-chuan/03-2022_2_8_637799108118141185_mainboard-msi-pro-h6.jpg",
+        "sort_order": 3
       }
     ],
     "created_at": {
@@ -2624,20 +2778,6 @@
         },
         "image_path": "images/products/mainboard-asus-prime-b660m-k-d4-csm-lga1700-m-atx-form-factor-ddr4-phien-ban-tieu-chuan/03-Mainboard-PRIME-B660M-K-D4-CSM-02.jpg",
         "sort_order": 3
-      },
-      {
-        "variant_id": {
-          "$oid": "2f6792ebe7168681d6492d3d"
-        },
-        "image_path": "images/products/mainboard-asus-prime-b660m-k-d4-csm-lga1700-m-atx-form-factor-ddr4-phien-ban-tieu-chuan/04-Mainboard-PRIME-B660M-K-D4-CSM-03.jpg",
-        "sort_order": 4
-      },
-      {
-        "variant_id": {
-          "$oid": "2f6792ebe7168681d6492d3d"
-        },
-        "image_path": "images/products/mainboard-asus-prime-b660m-k-d4-csm-lga1700-m-atx-form-factor-ddr4-phien-ban-tieu-chuan/05-Mainboard-PRIME-B660M-K-D4-CSM-04.jpg",
-        "sort_order": 5
       }
     ],
     "created_at": {
@@ -2713,6 +2853,13 @@
         },
         "image_path": "images/products/mainboard-msi-mpg-z690-force-wifi-lga1700-atx-form-factor-ddr5-phien-ban-tieu-chuan/02-mainboard_msi_mpg_z690_force_wifi_1_75377d5b30.jpg",
         "sort_order": 2
+      },
+      {
+        "variant_id": {
+          "$oid": "651affff1f059fb0d47dcdc5"
+        },
+        "image_path": "images/products/mainboard-msi-mpg-z690-force-wifi-lga1700-atx-form-factor-ddr5-phien-ban-tieu-chuan/03-2021_12_14_637750952875714517_mainboard-msi-msi.jpg",
+        "sort_order": 3
       }
     ],
     "created_at": {
@@ -2788,6 +2935,13 @@
         },
         "image_path": "images/products/mainboard-msi-mag-z790-tomahawk-max-wifi-ddr5-phien-ban-tieu-chuan/02-2023_12_26_638392061005494374_mainboard.jpg",
         "sort_order": 2
+      },
+      {
+        "variant_id": {
+          "$oid": "c5b096c34053be08aa193123"
+        },
+        "image_path": "images/products/mainboard-msi-mag-z790-tomahawk-max-wifi-ddr5-phien-ban-tieu-chuan/03-2024_1_15_638409279239531186_mainboard-msi-msg-z.jpg",
+        "sort_order": 3
       }
     ],
     "created_at": {
@@ -2863,6 +3017,13 @@
         },
         "image_path": "images/products/mainboard-asus-prime-z790-p-wifi-d4-csm-phien-ban-tieu-chuan/02-2023_12_26_638392061005494374_mainboard.jpg",
         "sort_order": 2
+      },
+      {
+        "variant_id": {
+          "$oid": "505b4021311574af8f863961"
+        },
+        "image_path": "images/products/mainboard-asus-prime-z790-p-wifi-d4-csm-phien-ban-tieu-chuan/03-2024_1_19_638412544415701866_mainboard-asus-prim.jpg",
+        "sort_order": 3
       }
     ],
     "created_at": {
@@ -3020,6 +3181,13 @@
         },
         "image_path": "images/products/man-hinh-lg-24u411b-b-23-8-inch-full-hd-1920x1080-ips-144hz-phien-ban-tieu-chuan/02-man_hinh_lg_24u411b_b_1_fa8d3e30e8.jpg",
         "sort_order": 2
+      },
+      {
+        "variant_id": {
+          "$oid": "2aad0236ddc73addc936cc66"
+        },
+        "image_path": "images/products/man-hinh-lg-24u411b-b-23-8-inch-full-hd-1920x1080-ips-144hz-phien-ban-tieu-chuan/03-00930336_man_hinh_lg_24u411b_b_01_95823af0e7.png",
+        "sort_order": 3
       }
     ],
     "created_at": {
@@ -3095,6 +3263,13 @@
         },
         "image_path": "images/products/man-hinh-asus-vy279hg2-27-inch-full-hd-1920-x-1080-ips-144hz-phien-ban-tieu-chuan/02-asus_vy279hg2_1_fb585a6998.jpg",
         "sort_order": 2
+      },
+      {
+        "variant_id": {
+          "$oid": "9439282577f0e3dbcecf0da9"
+        },
+        "image_path": "images/products/man-hinh-asus-vy279hg2-27-inch-full-hd-1920-x-1080-ips-144hz-phien-ban-tieu-chuan/03-00931558_man_hinh_asus_vy279hg2_01_ca00c8d96c.png",
+        "sort_order": 3
       }
     ],
     "created_at": {
@@ -3170,6 +3345,13 @@
         },
         "image_path": "images/products/man-hinh-samsung-ls24hg320eexxv-23-8-inch-full-hd-1920-x-1080-ips-144hz-phien-ban-tieu-chuan/02-samsung_ls24hg320eexxv_1_f539f27424.jpg",
         "sort_order": 2
+      },
+      {
+        "variant_id": {
+          "$oid": "4ea887301e46c23642cbe1a5"
+        },
+        "image_path": "images/products/man-hinh-samsung-ls24hg320eexxv-23-8-inch-full-hd-1920-x-1080-ips-144hz-phien-ban-tieu-chuan/03-00932797_man_hinh_samsung_ls24hg320eexxv_01_6944.png",
+        "sort_order": 3
       }
     ],
     "created_at": {
@@ -3245,6 +3427,13 @@
         },
         "image_path": "images/products/man-hinh-gaming-lenovo-legion-r27s-68ccgac1vn-27-inch-full-hd-ips-144hz-phien-ban-tieu-chuan/02-Lenovo_Legion_R27s_5_fab78ce592.jpg",
         "sort_order": 2
+      },
+      {
+        "variant_id": {
+          "$oid": "f417354852e405a2c7ac07ff"
+        },
+        "image_path": "images/products/man-hinh-gaming-lenovo-legion-r27s-68ccgac1vn-27-inch-full-hd-ips-144hz-phien-ban-tieu-chuan/03-00929516_man_hinh_gaming_lenovo_legion_r27s_01_9.png",
+        "sort_order": 3
       }
     ],
     "created_at": {
@@ -3320,6 +3509,13 @@
         },
         "image_path": "images/products/man-hinh-lg-27u411b-b-27-inch-full-hd-1920-1080-ips-144hz-phien-ban-tieu-chuan/02-man_hinh_lg_27u411b_b_1_697d0c87e3.jpg",
         "sort_order": 2
+      },
+      {
+        "variant_id": {
+          "$oid": "32417c4cde00bb6f56ae6d52"
+        },
+        "image_path": "images/products/man-hinh-lg-27u411b-b-27-inch-full-hd-1920-1080-ips-144hz-phien-ban-tieu-chuan/03-00930335_man_hinh_lg_27u411b_b_01_5bed4842c7.png",
+        "sort_order": 3
       }
     ],
     "created_at": {
@@ -3395,6 +3591,13 @@
         },
         "image_path": "images/products/man-hinh-msi-pro-mp225-e12vl-21-45-inch-full-hd-va-120hz-phien-ban-tieu-chuan/02-msi_pro_mp225_e12vl_1_45dc19e640.jpg",
         "sort_order": 2
+      },
+      {
+        "variant_id": {
+          "$oid": "cb2d46b894efea7c58e0e6c0"
+        },
+        "image_path": "images/products/man-hinh-msi-pro-mp225-e12vl-21-45-inch-full-hd-va-120hz-phien-ban-tieu-chuan/03-msi_pro_mp225_e12vl_den_01_a1020e80e9.png",
+        "sort_order": 3
       }
     ],
     "created_at": {
@@ -3467,164 +3670,17 @@
       },
       {
         "variant_id": {
-          "$oid": "04915b2cdd4601b37941de67"
-        },
-        "image_path": "images/products/laptop-apple-macbook-neo-13-inch-a18-pro-8gb-256gb/02.jpg",
-        "sort_order": 2
-      },
-      {
-        "variant_id": {
-          "$oid": "04915b2cdd4601b37941de67"
-        },
-        "image_path": "images/products/laptop-apple-macbook-neo-13-inch-a18-pro-8gb-256gb/03.jpg",
-        "sort_order": 3
-      },
-      {
-        "variant_id": {
-          "$oid": "04915b2cdd4601b37941de67"
-        },
-        "image_path": "images/products/laptop-apple-macbook-neo-13-inch-a18-pro-8gb-256gb/04.jpg",
-        "sort_order": 4
-      },
-      {
-        "variant_id": {
-          "$oid": "04915b2cdd4601b37941de67"
-        },
-        "image_path": "images/products/laptop-apple-macbook-neo-13-inch-a18-pro-8gb-256gb/05.jpg",
-        "sort_order": 5
-      },
-      {
-        "variant_id": {
-          "$oid": "04915b2cdd4601b37941de67"
-        },
-        "image_path": "images/products/laptop-apple-macbook-neo-13-inch-a18-pro-8gb-256gb/06.jpg",
-        "sort_order": 6
-      },
-      {
-        "variant_id": {
-          "$oid": "04915b2cdd4601b37941de67"
-        },
-        "image_path": "images/products/laptop-apple-macbook-neo-13-inch-a18-pro-8gb-256gb/07.jpg",
-        "sort_order": 7
-      },
-      {
-        "variant_id": {
-          "$oid": "04915b2cdd4601b37941de67"
-        },
-        "image_path": "images/products/laptop-apple-macbook-neo-13-inch-a18-pro-8gb-256gb/08.jpg",
-        "sort_order": 8
-      },
-      {
-        "variant_id": {
-          "$oid": "04915b2cdd4601b37941de67"
-        },
-        "image_path": "images/products/laptop-apple-macbook-neo-13-inch-a18-pro-8gb-256gb/09.jpg",
-        "sort_order": 9
-      },
-      {
-        "variant_id": {
-          "$oid": "04915b2cdd4601b37941de67"
-        },
-        "image_path": "images/products/laptop-apple-macbook-neo-13-inch-a18-pro-8gb-256gb/10.jpg",
-        "sort_order": 10
-      },
-      {
-        "variant_id": {
-          "$oid": "04915b2cdd4601b37941de67"
-        },
-        "image_path": "images/products/laptop-apple-macbook-neo-13-inch-a18-pro-8gb-256gb/11.jpg",
-        "sort_order": 11
-      },
-      {
-        "variant_id": {
-          "$oid": "04915b2cdd4601b37941de67"
-        },
-        "image_path": "images/products/laptop-apple-macbook-neo-13-inch-a18-pro-8gb-256gb/12.jpg",
-        "sort_order": 12
-      },
-      {
-        "variant_id": {
           "$oid": "68f38cd8636627a39f754b5c"
         },
         "image_path": "images/products/laptop-apple-macbook-neo-13-inch-a18-pro-8gb-512gb/01.jpg",
-        "sort_order": 1
-      },
-      {
-        "variant_id": {
-          "$oid": "68f38cd8636627a39f754b5c"
-        },
-        "image_path": "images/products/laptop-apple-macbook-neo-13-inch-a18-pro-8gb-512gb/02.jpg",
         "sort_order": 2
       },
       {
         "variant_id": {
-          "$oid": "68f38cd8636627a39f754b5c"
+          "$oid": "04915b2cdd4601b37941de67"
         },
-        "image_path": "images/products/laptop-apple-macbook-neo-13-inch-a18-pro-8gb-512gb/03.jpg",
+        "image_path": "images/products/laptop-apple-macbook-neo-13-inch-a18-pro-8gb-256gb/02.jpg",
         "sort_order": 3
-      },
-      {
-        "variant_id": {
-          "$oid": "68f38cd8636627a39f754b5c"
-        },
-        "image_path": "images/products/laptop-apple-macbook-neo-13-inch-a18-pro-8gb-512gb/04.jpg",
-        "sort_order": 4
-      },
-      {
-        "variant_id": {
-          "$oid": "68f38cd8636627a39f754b5c"
-        },
-        "image_path": "images/products/laptop-apple-macbook-neo-13-inch-a18-pro-8gb-512gb/05.jpg",
-        "sort_order": 5
-      },
-      {
-        "variant_id": {
-          "$oid": "68f38cd8636627a39f754b5c"
-        },
-        "image_path": "images/products/laptop-apple-macbook-neo-13-inch-a18-pro-8gb-512gb/06.jpg",
-        "sort_order": 6
-      },
-      {
-        "variant_id": {
-          "$oid": "68f38cd8636627a39f754b5c"
-        },
-        "image_path": "images/products/laptop-apple-macbook-neo-13-inch-a18-pro-8gb-512gb/07.jpg",
-        "sort_order": 7
-      },
-      {
-        "variant_id": {
-          "$oid": "68f38cd8636627a39f754b5c"
-        },
-        "image_path": "images/products/laptop-apple-macbook-neo-13-inch-a18-pro-8gb-512gb/08.jpg",
-        "sort_order": 8
-      },
-      {
-        "variant_id": {
-          "$oid": "68f38cd8636627a39f754b5c"
-        },
-        "image_path": "images/products/laptop-apple-macbook-neo-13-inch-a18-pro-8gb-512gb/09.jpg",
-        "sort_order": 9
-      },
-      {
-        "variant_id": {
-          "$oid": "68f38cd8636627a39f754b5c"
-        },
-        "image_path": "images/products/laptop-apple-macbook-neo-13-inch-a18-pro-8gb-512gb/10.jpg",
-        "sort_order": 10
-      },
-      {
-        "variant_id": {
-          "$oid": "68f38cd8636627a39f754b5c"
-        },
-        "image_path": "images/products/laptop-apple-macbook-neo-13-inch-a18-pro-8gb-512gb/11.jpg",
-        "sort_order": 11
-      },
-      {
-        "variant_id": {
-          "$oid": "68f38cd8636627a39f754b5c"
-        },
-        "image_path": "images/products/laptop-apple-macbook-neo-13-inch-a18-pro-8gb-512gb/12.jpg",
-        "sort_order": 12
       }
     ],
     "created_at": {
@@ -3710,171 +3766,17 @@
       },
       {
         "variant_id": {
-          "$oid": "ddf708e22f9f83716301ff42"
-        },
-        "image_path": "images/products/laptop-apple-macbook-air-13-inch-m5-16gb-512gb-sac-30w/02.jpg",
-        "sort_order": 2
-      },
-      {
-        "variant_id": {
-          "$oid": "ddf708e22f9f83716301ff42"
-        },
-        "image_path": "images/products/laptop-apple-macbook-air-13-inch-m5-16gb-512gb-sac-30w/03.jpg",
-        "sort_order": 3
-      },
-      {
-        "variant_id": {
-          "$oid": "ddf708e22f9f83716301ff42"
-        },
-        "image_path": "images/products/laptop-apple-macbook-air-13-inch-m5-16gb-512gb-sac-30w/04.jpg",
-        "sort_order": 4
-      },
-      {
-        "variant_id": {
-          "$oid": "ddf708e22f9f83716301ff42"
-        },
-        "image_path": "images/products/laptop-apple-macbook-air-13-inch-m5-16gb-512gb-sac-30w/05.jpg",
-        "sort_order": 5
-      },
-      {
-        "variant_id": {
-          "$oid": "ddf708e22f9f83716301ff42"
-        },
-        "image_path": "images/products/laptop-apple-macbook-air-13-inch-m5-16gb-512gb-sac-30w/06.jpg",
-        "sort_order": 6
-      },
-      {
-        "variant_id": {
-          "$oid": "ddf708e22f9f83716301ff42"
-        },
-        "image_path": "images/products/laptop-apple-macbook-air-13-inch-m5-16gb-512gb-sac-30w/07.jpg",
-        "sort_order": 7
-      },
-      {
-        "variant_id": {
-          "$oid": "ddf708e22f9f83716301ff42"
-        },
-        "image_path": "images/products/laptop-apple-macbook-air-13-inch-m5-16gb-512gb-sac-30w/08.jpg",
-        "sort_order": 8
-      },
-      {
-        "variant_id": {
           "$oid": "aff5cef341bba48e40f3ff12"
         },
         "image_path": "images/products/laptop-apple-macbook-air-13-inch-m5-16gb-512gb-sac-70w/01.jpg",
-        "sort_order": 1
-      },
-      {
-        "variant_id": {
-          "$oid": "aff5cef341bba48e40f3ff12"
-        },
-        "image_path": "images/products/laptop-apple-macbook-air-13-inch-m5-16gb-512gb-sac-70w/02.jpg",
         "sort_order": 2
-      },
-      {
-        "variant_id": {
-          "$oid": "aff5cef341bba48e40f3ff12"
-        },
-        "image_path": "images/products/laptop-apple-macbook-air-13-inch-m5-16gb-512gb-sac-70w/03.jpg",
-        "sort_order": 3
-      },
-      {
-        "variant_id": {
-          "$oid": "aff5cef341bba48e40f3ff12"
-        },
-        "image_path": "images/products/laptop-apple-macbook-air-13-inch-m5-16gb-512gb-sac-70w/04.jpg",
-        "sort_order": 4
-      },
-      {
-        "variant_id": {
-          "$oid": "aff5cef341bba48e40f3ff12"
-        },
-        "image_path": "images/products/laptop-apple-macbook-air-13-inch-m5-16gb-512gb-sac-70w/05.jpg",
-        "sort_order": 5
-      },
-      {
-        "variant_id": {
-          "$oid": "aff5cef341bba48e40f3ff12"
-        },
-        "image_path": "images/products/laptop-apple-macbook-air-13-inch-m5-16gb-512gb-sac-70w/06.jpg",
-        "sort_order": 6
-      },
-      {
-        "variant_id": {
-          "$oid": "aff5cef341bba48e40f3ff12"
-        },
-        "image_path": "images/products/laptop-apple-macbook-air-13-inch-m5-16gb-512gb-sac-70w/07.jpg",
-        "sort_order": 7
       },
       {
         "variant_id": {
           "$oid": "f51754832285c7cde1ecefe2"
         },
         "image_path": "images/products/laptop-apple-macbook-air-13-inch-m5-16gb-1tb/01.jpg",
-        "sort_order": 1
-      },
-      {
-        "variant_id": {
-          "$oid": "f51754832285c7cde1ecefe2"
-        },
-        "image_path": "images/products/laptop-apple-macbook-air-13-inch-m5-16gb-1tb/02.jpg",
-        "sort_order": 2
-      },
-      {
-        "variant_id": {
-          "$oid": "f51754832285c7cde1ecefe2"
-        },
-        "image_path": "images/products/laptop-apple-macbook-air-13-inch-m5-16gb-1tb/03.jpg",
         "sort_order": 3
-      },
-      {
-        "variant_id": {
-          "$oid": "f51754832285c7cde1ecefe2"
-        },
-        "image_path": "images/products/laptop-apple-macbook-air-13-inch-m5-16gb-1tb/04.jpg",
-        "sort_order": 4
-      },
-      {
-        "variant_id": {
-          "$oid": "f51754832285c7cde1ecefe2"
-        },
-        "image_path": "images/products/laptop-apple-macbook-air-13-inch-m5-16gb-1tb/05.jpg",
-        "sort_order": 5
-      },
-      {
-        "variant_id": {
-          "$oid": "f51754832285c7cde1ecefe2"
-        },
-        "image_path": "images/products/laptop-apple-macbook-air-13-inch-m5-16gb-1tb/06.jpg",
-        "sort_order": 6
-      },
-      {
-        "variant_id": {
-          "$oid": "f51754832285c7cde1ecefe2"
-        },
-        "image_path": "images/products/laptop-apple-macbook-air-13-inch-m5-16gb-1tb/07.jpg",
-        "sort_order": 7
-      },
-      {
-        "variant_id": {
-          "$oid": "f51754832285c7cde1ecefe2"
-        },
-        "image_path": "images/products/laptop-apple-macbook-air-13-inch-m5-16gb-1tb/08.jpg",
-        "sort_order": 8
-      },
-      {
-        "variant_id": {
-          "$oid": "f51754832285c7cde1ecefe2"
-        },
-        "image_path": "images/products/laptop-apple-macbook-air-13-inch-m5-16gb-1tb/09.jpg",
-        "sort_order": 9
-      },
-      {
-        "variant_id": {
-          "$oid": "f51754832285c7cde1ecefe2"
-        },
-        "image_path": "images/products/laptop-apple-macbook-air-13-inch-m5-16gb-1tb/10.jpg",
-        "sort_order": 10
       }
     ],
     "created_at": {
@@ -3937,7 +3839,29 @@
         "status": true
       }
     ],
-    "images": [],
+    "images": [
+      {
+        "variant_id": {
+          "$oid": "0996a7c79236da25212d1675"
+        },
+        "image_path": "images/products/acer-laptop-aspire-mock-edition-phien-ban-tieu-chuan/01-acer_aspire_go_15_ai_ag15_52p_52wt_5_78484803ed.jpg",
+        "sort_order": 1
+      },
+      {
+        "variant_id": {
+          "$oid": "0996a7c79236da25212d1675"
+        },
+        "image_path": "images/products/acer-laptop-aspire-mock-edition-phien-ban-tieu-chuan/02-acer_aspire_go_15_ai_ag15_52p_52wt_1_d67ab4a8c7.jpg",
+        "sort_order": 2
+      },
+      {
+        "variant_id": {
+          "$oid": "0996a7c79236da25212d1675"
+        },
+        "image_path": "images/products/acer-laptop-aspire-mock-edition-phien-ban-tieu-chuan/03-acer_aspire_go_15_ai_ag15_52p_52wt_5_78484803ed.jpg",
+        "sort_order": 3
+      }
+    ],
     "created_at": {
       "$date": "2026-12-04T00:00:00Z"
     },
@@ -3998,7 +3922,29 @@
         "status": true
       }
     ],
-    "images": [],
+    "images": [
+      {
+        "variant_id": {
+          "$oid": "5f79902a64856bacb2271f1e"
+        },
+        "image_path": "images/products/kingsman-ram-fury-beast-mock-16gb-phien-ban-tieu-chuan/01-kingsman_by_aitc_desktop_ram_valuev_ddr5_53351e1.png",
+        "sort_order": 1
+      },
+      {
+        "variant_id": {
+          "$oid": "5f79902a64856bacb2271f1e"
+        },
+        "image_path": "images/products/kingsman-ram-fury-beast-mock-16gb-phien-ban-tieu-chuan/02-ram_pc_kingsman_by_aitc_16gb_ddr5_5600mhz_ksd516.jpg",
+        "sort_order": 2
+      },
+      {
+        "variant_id": {
+          "$oid": "5f79902a64856bacb2271f1e"
+        },
+        "image_path": "images/products/kingsman-ram-fury-beast-mock-16gb-phien-ban-tieu-chuan/03-1_5aa93f83b2.jpg",
+        "sort_order": 3
+      }
+    ],
     "created_at": {
       "$date": "2026-12-04T00:00:00Z"
     },
@@ -4059,7 +4005,29 @@
         "status": true
       }
     ],
-    "images": [],
+    "images": [
+      {
+        "variant_id": {
+          "$oid": "dde32a96bbf081837fcc551e"
+        },
+        "image_path": "images/products/kingston-ssd-nv2-mock-1tb-phien-ban-tieu-chuan/01-2023_1_9_638088636920315627_ssd-kingston-250-gb.jpg",
+        "sort_order": 1
+      },
+      {
+        "variant_id": {
+          "$oid": "dde32a96bbf081837fcc551e"
+        },
+        "image_path": "images/products/kingston-ssd-nv2-mock-1tb-phien-ban-tieu-chuan/02-03-o-cung-ssd-kingston-01.jpg",
+        "sort_order": 2
+      },
+      {
+        "variant_id": {
+          "$oid": "dde32a96bbf081837fcc551e"
+        },
+        "image_path": "images/products/kingston-ssd-nv2-mock-1tb-phien-ban-tieu-chuan/03-03-o-cung-ssd-kingston-02.jpg",
+        "sort_order": 3
+      }
+    ],
     "created_at": {
       "$date": "2026-12-04T00:00:00Z"
     },
@@ -4120,7 +4088,29 @@
         "status": true
       }
     ],
-    "images": [],
+    "images": [
+      {
+        "variant_id": {
+          "$oid": "f477dbbbea430d54cdaec9f1"
+        },
+        "image_path": "images/products/msi-man-hinh-ultragear-mock-24-inch-phien-ban-tieu-chuan/01-00928909_man_hinh_msi_pro_mp245_e14vl_01_f574114.png",
+        "sort_order": 1
+      },
+      {
+        "variant_id": {
+          "$oid": "f477dbbbea430d54cdaec9f1"
+        },
+        "image_path": "images/products/msi-man-hinh-ultragear-mock-24-inch-phien-ban-tieu-chuan/02-MSI_Pro_MP_245_E14_VL_1_c9c91918e3.webp",
+        "sort_order": 2
+      },
+      {
+        "variant_id": {
+          "$oid": "f477dbbbea430d54cdaec9f1"
+        },
+        "image_path": "images/products/msi-man-hinh-ultragear-mock-24-inch-phien-ban-tieu-chuan/03-MSI_Pro_MP_245_E14_VL_7_8a567f0669.png",
+        "sort_order": 3
+      }
+    ],
     "created_at": {
       "$date": "2026-12-04T00:00:00Z"
     },

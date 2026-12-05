@@ -52,10 +52,26 @@ export class ProductsService {
             sort = ProductSort.NEWEST, page = 1, limit = 12,
         } = query;
 
-        // Bộ lọc trên field có sẵn trong DB ($text phải nằm ở stage $match đầu tiên)
+        // Bộ lọc trên field có sẵn trong DB
         // eslint-disable-next-line @typescript-eslint/no-explicit-any
         const match: Record<string, any> = { status: true };
-        if (search) match.$text = { $search: search };
+        // Tìm theo tên sản phẩm lẫn từ khóa (tags, thương hiệu, danh mục): mỗi từ phải khớp ít nhất
+        // một trường, khớp một phần (vd. "lap" ra "Laptop"); không phân biệt hoa thường/dấu tiếng Việt.
+        const tokens = (search ?? '').trim().split(/\s+/).filter(Boolean).slice(0, 8);
+        if (tokens.length) {
+            match.$and = tokens.map((token) => {
+                const text = new RegExp(token.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'), 'i');
+                const folded = toSlug(token); // bỏ dấu: "máy" -> "may", khớp với slug
+                const conditions: Record<string, unknown>[] = [
+                    { name: text },
+                    { brand_name: text },
+                    { category_name: text },
+                    { tags: text },
+                ];
+                if (folded) conditions.push({ slug: new RegExp(folded.replace(/-/g, '-?'), 'i') });
+                return { $or: conditions };
+            });
+        }
         if (category) match.category_id = new Types.ObjectId(category);
         if (brand) match.brand_name = new RegExp(`^${brand.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}$`, 'i');
         if (rating !== undefined) match.avg_rating = { $gte: rating };
@@ -82,8 +98,8 @@ export class ProductsService {
         });
 
         const agg = this.productModel.aggregate<{ items: unknown[]; total: { count: number }[] }>(pipeline);
-        // Collation tiếng Việt cho sort A-Z/Z-A; $text không dùng chung được với collation
-        if (!search) agg.collation({ locale: 'vi' });
+        // Collation tiếng Việt cho sort A-Z/Z-A
+        agg.collation({ locale: 'vi' });
 
         const [result] = await agg;
         const total = result?.total[0]?.count ?? 0;

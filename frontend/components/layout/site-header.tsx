@@ -43,7 +43,7 @@ export function SiteHeader() {
             <input
               value={query}
               onChange={(event) => setQuery(event.target.value)}
-              placeholder="Tìm laptop, CPU, GPU, RAM..."
+              placeholder="Tìm theo tên sản phẩm hoặc từ khóa: laptop, CPU, GPU, RAM..."
               className="h-full min-w-0 flex-1 bg-transparent text-sm outline-none focus-visible:outline-none placeholder:text-text-muted"
               aria-label="Tìm kiếm sản phẩm"
             />
@@ -153,7 +153,7 @@ export function SiteHeader() {
             <input
               value={query}
               onChange={(event) => setQuery(event.target.value)}
-              placeholder="Tìm kiếm sản phẩm..."
+              placeholder="Tìm theo tên sản phẩm hoặc từ khóa..."
               aria-label="Tìm kiếm sản phẩm"
               className="h-11 min-w-0 flex-1 rounded-full bg-surface-muted px-5 text-sm outline-none focus-visible:outline-none focus:ring-2 focus:ring-primary/30"
             />

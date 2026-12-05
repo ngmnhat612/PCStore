@@ -332,7 +332,7 @@ export function ProductsBrowser({
           <Input
             value={queryInput}
             onChange={(e) => setQueryInput(e.target.value)}
-            placeholder="Tìm theo tên sản phẩm..."
+            placeholder="Tìm theo tên sản phẩm hoặc từ khóa (laptop, gaming, ASUS...)"
             aria-label="Tìm kiếm sản phẩm"
             className="pr-8"
           />

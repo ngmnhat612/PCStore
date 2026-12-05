@@ -62,12 +62,12 @@ services:
   # Vì vậy chỉ chạy tay, KHÔNG chạy trong mỗi lần deploy:
   #   docker compose -p pcstore -f docker-compose.prod.yml --profile seed run --rm seed
   seed:
-    profiles: ["seed"]
+    profiles: [ "seed" ]
     image: ghcr.io/${IMAGE_OWNER}/pcstore-seed:${IMAGE_TAG}
     env_file: .env
     environment:
       MONGODB_URI: mongodb://mongodb:27017/${MONGO_INITDB_DATABASE:-pcstore}
-    command: ["npm", "run", "seed"]
+    command: [ "npm", "run", "seed" ]
     depends_on:
       - mongodb
     restart: "no"
@@ -106,12 +106,17 @@ services:
     volumes:
       - uploads-data:/usr/share/nginx/uploads:ro
     depends_on:
+      # restart: true -> nginx tự restart khi các service này được tạo lại,
+      # tránh lỗi 502 do nginx giữ IP cũ của container
       nestjs-api:
         condition: service_healthy
+        restart: true
       nestjs-api-2:
         condition: service_healthy
+        restart: true
       nextjs-web:
         condition: service_started
+        restart: true
     networks:
       - pcstore_net
 

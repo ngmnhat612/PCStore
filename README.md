@@ -1,10 +1,10 @@
-# 🖥️ PCStore — E-Commerce Website
+# PCStore — E-Commerce Website
 
 Dự án web thương mại điện tử bán linh kiện máy tính, xây dựng với **NestJS**, **Next.js**, **MongoDB**, **Redis** và **Nginx**.
 
 ---
 
-## 📋 Yêu cầu
+## Yêu cầu
 
 | Công cụ | Phiên bản tối thiểu |
 |---|---|
@@ -15,7 +15,7 @@ Dự án web thương mại điện tử bán linh kiện máy tính, xây dựn
 
 ---
 
-## 🚀 Khởi chạy nhanh (Docker — khuyên dùng)
+## Khởi chạy bằng Docker
 
 ```bash
 # 1. Clone repository
@@ -39,7 +39,7 @@ docker compose down
 
 ---
 
-## 🌐 Địa chỉ truy cập
+## Địa chỉ truy cập
 
 | Dịch vụ | URL |
 |---|---|
@@ -49,7 +49,7 @@ docker compose down
 
 ---
 
-## 👤 Tài khoản mặc định
+## Tài khoản mặc định
 
 | Vai trò | Email | Mật khẩu |
 |---|---|---|
@@ -62,7 +62,7 @@ docker compose down
 
 ---
 
-## 🎟️ Mã giảm giá để thử nghiệm
+## Mã giảm giá để thử nghiệm
 
 | Mã | Giảm | Lượt tối đa |
 |---|---|---|
@@ -74,7 +74,7 @@ docker compose down
 
 ---
 
-## ⚙️ Cấu hình môi trường (`.env`)
+## Cấu hình môi trường (`.env`)
 
 Các biến quan trọng trong file `.env`:
 
@@ -91,36 +91,7 @@ Các biến quan trọng trong file `.env`:
 
 ---
 
-## 🛠️ Chạy thủ công (Development)
-
-### Backend (NestJS)
-
-```bash
-cd backend
-npm install
-
-# Tạo file .env trong thư mục backend (xem .env.example)
-# Đảm bảo MongoDB và Redis đang chạy
-
-npm run start:dev        # Chế độ watch (tự reload)
-# hoặc
-npm run start            # Chế độ bình thường
-```
-
-API mặc định chạy tại: http://localhost:3001
-
-### Frontend (Next.js)
-
-```bash
-cd frontend
-npm install
-
-npm run dev              # http://localhost:3000
-```
-
----
-
-## 🏗️ Kiến trúc dự án
+## Kiến trúc dự án
 
 ```
 PCStore/
@@ -156,25 +127,8 @@ PCStore/
 
 ---
 
-## 🔄 Seed dữ liệu thủ công
+## Lưu ý khác
 
-Nếu cần nạp lại dữ liệu mẫu (50 sản phẩm, 2 user, 1 admin, 5 mã giảm giá):
-
-```bash
-cd backend
-npm run seed
-```
-
----
-
-## 🔐 Đăng nhập Google
-
-Chức năng đăng nhập Google đang ở chế độ **Testing** (chỉ chạy được trên localhost, chỉ tài khoản có trong danh sách Test users). Nếu không dùng được, hãy đăng nhập bằng email và mật khẩu ở bảng tài khoản trên.
-
----
-
-## 📝 Lưu ý khác
-
-- Backend dùng JWT + MongoDB, **không lưu session trong RAM** → có thể scale nhiều instance (docker-compose chạy 2 instance mặc định).
+- Backend dùng JWT + MongoDB, **không lưu session trong RAM**, do đó có thể scale nhiều instance (docker-compose chạy 2 instance mặc định).
 - Sau khi sửa `.env`, cần chạy lại: `docker compose up -d --force-recreate`
 - Xem API docs đầy đủ tại: http://localhost/api/docs

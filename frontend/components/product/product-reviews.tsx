@@ -114,6 +114,8 @@ export function ProductReviews({
   const [guestName, setGuestName] = useState("");
   const [comment, setComment] = useState("");
   const [submittingComment, setSubmittingComment] = useState(false);
+  // Khóa đồng bộ: chặn gửi 2 lần khi 2 sự kiện submit đến trước khi state kịp cập nhật
+  const commentLock = useRef(false);
 
   // Rating form (logged-in users only)
   const [hoverStar, setHoverStar] = useState(0);
@@ -122,11 +124,23 @@ export function ProductReviews({
   const [submittingRating, setSubmittingRating] = useState(false);
   const [ratingSubmitted, setRatingSubmitted] = useState(false);
 
+  // Các id review đã có trong danh sách. Một review mới có thể đến 2 đường (response HTTP và
+  // sự kiện socket review:new, kể cả với chính người gửi) nên phải chống trùng ở một chỗ duy nhất.
+  const knownIds = useRef<Set<string>>(new Set());
+
+  const addReview = useCallback((r: Review) => {
+    if (knownIds.current.has(r.id)) return;
+    knownIds.current.add(r.id);
+    setReviews((prev) => [r, ...prev]);
+    setTotal((t) => t + 1);
+  }, []);
+
   // Reset everything when product changes
   const prevProductId = useRef(productId);
   useEffect(() => {
     if (prevProductId.current !== productId) {
       prevProductId.current = productId;
+      knownIds.current = new Set();
       setReviews([]);
       setPage(1);
       setTotalPages(1);
@@ -148,6 +162,7 @@ export function ProductReviews({
       setListError(null);
       try {
         const res = await fetchReviews(productId, { page: p, limit: LIMIT });
+        knownIds.current = new Set(res.items.map((r) => r.id));
         setReviews(res.items);
         setTotalPages(res.totalPages);
         setTotal(res.total);
@@ -206,12 +221,7 @@ export function ProductReviews({
         created_at: review.created_at,
       });
 
-      setReviews((prev) => {
-        // Tránh thêm trùng lặp
-        if (prev.some((r) => r.id === mapped.id)) return prev;
-        return [mapped, ...prev];
-      });
-      setTotal((t) => t + 1);
+      addReview(mapped); // đã chống trùng
     }
 
     // Listener: rating tổng hợp cập nhật
@@ -233,7 +243,7 @@ export function ProductReviews({
         leaveProductRoom(sock, productId);
       }
     };
-  }, [productId]); // chạy lại khi đổi sản phẩm
+  }, [productId, addReview]); // chạy lại khi đổi sản phẩm
 
   // Submit guest comment (no login required, no rating)
   async function handleSubmitComment(e: React.FormEvent) {
@@ -248,15 +258,15 @@ export function ProductReviews({
       toast("Lỗi", "Vui lòng nhập tên của bạn.", "error");
       return;
     }
+    if (commentLock.current) return;
+    commentLock.current = true;
     setSubmittingComment(true);
     try {
       const res = await createReview(productId, {
         comment: trimmedComment,
         guest_name: trimmedName,
       });
-      const newReview = mapReview(res);
-      setReviews((prev) => [newReview, ...prev]);
-      setTotal((t) => t + 1);
+      addReview(mapReview(res));
       setComment("");
       setGuestName("");
       toast("Đã gửi bình luận", "Cảm ơn bạn đã để lại nhận xét.", "success");
@@ -267,6 +277,7 @@ export function ProductReviews({
           : "Không gửi được bình luận. Vui lòng thử lại.";
       toast("Lỗi", msg, "error");
     } finally {
+      commentLock.current = false;
       setSubmittingComment(false);
     }
   }
@@ -286,9 +297,7 @@ export function ProductReviews({
       if (trimmedRatingComment) payload.comment = trimmedRatingComment;
 
       const res = await createReview(productId, payload);
-      const newReview = mapReview(res);
-      setReviews((prev) => [newReview, ...prev]);
-      setTotal((t) => t + 1);
+      addReview(mapReview(res));
 
       if (res.product_rating) {
         setAvgRating(res.product_rating.avg_rating);

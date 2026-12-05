@@ -2,6 +2,7 @@ import { Module } from '@nestjs/common';
 import { MongooseModule } from '@nestjs/mongoose';
 import { CartModule } from '../cart/cart.module';
 import { DiscountsModule } from '../discounts/discounts.module';
+import { GatewayModule } from '../gateway/gateway.module';
 import { MailModule } from '../mail/mail.module';
 import { ProductsModule } from '../products/products.module';
 import { Settings, SettingsSchema } from '../settings/schemas/settings.schema';
@@ -27,6 +28,7 @@ import { Order, OrderSchema } from './schemas/order.schema';
         ProductsModule,  // export MongooseModule → model Product
         DiscountsModule, // export DiscountsService
         MailModule,      // export MailService (email xác nhận đơn)
+        GatewayModule,   // export AppGateway (báo giỏ đã đổi sau khi đặt hàng)
     ],
     controllers: [CheckoutController, OrdersController, AdminOrdersController, AdminStatsController],
     providers: [CheckoutService, OrdersService, AdminOrdersService, AdminStatsService],

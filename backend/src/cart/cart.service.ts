@@ -142,7 +142,10 @@ export class CartService {
     private async finish(owner: CartOwnerInfo, cart: CartDocument | null) {
         const view = await this.buildView(cart);
         try {
-            this.gateway.emitCartUpdated(owner.userId, owner.sessionId, view.items);
+            this.gateway.emitCartUpdated(owner.userId, owner.sessionId, view.items, {
+                total_quantity: view.total_quantity,
+                subtotal: view.subtotal,
+            });
         } catch (err: any) {
             this.logger.warn(`Không phát được cart:updated: ${err?.message}`);
         }

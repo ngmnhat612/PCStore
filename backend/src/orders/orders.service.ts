@@ -1,9 +1,10 @@
-import { BadRequestException, ConflictException, Injectable, Logger, NotFoundException } from '@nestjs/common';
+import { BadRequestException, ConflictException, Injectable, Logger, NotFoundException, Optional } from '@nestjs/common';
 import { InjectModel } from '@nestjs/mongoose';
 import { Model, Types } from 'mongoose';
 import { CartOwnerInfo } from '../cart/cart-owner.decorator';
 import { Cart, CartDocument } from '../cart/schemas/cart.schema';
 import { DiscountsService } from '../discounts/discounts.service';
+import { AppGateway } from '../gateway/app.gateway';
 import { MailService } from '../mail/mail.service';
 import { Product, ProductDocument } from '../products/schemas/product.schema';
 import { User, UserDocument } from '../users/schemas/user.schema';
@@ -24,6 +25,8 @@ export class OrdersService {
         private readonly checkoutService: CheckoutService,
         private readonly discountsService: DiscountsService,
         private readonly mailService: MailService,
+        // @Optional: unit test không cần dựng gateway
+        @Optional() private readonly gateway?: AppGateway,
     ) { }
 
     async create(owner: CartOwnerInfo, dto: CreateOrderDto) {
@@ -127,9 +130,9 @@ export class OrdersService {
                 this.logger.error(`Chưa cộng được ${calc.points_earned} điểm cho đơn ${order._id}: ${e?.message}`);
             }
         }
-        await this.removePurchasedFromCart(owner, calc.items.map((l) => l.variant_id)).catch((e: any) =>
-            this.logger.warn(`Không dọn được giỏ: ${e?.message}`),
-        );
+        await this.removePurchasedFromCart(owner, calc.items.map((l) => l.variant_id))
+            .then(() => this.gateway?.emitCartInvalidated(owner.userId, owner.sessionId)) // các tab khác tải lại giỏ
+            .catch((e: any) => this.logger.warn(`Không dọn được giỏ: ${e?.message}`));
 
         const saved = order.toObject();
 

@@ -1,13 +1,19 @@
 "use client";
 
 import Link from "next/link";
-import { useRouter } from "next/navigation";
+import { useRouter, useSearchParams } from "next/navigation";
 import { useState } from "react";
 import { AuthShell } from "@/components/auth/auth-shell";
 import { useApp } from "@/components/providers";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { apiClient, API_URL, ApiError } from "@/lib/api-client";
+
+const OAUTH_ERROR_MESSAGES: Record<string, string> = {
+  google_not_configured: "Đăng nhập Google chưa được bật trên hệ thống.",
+  google_failed: "Đăng nhập Google thất bại. Vui lòng thử lại.",
+  banned: "Tài khoản của bạn đã bị khóa.",
+};
 
 export default function LoginPage() {
   const [email, setEmail] = useState("");
@@ -18,6 +24,14 @@ export default function LoginPage() {
 
   const { signIn } = useApp();
   const router = useRouter();
+  const searchParams = useSearchParams();
+
+  // Lỗi trả về từ OAuth callback (?error=...)
+  const oauthError = searchParams.get("error");
+  const oauthErrorMsg =
+    oauthError && oauthError !== "google_cancelled"
+      ? (OAUTH_ERROR_MESSAGES[oauthError] ?? "Đăng nhập Google thất bại. Vui lòng thử lại.")
+      : null;
 
   async function submit(event: React.FormEvent<HTMLFormElement>) {
     event.preventDefault();
@@ -110,6 +124,13 @@ export default function LoginPage() {
           {loading ? "Đang đăng nhập…" : "Đăng nhập"}
         </Button>
       </form>
+
+      {/* Lỗi OAuth Google (hiển thị bên dưới form, trên nút Google) */}
+      {oauthErrorMsg && (
+        <div className="mt-4 rounded-lg border border-danger/30 bg-danger/5 px-4 py-3">
+          <p className="text-sm text-danger">{oauthErrorMsg}</p>
+        </div>
+      )}
 
       <div className="my-5 flex items-center gap-3 text-xs text-text-muted">
         <span className="h-px flex-1 bg-border" />HOẶC<span className="h-px flex-1 bg-border" />

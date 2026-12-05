@@ -201,6 +201,74 @@ export function mapOrder(api: ApiOrder): Order {
 }
 
 // ---------------------------------------------------------------------------
+// Raw response shapes — khớp ĐÚNG những gì backend (OrdersService) trả về
+// ---------------------------------------------------------------------------
+
+type RawOrderSummary = {
+  _id: string;
+  total: number;
+  current_status: number;
+  item_count: number;
+  first_item: { product_name: string; image_path?: string | null } | null;
+  created_at: string;
+};
+
+type RawOrderListResponse = {
+  items: RawOrderSummary[];
+  page: number;
+  limit?: number;
+  total: number;
+  totalPages: number;
+};
+
+type RawOrder = {
+  _id: string;
+  guest_email?: string;
+  coupon_code?: string | null;
+  loyalty_points_used?: number;
+  loyalty_points_earned?: number;
+  items: {
+    variant_id: string;
+    product_name: string;
+    variant_name?: string;
+    color?: string;
+    size?: string;
+    image_path?: string | null;
+    quantity: number;
+    unit_price: number;
+    total_price: number;
+  }[];
+  shipping: {
+    recipient_name: string;
+    phone: string;
+    address_line: string;
+    city?: string;
+  };
+  subtotal: number;
+  shipping_charge: number;
+  vat: number;
+  discount_amount?: number;
+  total: number;
+  current_status: number;
+  status_history?: { status: number; changed_at: string }[];
+  created_at: string;
+};
+
+function mapSummary(o: RawOrderSummary): OrderSummary {
+  return {
+    _id: o._id,
+    current_status: o.current_status ?? 1,
+    item_count: o.item_count ?? 0,
+    total: o.total,
+    final_total: o.total,
+    created_at: o.created_at,
+    first_item: o.first_item
+      ? { product_name: o.first_item.product_name, image_path: o.first_item.image_path ?? null }
+      : undefined,
+  };
+}
+
+// ---------------------------------------------------------------------------
 // API functions
 // ---------------------------------------------------------------------------
 
@@ -215,117 +283,102 @@ export async function fetchMyOrders(
 ): Promise<OrderListResponse> {
   let page = 1;
   let pageLimit = limit ?? 10;
-  let status: string | undefined;
 
   if (typeof queryOrPage === "number") {
     page = queryOrPage;
   } else if (queryOrPage) {
     page = queryOrPage.page ?? 1;
     pageLimit = queryOrPage.limit ?? 10;
-    status = queryOrPage.status;
   }
 
-  const params: Record<string, string | number> = { page, limit: pageLimit };
-  if (status) params.status = status;
-
-  const res = await apiClient.get<{ items: ApiOrder[]; page: number; total: number; totalPages: number }>(
-    "/orders",
-    { params },
-  );
+  const res = await apiClient.get<RawOrderListResponse>("/orders", {
+    params: { page, limit: pageLimit },
+  });
   return {
-    items: (res.data.items ?? []).map((api) => ({
-      _id: api._id,
-      current_status: Number(api.status) || 1,
-      item_count: api.items?.length ?? 0,
-      final_total: api.final_total,
-      total: api.final_total,
-      created_at: api.created_at,
-      first_item: api.items?.[0]
-        ? { product_name: api.items[0].product_name, image_path: api.items[0].image_path ?? null }
-        : undefined,
-    })),
+    items: (res.data.items ?? []).map(mapSummary),
     page: res.data.page,
     total: res.data.total,
     totalPages: res.data.totalPages,
   };
 }
 
-/** GET /orders/:id — chi tiết đơn (tên cũ, giữ tương thích) */
+/** Giữ lại cho tương thích: tương đương fetchMyOrders(page, limit) */
+export async function fetchMyOrdersPage(page = 1, limit = 10): Promise<OrderListResponse> {
+  return fetchMyOrders(page, limit);
+}
+
+/** GET /orders/:id — chi tiết đơn (dùng bởi order-detail-client) */
+export async function fetchMyOrderById(id: string): Promise<OrderDetail> {
+  const { data: o } = await apiClient.get<RawOrder>(`/orders/${id}`);
+  return {
+    _id: o._id,
+    current_status: o.current_status ?? 1,
+    status_history: (o.status_history ?? []).map((h) => ({
+      status: Number(h.status),
+      changed_at: h.changed_at,
+    })),
+    items: (o.items ?? []).map((i) => ({
+      variant_id: String(i.variant_id),
+      product_name: i.product_name,
+      variant_name: i.variant_name,
+      color: i.color,
+      size: i.size,
+      image_path: i.image_path ?? null,
+      quantity: i.quantity,
+      unit_price: i.unit_price,
+      total_price: i.total_price,
+    })),
+    shipping: {
+      full_name: o.shipping?.recipient_name ?? "",
+      recipient_name: o.shipping?.recipient_name ?? "",
+      phone: o.shipping?.phone ?? "",
+      address_line: o.shipping?.address_line ?? "",
+      city: o.shipping?.city,
+    },
+    guest_email: o.guest_email,
+    subtotal: o.subtotal,
+    vat: o.vat ?? 0,
+    shipping_charge: o.shipping_charge ?? 0,
+    discount_amount: o.discount_amount ?? 0,
+    coupon_code: o.coupon_code ?? undefined,
+    loyalty_points_used: o.loyalty_points_used ?? 0,
+    loyalty_points_earned: o.loyalty_points_earned ?? 0,
+    total: o.total,
+    final_total: o.total,
+    created_at: o.created_at,
+  };
+}
+
+/** GET /orders/:id — tên cũ, giữ tương thích (không còn nơi nào dùng) */
 export async function fetchMyOrder(id: string): Promise<Order | null> {
   try {
-    const res = await apiClient.get<ApiOrder>(`/orders/${id}`);
-    return mapOrder(res.data);
+    const d = await fetchMyOrderById(id);
+    return {
+      id: d._id,
+      orderCode: d._id,
+      status: String(d.current_status),
+      lines: d.items.map((i) => ({
+        productId: "",
+        variantId: i.variant_id,
+        name: i.product_name,
+        variantLabel: i.variant_name,
+        quantity: i.quantity,
+        price: i.unit_price,
+        image: i.image_path ?? undefined,
+      })),
+      shippingAddress: {
+        full_name: d.shipping.recipient_name,
+        phone: d.shipping.phone,
+        address_line: d.shipping.address_line,
+        city: d.shipping.city,
+      },
+      subtotal: d.subtotal,
+      discountAmount: d.discount_amount,
+      total: d.total,
+      statusHistory: d.status_history.map((h) => ({ status: String(h.status), time: h.changed_at })),
+      createdAt: d.created_at,
+    };
   } catch {
     return null;
   }
-}
-
-/** GET /orders/:id — alias dùng bởi order-detail-client */
-export async function fetchMyOrderById(id: string): Promise<OrderDetail> {
-  const res = await apiClient.get<ApiOrder>(`/orders/${id}`);
-  const api = res.data;
-  return {
-    _id: api._id,
-    current_status: Number(api.status) || 1,
-    status_history: (api.status_history ?? []).map((h) => ({
-      status: Number(h.status),
-      changed_at: h.updated_at,
-      note: h.note,
-    })),
-    items: (api.items ?? []).map((item) => ({
-      variant_id: String(item.variant_id),
-      product_name: item.product_name,
-      variant_name: item.variant_name,
-      image_path: item.image_path ?? null,
-      quantity: item.quantity,
-      unit_price: item.price,
-      total_price: item.price * item.quantity,
-    })),
-    shipping: {
-      full_name: api.shipping_address?.full_name ?? "",
-      recipient_name: api.shipping_address?.full_name ?? "",
-      phone: api.shipping_address?.phone ?? "",
-      address_line: api.shipping_address?.address_line ?? "",
-      city: api.shipping_address?.city,
-      note: api.shipping_address?.note,
-    },
-    subtotal: api.subtotal,
-    vat: 0,
-    shipping_charge: 0,
-    discount_amount: api.discount_amount ?? 0,
-    loyalty_points_used: 0,
-    loyalty_points_earned: 0,
-    total: api.final_total,
-    final_total: api.final_total,
-    payment_method: api.payment_method,
-    created_at: api.created_at,
-  };
-}
-
-// fetchMyOrders overload nhận (page, limit) dùng bởi orders-list-client
-// (giữ chữ ký gốc, thêm overload thuận tiện)
-export async function fetchMyOrdersPage(
-  page = 1,
-  limit = 10,
-): Promise<OrderListResponse> {
-  const res = await apiClient.get<{ items: ApiOrder[]; page: number; total: number; totalPages: number }>(
-    "/orders",
-    { params: { page, limit } },
-  );
-  return {
-    items: res.data.items.map((api) => ({
-      _id: api._id,
-      total: api.final_total,
-      current_status: Number(api.status) || 1,
-      item_count: api.items?.length ?? 0,
-      final_total: api.final_total,
-      created_at: api.created_at,
-      first_item: api.items?.[0]
-        ? { product_name: api.items[0].product_name, image_path: api.items[0].image_path }
-        : undefined,
-    })),
-    page: res.data.page,
-    total: res.data.total,
-    totalPages: res.data.totalPages,
-  };
 }

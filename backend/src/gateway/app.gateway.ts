@@ -79,8 +79,20 @@ export class AppGateway implements OnGatewayConnection, OnGatewayDisconnect {
     this.server.to(`product:${productId}`).emit('rating:updated', { productId, avg_rating, review_count });
   }
 
-  emitCartUpdated(userId: string | null, sessionId: string | null, items: any[]) {
+  // totals (tùy chọn): để client không phải tự tính lại tổng
+  emitCartUpdated(
+    userId: string | null,
+    sessionId: string | null,
+    items: any[],
+    totals?: { total_quantity: number; subtotal: number },
+  ) {
     const room = userId ? `cart:user:${userId}` : `cart:session:${sessionId}`;
-    this.server.to(room).emit('cart:updated', { items });
+    this.server.to(room).emit('cart:updated', { items, ...totals });
+  }
+
+  // Giỏ bị đổi từ nơi khác (vd: đặt hàng xong dọn giỏ): báo client tải lại GET /cart
+  emitCartInvalidated(userId: string | null, sessionId: string | null) {
+    const room = userId ? `cart:user:${userId}` : `cart:session:${sessionId}`;
+    this.server.to(room).emit('cart:invalidate', {});
   }
 }

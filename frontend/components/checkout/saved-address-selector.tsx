@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useState } from "react";
 import { apiClient, ApiError } from "@/lib/api-client";
 import { Button } from "@/components/ui/button";
 
@@ -45,21 +45,23 @@ export function SavedAddressSelector({
   onManual: () => void;
 }) {
   const [state, setState] = useState<LoadState>({ status: "loading" });
-  const fetchedRef = useRef(false);
 
   useEffect(() => {
-    // Guard: only fetch once even under React Strict Mode double-invoke
-    if (fetchedRef.current) return;
-    fetchedRef.current = true;
-
+    // Cờ `cancelled` đã đủ để tránh setState sau khi unmount.
+    // Không dùng ref chặn gọi lần 2: React Strict Mode (next dev) chạy effect 2 lần
+    // (mount → cleanup → mount); nếu chặn lần 2 thì kết quả lần 1 bị bỏ do cancelled=true
+    // và danh sách địa chỉ sẽ treo mãi ở trạng thái "loading".
     let cancelled = false;
 
     apiClient
       .get<{ items: SavedAddress[] }>("/users/me/addresses")
       .then((res) => {
-        if (!cancelled) {
-          setState({ status: "done", items: res.data.items ?? [] });
-        }
+        if (cancelled) return;
+        const items = res.data.items ?? [];
+        setState({ status: "done", items });
+        // Tự chọn địa chỉ mặc định để điền sẵn form
+        const def = items.find((a) => a.is_default);
+        if (def && !selectedId) onSelect(def);
       })
       .catch((err: unknown) => {
         if (cancelled) return;
@@ -80,6 +82,7 @@ export function SavedAddressSelector({
     return () => {
       cancelled = true;
     };
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
   // ── Loading ──

@@ -317,7 +317,7 @@ export default function CouponsPage() {
       {/* ── Edit modal ── */}
       {editCoupon && (
         <div className="fixed inset-0 z-40 flex items-center justify-center bg-black/40">
-          <div className="bg-surface-card rounded-xl shadow-xl w-full max-w-sm p-6 space-y-4">
+          <div className="bg-white rounded-xl shadow-xl w-full max-w-sm p-6 space-y-4">
             <div className="flex items-center justify-between">
               <h2 className="text-lg font-bold text-secondary">Sửa mã <span className="font-mono">{editCoupon.code}</span></h2>
               <button onClick={() => setEditCoupon(null)} className="text-text-muted hover:text-secondary"><X size={18}/></button>
@@ -360,7 +360,7 @@ export default function CouponsPage() {
       {/* ── Orders modal ── */}
       {ordersFor && (
         <div className="fixed inset-0 z-40 flex items-start justify-center bg-black/40 overflow-y-auto py-8">
-          <div className="bg-surface-card rounded-xl shadow-xl w-full max-w-2xl mx-4 p-6 space-y-4">
+          <div className="bg-white rounded-xl shadow-xl w-full max-w-2xl mx-4 p-6 space-y-4">
             <div className="flex items-center justify-between">
               <h2 className="text-lg font-bold text-secondary">
                 Đơn đã dùng mã <span className="font-mono">{ordersFor.code}</span>

@@ -59,14 +59,14 @@ export default function AdminLayout({
   // Đang xác minh: hiển thị loading skeleton, không render nội dung
   if (verified !== true) {
     return (
-      <div className="flex min-h-screen bg-background items-center justify-center">
+      <div className="flex h-screen bg-background items-center justify-center">
         <div className="text-text-muted text-sm animate-pulse">Đang xác minh quyền truy cập…</div>
       </div>
     );
   }
 
   return (
-    <div className="flex min-h-screen bg-background">
+    <div className="flex h-screen overflow-hidden bg-background">
       <AdminSidebar />
       <main className="flex-1 overflow-auto">
         <div className="p-6">{children}</div>

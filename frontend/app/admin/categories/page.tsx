@@ -2,9 +2,12 @@
 
 import { useEffect, useState } from "react";
 import { adminFetch } from "@/lib/admin-auth";
+import { Pagination } from "@/components/ui/pagination";
 import { Plus, Pencil, Trash2, Search, X, Check } from "lucide-react";
 
 const API = process.env.NEXT_PUBLIC_API_URL ?? "http://localhost/api";
+
+const PAGE_SIZE = 10;
 
 interface Category {
   _id: string;
@@ -16,6 +19,7 @@ export default function CategoriesPage() {
   const [categories, setCategories] = useState<Category[]>([]);
   const [loading, setLoading] = useState(true);
   const [search, setSearch] = useState("");
+  const [page, setPage] = useState(1);
 
   // Add modal
   const [showAdd, setShowAdd] = useState(false);
@@ -135,6 +139,9 @@ export default function CategoriesPage() {
   const filtered = categories.filter((c) =>
     c.name.toLowerCase().includes(search.toLowerCase()),
   );
+  const totalPages = Math.ceil(filtered.length / PAGE_SIZE);
+  const currentPage = Math.min(page, Math.max(totalPages, 1));
+  const pageItems = filtered.slice((currentPage - 1) * PAGE_SIZE, currentPage * PAGE_SIZE);
 
   return (
     <div className="space-y-4">
@@ -170,7 +177,7 @@ export default function CategoriesPage() {
         />
         <input
           value={search}
-          onChange={(e) => setSearch(e.target.value)}
+          onChange={(e) => { setSearch(e.target.value); setPage(1); }}
           placeholder="Tìm theo tên danh mục…"
           aria-label="Tìm kiếm danh mục"
           className="select-control pl-9"
@@ -241,7 +248,7 @@ export default function CategoriesPage() {
                 </td>
               </tr>
             ) : (
-              filtered.map((cat) => (
+              pageItems.map((cat) => (
                 <tr key={cat._id} className="hover:bg-surface-muted transition-colors">
                   {/* Name cell — inline edit */}
                   <td className="px-4 py-3 font-medium text-secondary">
@@ -311,6 +318,15 @@ export default function CategoriesPage() {
           </tbody>
         </table>
       </div>
+
+      <Pagination
+        page={currentPage}
+        totalPages={totalPages}
+        total={filtered.length}
+        itemLabel="danh mục"
+        className="mt-0"
+        onPageChange={setPage}
+      />
     </div>
   );
 }

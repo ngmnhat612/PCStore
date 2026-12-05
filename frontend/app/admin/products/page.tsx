@@ -1,10 +1,12 @@
 "use client";
 
-import { useCallback, useEffect, useMemo, useState } from "react";
+import { useCallback, useEffect, useState } from "react";
 import Link from "next/link";
 import { adminFetch } from "@/lib/admin-auth";
+import { Pagination } from "@/components/ui/pagination";
 import { Plus, Pencil, Trash2, Search, RefreshCw } from "lucide-react";
 
+const PAGE_SIZE = 10;
 const API = process.env.NEXT_PUBLIC_API_URL ?? "http://localhost:3001/api";
 
 type ProductVariant = {
@@ -45,6 +47,10 @@ export default function ProductsPage() {
   const [loading, setLoading] = useState(true);
   const [loadError, setLoadError] = useState("");
   const [search, setSearch] = useState("");
+  const [debouncedSearch, setDebouncedSearch] = useState("");
+  const [page, setPage] = useState(1);
+  const [totalPages, setTotalPages] = useState(0);
+  const [totalItems, setTotalItems] = useState(0);
   const [deleting, setDeleting] = useState<string | null>(null);
   const [actionError, setActionError] = useState("");
 
@@ -52,7 +58,9 @@ export default function ProductsPage() {
     setLoading(true);
     setLoadError("");
     try {
-      const response = await adminFetch(`${API}/admin/products?limit=100`);
+      const params = new URLSearchParams({ page: String(page), limit: String(PAGE_SIZE) });
+      if (debouncedSearch) params.set("search", debouncedSearch);
+      const response = await adminFetch(`${API}/admin/products?${params}`);
       const data: unknown = await response.json().catch(() => null);
       if (!response.ok) throw new Error(readMessage(data, "Không thể tải danh sách sản phẩm."));
 
@@ -67,24 +75,30 @@ export default function ProductsPage() {
               ? body.data.items ?? []
               : [];
       setProducts(items);
+      const meta = body && !Array.isArray(body) ? (body as { total?: number; totalPages?: number }) : {};
+      setTotalItems(meta.total ?? items.length);
+      setTotalPages(meta.totalPages ?? (items.length ? 1 : 0));
     } catch (error) {
       setLoadError(error instanceof Error ? error.message : "Không thể tải danh sách sản phẩm.");
     } finally {
       setLoading(false);
     }
-  }, []);
+  }, [page, debouncedSearch]);
+
+  // Tìm kiếm phía server, chờ 400ms sau khi ngừng gõ rồi quay về trang 1
+  useEffect(() => {
+    const timer = setTimeout(() => {
+      setDebouncedSearch(search.trim());
+      setPage(1);
+    }, 400);
+    return () => clearTimeout(timer);
+  }, [search]);
 
   useEffect(() => {
     void loadProducts();
   }, [loadProducts]);
 
-  const filtered = useMemo(() => {
-    const keyword = search.trim().toLocaleLowerCase("vi-VN");
-    if (!keyword) return products;
-    return products.filter((product) =>
-      `${product.name} ${product.brand_name ?? ""}`.toLocaleLowerCase("vi-VN").includes(keyword),
-    );
-  }, [products, search]);
+  const filtered = products;
 
   async function handleDelete(product: Product) {
     const accepted = window.confirm(
@@ -166,7 +180,7 @@ export default function ProductsPage() {
               </tr>
             ) : filtered.length === 0 ? (
               <tr><td colSpan={8} className="py-12 text-center text-text-muted">
-                {products.length === 0 ? "Chưa có sản phẩm nào." : "Không tìm thấy sản phẩm phù hợp."}
+                {debouncedSearch ? "Không tìm thấy sản phẩm phù hợp." : "Chưa có sản phẩm nào."}
               </td></tr>
             ) : filtered.map((product) => {
               const variants = product.variants ?? [];
@@ -212,7 +226,15 @@ export default function ProductsPage() {
           </tbody>
         </table>
       </div>
-      <p className="text-xs text-text-muted">Đang hiển thị {filtered.length} / {products.length} sản phẩm đã tải. Tổng tồn kho được tính trên các variant đang bán.</p>
+      <Pagination
+        page={page}
+        totalPages={totalPages}
+        total={totalItems}
+        itemLabel="sản phẩm"
+        className="mt-0"
+        onPageChange={setPage}
+      />
+      <p className="text-xs text-text-muted">Tổng tồn kho được tính trên các variant đang bán.</p>
     </div>
   );
 }

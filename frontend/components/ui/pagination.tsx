@@ -38,12 +38,15 @@ export function Pagination({
   page,
   totalPages,
   total,
+  itemLabel = "sản phẩm",
   onPageChange,
   className = "",
 }: {
   page: number;
   totalPages: number;
   total?: number;
+  /** Đơn vị hiển thị cạnh tổng số, ví dụ "đơn hàng" */
+  itemLabel?: string;
   onPageChange: (page: number) => void;
   className?: string;
 }) {
@@ -60,7 +63,7 @@ export function Pagination({
         {" / "}
         <span className="font-semibold text-secondary">{totalPages}</span>
         {total !== undefined && (
-          <> · <span className="font-semibold text-secondary">{total}</span> sản phẩm</>
+          <> · <span className="font-semibold text-secondary">{total}</span> {itemLabel}</>
         )}
       </p>
 

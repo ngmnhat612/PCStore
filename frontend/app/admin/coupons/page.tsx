@@ -2,7 +2,8 @@
 
 import { useEffect, useState, useCallback } from "react";
 import { adminFetch } from "@/lib/admin-auth";
-import { Plus, Trash2, Pencil, List, X, Check, ChevronLeft, ChevronRight } from "lucide-react";
+import { Pagination } from "@/components/ui/pagination";
+import { Plus, Trash2, Pencil, List, X, Check } from "lucide-react";
 
 const API = process.env.NEXT_PUBLIC_API_URL ?? "http://localhost/api";
 
@@ -298,21 +299,14 @@ export default function CouponsPage() {
       </div>
 
       {/* Pagination */}
-      {pagination.totalPages > 1 && (
-        <div className="flex items-center justify-between text-sm">
-          <span className="text-text-muted">Trang {pagination.page} / {pagination.totalPages}</span>
-          <div className="flex gap-1">
-            <button onClick={() => load(pagination.page - 1)} disabled={pagination.page <= 1}
-              className="p-1.5 rounded-control border border-border hover:bg-surface-muted disabled:opacity-40">
-              <ChevronLeft size={15} />
-            </button>
-            <button onClick={() => load(pagination.page + 1)} disabled={pagination.page >= pagination.totalPages}
-              className="p-1.5 rounded-control border border-border hover:bg-surface-muted disabled:opacity-40">
-              <ChevronRight size={15} />
-            </button>
-          </div>
-        </div>
-      )}
+      <Pagination
+        page={pagination.page}
+        totalPages={pagination.totalPages}
+        total={pagination.total}
+        itemLabel="mã giảm giá"
+        className="mt-0"
+        onPageChange={(p) => load(p)}
+      />
 
       {/* ── Edit modal ── */}
       {editCoupon && (
@@ -419,23 +413,14 @@ export default function CouponsPage() {
             )}
 
             {/* Orders pagination */}
-            {ordersPag.totalPages > 1 && (
-              <div className="flex items-center justify-between text-sm">
-                <span className="text-text-muted">Trang {ordersPag.page} / {ordersPag.totalPages}</span>
-                <div className="flex gap-1">
-                  <button onClick={() => loadOrders(ordersFor, ordersPag.page - 1)}
-                    disabled={ordersPag.page <= 1}
-                    className="p-1.5 rounded-control border border-border hover:bg-surface-muted disabled:opacity-40">
-                    <ChevronLeft size={15} />
-                  </button>
-                  <button onClick={() => loadOrders(ordersFor, ordersPag.page + 1)}
-                    disabled={ordersPag.page >= ordersPag.totalPages}
-                    className="p-1.5 rounded-control border border-border hover:bg-surface-muted disabled:opacity-40">
-                    <ChevronRight size={15} />
-                  </button>
-                </div>
-              </div>
-            )}
+            <Pagination
+              page={ordersPag.page}
+              totalPages={ordersPag.totalPages}
+              total={ordersPag.total}
+              itemLabel="đơn hàng"
+              className="mt-2"
+              onPageChange={(p) => loadOrders(ordersFor, p)}
+            />
           </div>
         </div>
       )}

@@ -3,11 +3,13 @@
 import { useCallback, useEffect, useMemo, useState } from "react";
 import Link from "next/link";
 import { adminFetch } from "@/lib/admin-auth";
+import { Pagination } from "@/components/ui/pagination";
 import { AlertTriangle, PackageX, RefreshCw, Save, Search, Boxes } from "lucide-react";
 
 const API = process.env.NEXT_PUBLIC_API_URL ?? "http://localhost:3001/api";
 /** Variant có tồn kho <= ngưỡng này (và > 0) được coi là sắp hết hàng. */
 const LOW_STOCK_THRESHOLD = 5;
+const PAGE_SIZE = 20;
 
 type ApiVariant = {
   _id: string;
@@ -56,6 +58,7 @@ export default function InventoryPage() {
   const [actionError, setActionError] = useState("");
   const [search, setSearch] = useState("");
   const [filter, setFilter] = useState<Filter>("all");
+  const [page, setPage] = useState(1);
   /** Giá trị đang gõ, key = variantId; chỉ có khi khác tồn kho đã lưu. */
   const [drafts, setDrafts] = useState<Record<string, string>>({});
   const [savingKey, setSavingKey] = useState<string | null>(null);
@@ -128,6 +131,10 @@ export default function InventoryPage() {
       })
       .sort((a, b) => a.stock - b.stock || a.productName.localeCompare(b.productName, "vi"));
   }, [rows, search, filter]);
+
+  const totalPages = Math.ceil(visible.length / PAGE_SIZE);
+  const currentPage = Math.min(page, Math.max(totalPages, 1));
+  const pageRows = visible.slice((currentPage - 1) * PAGE_SIZE, currentPage * PAGE_SIZE);
 
   async function save(row: Row) {
     const raw = drafts[row.variantId];
@@ -206,7 +213,7 @@ export default function InventoryPage() {
           <Search size={16} className="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 text-text-muted" aria-hidden="true" />
           <input
             value={search}
-            onChange={(event) => setSearch(event.target.value)}
+            onChange={(event) => { setSearch(event.target.value); setPage(1); }}
             placeholder="Tìm theo sản phẩm, SKU, variant, danh mục…"
             aria-label="Tìm kiếm tồn kho"
             className="select-control pl-9"
@@ -216,7 +223,7 @@ export default function InventoryPage() {
           {FILTERS.map((item) => (
             <button
               key={item.id}
-              onClick={() => setFilter(item.id)}
+              onClick={() => { setFilter(item.id); setPage(1); }}
               className={`rounded-lg px-3 py-2 text-sm font-medium transition-colors ${filter === item.id ? "bg-primary text-white" : "bg-surface-muted text-text-secondary hover:bg-border"}`}
             >
               {item.label}
@@ -248,7 +255,7 @@ export default function InventoryPage() {
               <tr><td colSpan={6} className="py-10 text-center text-sm text-danger" role="alert">{loadError}</td></tr>
             ) : visible.length === 0 ? (
               <tr><td colSpan={6} className="py-12 text-center text-text-muted">Không có variant phù hợp.</td></tr>
-            ) : visible.map((row) => {
+            ) : pageRows.map((row) => {
               const draft = drafts[row.variantId];
               const dirty = draft !== undefined && draft !== String(row.stock);
               const badge =
@@ -295,6 +302,14 @@ export default function InventoryPage() {
           </tbody>
         </table>
       </div>
+      <Pagination
+        page={currentPage}
+        totalPages={totalPages}
+        total={visible.length}
+        itemLabel="variant"
+        className="mt-0"
+        onPageChange={setPage}
+      />
       <p className="text-xs text-text-muted">Sắp xếp theo tồn kho tăng dần để thấy hàng sắp hết trước. Thống kê chỉ tính variant đang bán của sản phẩm đang hiển thị.</p>
     </div>
   );

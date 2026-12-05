@@ -2,6 +2,7 @@
 
 import { useEffect, useState, useCallback } from "react";
 import { adminFetch } from "@/lib/admin-auth";
+import { Pagination } from "@/components/ui/pagination";
 import { Search, Ban, CheckCircle, Eye, Pencil, X, Check } from "lucide-react";
 
 const API = process.env.NEXT_PUBLIC_API_URL ?? "http://localhost/api";
@@ -252,31 +253,14 @@ export default function UsersPage() {
       </div>
 
       {/* Pagination */}
-      {pagination.totalPages > 1 && (
-        <div className="flex items-center justify-between text-sm">
-          <span className="text-text-muted">
-            Trang {pagination.page} / {pagination.totalPages} · {pagination.total} người dùng
-          </span>
-          <div className="flex gap-1">
-            <button
-              onClick={() => load(pagination.page - 1, search)}
-              disabled={pagination.page <= 1}
-              className="px-3 py-1.5 rounded-control border border-border text-text-secondary
-                         hover:bg-surface-muted disabled:opacity-40 transition-colors"
-            >
-              Trước
-            </button>
-            <button
-              onClick={() => load(pagination.page + 1, search)}
-              disabled={pagination.page >= pagination.totalPages}
-              className="px-3 py-1.5 rounded-control border border-border text-text-secondary
-                         hover:bg-surface-muted disabled:opacity-40 transition-colors"
-            >
-              Sau
-            </button>
-          </div>
-        </div>
-      )}
+      <Pagination
+        page={pagination.page}
+        totalPages={pagination.totalPages}
+        total={pagination.total}
+        itemLabel="người dùng"
+        className="mt-0"
+        onPageChange={(p) => load(p, search)}
+      />
 
       {/* Detail / Edit modal */}
       {detailUser && (

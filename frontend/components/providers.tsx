@@ -49,7 +49,7 @@ async function fetchMe(): Promise<Customer | null> {
     }>("/users/me");
     const d = res.data;
     return {
-      name: d.full_name ?? d.name,
+      name: d.full_name ?? d.name ?? "",
       email: d.email,
       points: d.loyalty_points ?? 0,
       address: d.address,

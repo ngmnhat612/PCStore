@@ -120,6 +120,13 @@ export class AdminProductsService {
             throw new ConflictException('Tên sản phẩm đã tồn tại (slug trùng)');
         }
 
+        // Ảnh nội bộ phải theo quy ước images/products/{slug}-{variant-slug}/NN-ten-file.ext
+        const images = dto.images.map((image, index) => ({
+            variant_id: null,
+            image_path: this.normalizeImagePath(image.image_path, slug),
+            sort_order: image.sort_order ?? index,
+        }));
+
         try {
             const created = await this.productModel.create({
                 category_id: category._id,
@@ -135,11 +142,7 @@ export class AdminProductsService {
                 status: dto.status ?? true,
                 variants,
                 // CreateImageDto chưa hỗ trợ gắn variant; ảnh tạo mới được lưu là ảnh chung.
-                images: dto.images.map((image, index) => ({
-                    variant_id: null,
-                    image_path: image.image_path.trim(),
-                    sort_order: image.sort_order ?? index,
-                })),
+                images,
             });
             return created.toObject();
         } catch (error: unknown) {
@@ -335,6 +338,26 @@ export class AdminProductsService {
                 'Mô tả cần tối thiểu 5 dòng (ngăn cách bằng ký tự xuống dòng)',
             );
         }
+    }
+
+    /**
+     * Quy ước giống seed: images/products/{slug}-{slug(variant_name)}/NN-ten-file.ext
+     * (không có dấu "/" ở đầu). URL http(s) bên ngoài được giữ nguyên.
+     */
+    private normalizeImagePath(raw: string, slug: string): string {
+        const path = raw.trim();
+        if (/^https?:\/\//i.test(path)) return path;
+        const relative = path.replace(/^\/+/, '');
+        const pattern = new RegExp(
+            `^images/products/${slug}-[a-z0-9]+(?:-[a-z0-9]+)*/[^/\\s]+\\.(?:jpe?g|png|webp|avif|gif|svg)$`,
+            'i',
+        );
+        if (!pattern.test(relative)) {
+            throw new BadRequestException(
+                `Đường dẫn ảnh "${raw}" phải có dạng images/products/${slug}-<tên-variant-dạng-slug>/<số>-<tên-file>.jpg`,
+            );
+        }
+        return relative;
     }
 
     private assertMinimumImages(images: { image_path: string }[] | undefined) {

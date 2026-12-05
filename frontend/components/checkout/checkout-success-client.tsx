@@ -51,13 +51,12 @@ type Order = {
 // Helpers
 // ---------------------------------------------------------------------------
 
-function resolveImage(path: string | null): string {
+function resolveImage(path: string | null | undefined): string {
   if (!path) return "/products/cpu.svg";
-  if (path.startsWith("http")) return path;
-  const base =
-    process.env.NEXT_PUBLIC_API_URL?.replace(/\/api$/, "") ||
-    "http://localhost:3001";
-  return `${base}${path}`;
+  if (/^https?:\/\//.test(path)) return path;
+  // Ảnh nằm trong frontend/public (không phục vụ từ backend); seed lưu path không có "/" đầu.
+  const base = process.env.NEXT_PUBLIC_IMAGE_BASE_URL?.replace(/\/$/, "") || "";
+  return `${base}${path.startsWith("/") ? path : `/${path}`}`;
 }
 
 const STATUS_LABELS: Record<number, string> = {
@@ -108,9 +107,8 @@ function Row({
 }) {
   return (
     <div
-      className={`flex items-center justify-between gap-3 py-2.5 text-sm ${
-        highlight ? "font-semibold text-secondary" : "text-text-secondary"
-      }`}
+      className={`flex items-center justify-between gap-3 py-2.5 text-sm ${highlight ? "font-semibold text-secondary" : "text-text-secondary"
+        }`}
     >
       <span>{label}</span>
       <span className="text-right">{value}</span>

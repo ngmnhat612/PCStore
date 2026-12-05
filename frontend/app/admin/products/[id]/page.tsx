@@ -258,7 +258,8 @@ export default function ProductEditPage() {
     if (skus.some((sku) => !sku)) return setError("Mỗi variant phải có SKU.");
     if (new Set(skus).size !== skus.length) return setError("SKU của các variant không được trùng nhau.");
 
-    for (const [index, variant] of form.variants.entries()) {
+    for (let index = 0; index < form.variants.length; index++) {
+      const variant = form.variants[index];
       if (!variant.variant_name.trim()) return setError(`Variant #${index + 1}: vui lòng nhập tên variant.`);
       if (!Number.isFinite(variant.selling_price) || variant.selling_price < 0) return setError(`Variant #${index + 1}: giá bán phải là số không âm.`);
       if (!Number.isInteger(variant.stock_quantity) || variant.stock_quantity < 0) return setError(`Variant #${index + 1}: tồn kho phải là số nguyên không âm.`);
@@ -429,7 +430,7 @@ export default function ProductEditPage() {
 
           <div className="grid grid-cols-1 gap-3 md:grid-cols-[minmax(0,1fr)_220px_auto]">
             <Field label="URL / đường dẫn ảnh">
-              <input value={newImagePath} onChange={(event) => setNewImagePath(event.target.value)} className={CTRL} placeholder="/images/products/product-1.jpg hoặc https://…" />
+              <input value={newImagePath} onChange={(event) => setNewImagePath(event.target.value)} className={CTRL} placeholder="images/products/{slug}-{variant}/01-ten-file.jpg hoặc https://…" />
             </Field>
             <Field label="Gắn với variant">
               <select value={newImageVariant} onChange={(event) => setNewImageVariant(event.target.value)} className={CTRL}>

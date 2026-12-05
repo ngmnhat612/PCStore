@@ -127,6 +127,13 @@ async function main() {
   await mongoose.connect(MONGODB_URI);
   console.log('✅ Connected to MongoDB');
 
+  // Chạy trong Docker mỗi lần `up`: bỏ qua nếu đã có dữ liệu để không xóa dữ liệu thật.
+  if (process.env.SEED_FORCE !== 'true' && (await Product.countDocuments()) > 0) {
+    console.log('⏭️  DB đã có dữ liệu, bỏ qua seed (đặt SEED_FORCE=true để seed lại)');
+    await mongoose.disconnect();
+    return;
+  }
+
   await Promise.all([
     Category.deleteMany({}), Brand.deleteMany({}), Product.deleteMany({}),
     User.deleteMany({}), Admin.deleteMany({}), Coupon.deleteMany({}), Settings.deleteMany({}),

@@ -79,13 +79,12 @@ type PreviewResult = {
 
 const STEP_LABELS = ["Địa chỉ giao hàng", "Ưu đãi & điểm", "Xác nhận đơn"];
 
-function resolveImage(path: string | null): string {
+function resolveImage(path: string | null | undefined): string {
   if (!path) return "/products/cpu.svg";
-  if (path.startsWith("http")) return path;
-  const base =
-    process.env.NEXT_PUBLIC_API_URL?.replace(/\/api$/, "") ||
-    "http://localhost:3001";
-  return `${base}${path}`;
+  if (/^https?:\/\//.test(path)) return path;
+  // Ảnh nằm trong frontend/public (không phục vụ từ backend); seed lưu path không có "/" đầu.
+  const base = process.env.NEXT_PUBLIC_IMAGE_BASE_URL?.replace(/\/$/, "") || "";
+  return `${base}${path.startsWith("/") ? path : `/${path}`}`;
 }
 
 function validatePhone(phone: string): boolean {
@@ -140,18 +139,16 @@ function StepIndicator({ step }: { step: number }) {
       {STEP_LABELS.map((label, index) => (
         <li key={label} aria-current={step === index ? "step" : undefined}>
           <div
-            className={`h-1.5 rounded-full transition-all duration-300 ${
-              step >= index ? "bg-primary" : "bg-slate-200"
-            }`}
+            className={`h-1.5 rounded-full transition-all duration-300 ${step >= index ? "bg-primary" : "bg-slate-200"
+              }`}
           />
           <p
-            className={`mt-2 text-xs font-semibold ${
-              step === index
+            className={`mt-2 text-xs font-semibold ${step === index
                 ? "text-primary"
                 : step > index
-                ? "text-success"
-                : "text-text-muted"
-            }`}
+                  ? "text-success"
+                  : "text-text-muted"
+              }`}
           >
             <span className="tabular-nums">{index + 1}.</span> {label}
             {step > index ? " ✓" : ""}

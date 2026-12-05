@@ -5,7 +5,7 @@ import { createClient, RedisClientType } from 'redis';
 import { INestApplication, Logger } from '@nestjs/common';
 
 export class RedisIoAdapter extends IoAdapter {
-  private readonly logger = new Logger(RedisIoAdapter.name);
+  private readonly adapterLogger = new Logger(RedisIoAdapter.name);
   private pubClient!: RedisClientType;
   private subClient!: RedisClientType;
   private adapterConstructor!: ReturnType<typeof createAdapter>;
@@ -16,21 +16,21 @@ export class RedisIoAdapter extends IoAdapter {
 
   async connect(): Promise<void> {
     const redisUrl = this.buildRedisUrl();
-    this.logger.log(`Connecting Redis adapter to ${redisUrl}`);
+    this.adapterLogger.log(`Connecting Redis adapter to ${redisUrl}`);
 
     this.pubClient = createClient({ url: redisUrl }) as RedisClientType;
     this.subClient = this.pubClient.duplicate() as RedisClientType;
 
     this.pubClient.on('error', (err) =>
-      this.logger.error(`Redis pub error: ${err.message}`),
+      this.adapterLogger.error(`Redis pub error: ${err.message}`),
     );
     this.subClient.on('error', (err) =>
-      this.logger.error(`Redis sub error: ${err.message}`),
+      this.adapterLogger.error(`Redis sub error: ${err.message}`),
     );
 
     await Promise.all([this.pubClient.connect(), this.subClient.connect()]);
     this.adapterConstructor = createAdapter(this.pubClient, this.subClient);
-    this.logger.log('Redis adapter connected');
+    this.adapterLogger.log('Redis adapter connected');
   }
 
   createIOServer(port: number, options?: ServerOptions) {
@@ -44,7 +44,7 @@ export class RedisIoAdapter extends IoAdapter {
       this.pubClient?.quit(),
       this.subClient?.quit(),
     ]);
-    this.logger.log('Redis adapter connections closed');
+    this.adapterLogger.log('Redis adapter connections closed');
   }
 
   private buildRedisUrl(): string {

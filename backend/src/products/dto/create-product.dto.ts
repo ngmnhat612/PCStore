@@ -52,7 +52,10 @@ export class CreateVariantDto {
 }
 
 export class CreateImageDto {
-    @ApiProperty({ example: '/images/products/asus-rog-strix-g16-1.jpg' })
+    @ApiProperty({
+        example: 'images/products/asus-rog-strix-g16-2025-core-i9-rtx-4070-16gb-1tb/01-front.jpg',
+        description: 'images/products/{slug sản phẩm}-{slug variant_name}/NN-ten-file.ext (hoặc URL http/https)',
+    })
     @IsString()
     @IsNotEmpty()
     image_path: string;

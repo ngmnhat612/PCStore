@@ -14,7 +14,8 @@ export function resolveImage(path: string | null | undefined): string {
   if (!path) return "";
   if (/^https?:\/\//.test(path)) return path;
   const base = process.env.NEXT_PUBLIC_IMAGE_BASE_URL || "";
-  return base ? `${base.replace(/\/$/, "")}${path.startsWith("/") ? "" : "/"}${path}` : path;
+  const normalized = path.startsWith("/") ? path : `/${path}`;
+  return base ? `${base.replace(/\/$/, "")}${normalized}` : normalized;
 }
 
 /**

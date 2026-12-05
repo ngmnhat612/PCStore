@@ -1,14 +1,14 @@
 "use client";
 
 import Link from "next/link";
-import { useEffect, useState } from "react";
+import { Suspense, useEffect, useState } from "react";
 import { useSearchParams } from "next/navigation";
 import { AuthShell } from "@/components/auth/auth-shell";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { apiClient, ApiError } from "@/lib/api-client";
 
-export default function ResetPasswordPage() {
+function ResetPasswordForm() {
   const searchParams = useSearchParams();
   const [token, setToken] = useState<string | null>(null);
   const [password, setPassword] = useState("");
@@ -19,14 +19,11 @@ export default function ResetPasswordPage() {
   const [errors, setErrors] = useState<string[]>([]);
 
   useEffect(() => {
-    const t = searchParams.get("token");
-    setToken(t);
+    // Thiếu token => "" để hiện màn hình "Link không hợp lệ"
+    setToken(searchParams.get("token") ?? "");
   }, [searchParams]);
 
   // Token thiếu
-  if (token === null && typeof window !== "undefined") {
-    // Đang chờ hydration
-  }
   if (token === "") {
     return (
       <AuthShell
@@ -153,5 +150,13 @@ export default function ResetPasswordPage() {
         </form>
       )}
     </AuthShell>
+  );
+}
+
+export default function ResetPasswordPage() {
+  return (
+    <Suspense fallback={null}>
+      <ResetPasswordForm />
+    </Suspense>
   );
 }

@@ -6,8 +6,8 @@ import { Breadcrumbs } from "@/components/breadcrumbs";
 import { ProductDetailClient } from "@/components/product/product-detail-client";
 import { ProductDetailSkeleton } from "@/components/product/product-detail-skeleton";
 
-export default function ProductDetailPage({ params }: { params: Promise<{ id: string }> }) {
-  const { id } = use(params);
+export default function ProductDetailPage({ params }: { params: { id: string } }) {
+  const { id } = params;
   const { data: product, isLoading, isError, error, refetch } = useProduct(id);
 
   if (isLoading) {

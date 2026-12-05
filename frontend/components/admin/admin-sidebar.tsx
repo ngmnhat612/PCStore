@@ -34,17 +34,17 @@ export function AdminSidebar() {
   }
 
   return (
-    <aside className="w-60 min-h-screen bg-secondary text-white flex flex-col">
-      {/* Logo — dùng cùng pattern text-primary của site-header */}
-      <div className="px-6 py-5 border-b border-white/10">
+    <aside className="w-60 h-screen sticky top-0 bg-secondary text-white flex flex-col overflow-hidden">
+      {/* Logo */}
+      <div className="px-6 py-5 border-b border-white/10 flex-shrink-0">
         <span className="text-lg font-extrabold tracking-tight">
           PC<span className="text-primary">STORE</span>{" "}
           <span className="text-sm font-medium text-white/50">Admin</span>
         </span>
       </div>
 
-      {/* Nav */}
-      <nav className="flex-1 px-3 py-4 space-y-0.5" aria-label="Điều hướng quản trị">
+      {/* Nav — scrollable if many items */}
+      <nav className="flex-1 px-3 py-4 space-y-0.5 overflow-y-auto" aria-label="Điều hướng quản trị">
         {NAV.map(({ href, label, icon: Icon }) => (
           <Link
             key={href}
@@ -62,8 +62,8 @@ export function AdminSidebar() {
         ))}
       </nav>
 
-      {/* User + logout */}
-      <div className="px-4 py-4 border-t border-white/10">
+      {/* User + logout — pinned to footer */}
+      <div className="px-4 py-4 border-t border-white/10 flex-shrink-0">
         <p className="text-xs text-white/40 truncate mb-2.5">{user?.email}</p>
         <button
           onClick={logout}
